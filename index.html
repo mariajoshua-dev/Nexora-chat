@@ -141,13 +141,13 @@
 
         .stories-tray { display: flex; gap: 8px; padding: 7px 6px; overflow-x: auto; background: rgba(2, 6, 23, 0.45); border-radius: 12px; flex-shrink: 0; border: 1px solid var(--border-color); align-items: center; }
         .story-ring { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(45deg, #6366f1, #ec4899, #0ea5e9); padding: 2px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; position: relative; }
-        .story-ring.seen { background: #475569; }
+        .story-ring.seen { background: linear-gradient(45deg, #38bdf8, #818cf8); opacity: 0.92; }
         .story-thumb { width: 100%; height: 100%; border-radius: 50%; background: #0f172a; display: flex; align-items: center; justify-content: center; font-size: 18px; overflow: hidden; border: 2px solid #0b0f19; font-weight: 700; }
         .story-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
         .add-story-btn-mini { position: absolute; bottom: 0; right: 0; background: var(--accent-color); color: white; width: 17px; height: 17px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #0b0f19; font-weight: 800; }
 
         .notes-tray { display: flex; gap: 8px; padding: 6px; overflow-x: auto; background: rgba(2, 6, 23, 0.35); border-radius: 12px; flex-shrink: 0; border: 1px solid var(--border-color); align-items: center; }
-        .note-bubble-card { min-width: 104px; max-width: 140px; background: rgba(30, 41, 59, 0.75); border: 1px solid rgba(99, 102, 241, 0.35); border-radius: 12px; padding: 6px 9px; cursor: pointer; text-align: center; position: relative; flex-shrink: 0; }
+        .note-bubble-card { min-width: 112px; max-width: 150px; background: rgba(30, 41, 59, 0.75); border: 1px solid rgba(99, 102, 241, 0.35); border-radius: 12px; padding: 6px 9px; cursor: pointer; text-align: center; position: relative; flex-shrink: 0; }
         .note-bubble-text { font-size: 11px; font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; }
         .note-bubble-user { font-size: 10px; font-weight: 600; color: #a5b4fc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -307,10 +307,34 @@
         .sticker-item { width: 100%; aspect-ratio: 1; background: rgba(30, 41, 59, 0.6); border: 1px solid var(--border-color); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; }
 
         .story-viewer-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); display: none; flex-direction: column; justify-content: space-between; align-items: center; z-index: 4000; padding: 20px; }
-        .story-container { width: min(350px, 94%); height: 78vh; background: #0f172a; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; position: relative; border: 1px solid var(--border-color); }
+        .story-container { width: min(350px, 94%); height: 80vh; background: #0f172a; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; position: relative; border: 1px solid var(--border-color); }
         .story-media { width: 100%; flex: 1; object-fit: cover; background: #000; }
-        .story-header-bar { position: absolute; top: 0; left: 0; width: 100%; padding: 12px; background: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent); display: flex; justify-content: space-between; align-items: center; z-index: 5; }
-        .story-footer-bar { position: absolute; bottom: 0; left: 0; width: 100%; padding: 14px; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); display: flex; justify-content: space-between; align-items: center; z-index: 5; }
+        .story-header-bar { position: absolute; top: 0; left: 0; width: 100%; padding: 12px; background: linear-gradient(to bottom, rgba(0,0,0,0.88), transparent); display: flex; justify-content: space-between; align-items: center; z-index: 5; gap: 8px; }
+        .story-footer-bar { position: absolute; bottom: 0; left: 0; width: 100%; padding: 14px; background: linear-gradient(to top, rgba(0,0,0,0.92), transparent); display: flex; justify-content: space-between; align-items: center; z-index: 5; gap: 6px; }
+
+        .auto-song-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #7dd3fc;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            margin: 6px auto 0;
+        }
+        .auto-song-pill button {
+            background: rgba(56, 189, 248, 0.2);
+            border: none;
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 2px 7px;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+        }
 
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(2, 6, 23, 0.78); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 10px; backdrop-filter: blur(6px); }
         .modal-content { background: #0f172a; padding: 18px; border-radius: 20px; width: min(380px, 94%); text-align: center; border: 1px solid var(--border-color); max-height: 88vh; overflow-y: auto; }
@@ -410,7 +434,7 @@
 
                         <!-- STORIES TRAY -->
                         <div class="stories-tray" id="storiesTrayContainer">
-                            <div class="story-ring" onclick="triggerAddStory()" title="Add Story (24h)">
+                            <div class="story-ring" onclick="triggerAddStory()" title="Add Story (24h • Unlimited Views)">
                                 <div class="story-thumb" id="myStoryThumb">➕</div>
                                 <div class="add-story-btn-mini">+</div>
                             </div>
@@ -421,7 +445,7 @@
                         <div class="notes-tray" id="notesTrayContainer">
                             <div class="note-bubble-card" onclick="triggerAddNote()">
                                 <div class="note-bubble-text">＋ Add Note</div>
-                                <div class="note-bubble-user">24h Note</div>
+                                <div class="note-bubble-user">24h • Auto Song</div>
                             </div>
                             <div id="activeNotesList" style="display:flex; gap:8px; align-items:center;"></div>
                         </div>
@@ -589,17 +613,26 @@
         </div>
     </div>
 
-    <!-- NOTE VIEWER MODAL -->
+    <!-- NOTE VIEWER MODAL (UNLIMITED VIEWS + AUTO-PLAY SONG) -->
     <div class="story-viewer-overlay" id="noteViewerModal">
         <div class="story-container" style="background:#0f172a; padding:16px; justify-content: space-between;">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span id="noteViewerUser" style="font-weight:800; color:#a5b4fc; font-size:14px;">User's Note</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div>
+                    <span id="noteViewerUser" style="font-weight:800; color:#a5b4fc; font-size:14px; display:block;">User's Note</span>
+                    <small id="noteViewerViewsInfo" style="font-size:10.5px; color:#38bdf8; font-weight:700;">👁️ 0 views • Unlimited replays</small>
+                </div>
                 <button onclick="closeNoteViewer()" style="background:none; border:none; color:white; font-size:16px; font-weight:700; cursor:pointer;">✕</button>
             </div>
-            <div style="background:rgba(30, 41, 59, 0.65); padding:16px; border-radius:12px; font-size:14px; font-weight:600; color:#f8fafc; text-align:center; word-break:break-word;" id="noteViewerText">
-                Note comment here...
+            <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+                <div style="width:100%; background:rgba(30, 41, 59, 0.65); padding:16px; border-radius:12px; font-size:14px; font-weight:600; color:#f8fafc; text-align:center; word-break:break-word;" id="noteViewerText">
+                    Note comment here...
+                </div>
+                <div class="auto-song-pill" id="noteSongPill" style="display:none;">
+                    <span>🎵 <b id="noteSongLabel">Auto Song</b></span>
+                    <button type="button" id="noteSongToggleBtn" onclick="toggleViewerAudio('note')">⏸ Pause</button>
+                </div>
             </div>
-            <audio id="viewerNoteAudio" loop style="display:none;"></audio>
+            <audio id="viewerNoteAudio" style="display:none;"></audio>
             <div style="display:flex; flex-direction:column; gap:6px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
                     <button id="noteLikeBtn" onclick="toggleNoteLike()" style="background:rgba(255,255,255,0.14); border:none; padding:6px 14px; border-radius:20px; color:white; font-size:12px; font-weight:700; cursor:pointer;">🤍 Like (<span id="noteLikesCount">0</span>)</button>
@@ -616,7 +649,7 @@
         </div>
     </div>
 
-    <!-- ADD / EDIT NOTE MODAL (WITH AUDIO TRIMMER) -->
+    <!-- ADD / EDIT NOTE MODAL (PUBLIC OR PRIVATE + AUTO-FIX SONG + TRIMMER) -->
     <div class="modal-overlay" id="addNoteModal">
         <div class="modal-content">
             <h3 id="noteModalTitle" style="margin-bottom:8px; color:#f8fafc; font-size: 16px; font-weight: 800;">💬 Leave a 24-Hour Note</h3>
@@ -625,15 +658,23 @@
                 <textarea id="noteCommentText" rows="2" placeholder="Type your note comment..."></textarea>
             </div>
             <div class="input-group">
-                <label>🔒 Who can see this note?</label>
+                <label>🔒 Who can see this note? (Unlimited Views)</label>
                 <select id="notePrivacySelect" style="background:#020617; color:white; padding:8px; border-radius:8px; font-size:11px; font-weight:600;">
-                    <option value="public">All Nexora Users</option>
-                    <option value="friends">Accepted Friends Only</option>
+                    <option value="public">Public (All Nexora Users)</option>
+                    <option value="private">Private (Accepted Friends Only)</option>
                 </select>
             </div>
             <div class="input-group">
-                <label>🎵 Song URL / Local Audio + Trim (&lt; 700 KB)</label>
-                <input type="text" id="noteIsaiifyUrlInput" placeholder="Paste song URL or choose file below..." style="margin-bottom:6px; font-size:11px;">
+                <label>🎵 Auto-Fix Song (Preset / URL / Local Audio &lt; 700 KB)</label>
+                <select id="notePresetSongSelect" onchange="applyPresetSong('note', this.value)" style="background:#020617; color:#7dd3fc; padding:7px; border-radius:8px; font-size:11px; font-weight:700; margin-bottom:6px;">
+                    <option value="">-- Pick Auto-Fix Beat / Song (Optional) --</option>
+                    <option value="midnight">🎧 Midnight Chill Beat (Auto-Loop)</option>
+                    <option value="neon">⚡ Neon Synth Pulse (Auto-Loop)</option>
+                    <option value="lofi">☕ Warm Lo-Fi Breeze (Auto-Loop)</option>
+                    <option value="epic">🎬 Cinematic Rise (Auto-Loop)</option>
+                </select>
+                <input type="text" id="noteIsaiifyUrlInput" placeholder="Song Title or Audio URL..." style="margin-bottom:4px; font-size:11px;">
+                <input type="text" id="noteSongTitleInput" placeholder="Song name (e.g., Rathinamo / Lo-Fi Vibe)..." style="margin-bottom:6px; font-size:11px;">
                 <input type="file" id="noteAudioFileInput" accept="audio/*" style="font-size:11px; padding:4px;" onchange="prepareAudioTrimmer(event, 'note')">
                 <div class="trim-box" id="noteTrimBox" style="display:none;">
                     <strong>✂️ Trim Song (Seconds):</strong>
@@ -647,18 +688,18 @@
                     <div id="noteTrimStatus" style="color:#38bdf8; margin-top:4px; font-size:10px;"></div>
                 </div>
             </div>
-            <button onclick="publishNewNote()" style="width:100%; padding:10px; background:var(--primary-gradient); color:white; border:none; border-radius:10px; font-weight:800; cursor:pointer; margin-top:12px; font-size:12px;">Save Note (24h)</button>
+            <button onclick="publishNewNote()" style="width:100%; padding:10px; background:var(--primary-gradient); color:white; border:none; border-radius:10px; font-weight:800; cursor:pointer; margin-top:12px; font-size:12px;">Save Note (24h • Unlimited Views)</button>
             <button onclick="closeAddNoteModal()" style="width:100%; padding:6px; background:transparent; color:#94a3b8; font-weight:700; border:none; cursor:pointer; font-size:11px; margin-top:4px;">Cancel</button>
         </div>
     </div>
 
-    <!-- STORY VIEWER MODAL -->
+    <!-- STORY VIEWER MODAL (UNLIMITED VIEWS + AUTO-PLAY SONG) -->
     <div class="story-viewer-overlay" id="storyViewerModal">
         <div class="story-container">
             <div class="story-header-bar">
-                <div style="display:flex; align-items:center; gap:8px;">
+                <div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1;">
                     <div id="viewerUserAvatar" class="avatar" style="width:28px; height:28px; font-size:12px;">👤</div>
-                    <div>
+                    <div style="min-width:0;">
                         <span id="viewerUserName" style="font-size:12px; font-weight:800; color:white; display:block;">User</span>
                         <span id="viewerUserMentionTag" style="font-size:10px; font-weight:600; color:#cbd5e1; display:block;"></span>
                     </div>
@@ -666,7 +707,11 @@
                 <button onclick="closeStoryViewer()" style="background:none; border:none; color:white; font-size:16px; font-weight:700; cursor:pointer;">✕</button>
             </div>
             <img id="viewerStoryImage" class="story-media" src="" alt="Story">
-            <audio id="viewerStoryAudio" loop style="display:none;"></audio>
+            <div class="auto-song-pill" id="storySongPill" style="position:absolute; bottom:62px; left:50%; transform:translateX(-50%); z-index:6; display:none; max-width:90%;">
+                <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🎵 <b id="storySongLabel">Auto Song</b></span>
+                <button type="button" id="storySongToggleBtn" onclick="toggleViewerAudio('story')">⏸ Pause</button>
+            </div>
+            <audio id="viewerStoryAudio" style="display:none;"></audio>
             <div class="story-footer-bar">
                 <button id="storyLikeBtn" onclick="toggleStoryLike()" style="background:rgba(255,255,255,0.2); border:none; padding:6px 12px; border-radius:20px; color:white; font-size:12px; font-weight:700; cursor:pointer;">🤍 Like</button>
                 <div style="display:flex; gap:5px;">
@@ -674,14 +719,14 @@
                     <button id="deleteStoryBtn" onclick="deleteCurrentStory()" style="display:none; background:#ef4444; border:none; padding:6px 10px; border-radius:8px; color:white; font-size:11px; font-weight:800; cursor:pointer;">🗑️ Delete</button>
                 </div>
                 <div id="storySeenAndLikesInfo" onclick="openCurrentStoryViewers()" style="font-size:10px; font-weight:700; color:#e2e8f0; text-align:right; cursor:pointer; text-decoration:underline;">
-                    <div>👁️ Seen: <span id="storyViewersCount">0</span></div>
-                    <div>❤️ Likes: <span id="storyLikesCount">0</span></div>
+                    <div>👁️ Views: <span id="storyViewersCount">0</span> (<span id="storyUniqueViewersCount">0</span> unique)</div>
+                    <div>❤️ Likes: <span id="storyLikesCount">0</span> • ∞ Views</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ADD / EDIT STORY MODAL (WITH AUDIO TRIMMER) -->
+    <!-- ADD / EDIT STORY MODAL (PUBLIC OR PRIVATE + AUTO-FIX SONG + TRIMMER) -->
     <div class="modal-overlay" id="addStoryModal">
         <div class="modal-content">
             <h3 id="storyModalTitle" style="margin-bottom:8px; color:#f8fafc; font-size: 16px; font-weight: 800;">📸 Add New 24-Hour Story</h3>
@@ -696,15 +741,23 @@
                 </select>
             </div>
             <div class="input-group">
-                <label>🔒 Who can view this story?</label>
+                <label>🔒 Who can view this story? (Unlimited Views)</label>
                 <select id="storyPrivacySelect" style="background:#020617; color:white; padding:8px; border-radius:8px; font-size:11px; font-weight:600;">
-                    <option value="public">All Nexora Users</option>
-                    <option value="friends">Accepted Friends Only</option>
+                    <option value="public">Public (All Nexora Users)</option>
+                    <option value="private">Private (Accepted Friends Only)</option>
                 </select>
             </div>
             <div class="input-group">
-                <label>🎵 Song URL / Local Audio + Trim (&lt; 700 KB)</label>
-                <input type="text" id="storyIsaiifyUrlInput" placeholder="Paste song URL or choose file below..." style="margin-bottom:6px; font-size:11px;">
+                <label>🎵 Auto-Fix Song (Preset / URL / Local Audio &lt; 700 KB)</label>
+                <select id="storyPresetSongSelect" onchange="applyPresetSong('story', this.value)" style="background:#020617; color:#7dd3fc; padding:7px; border-radius:8px; font-size:11px; font-weight:700; margin-bottom:6px;">
+                    <option value="">-- Pick Auto-Fix Beat / Song (Optional) --</option>
+                    <option value="midnight">🎧 Midnight Chill Beat (Auto-Loop)</option>
+                    <option value="neon">⚡ Neon Synth Pulse (Auto-Loop)</option>
+                    <option value="lofi">☕ Warm Lo-Fi Breeze (Auto-Loop)</option>
+                    <option value="epic">🎬 Cinematic Rise (Auto-Loop)</option>
+                </select>
+                <input type="text" id="storyIsaiifyUrlInput" placeholder="Song URL or choose file below..." style="margin-bottom:4px; font-size:11px;">
+                <input type="text" id="storySongTitleInput" placeholder="Song name (optional)..." style="margin-bottom:6px; font-size:11px;">
                 <input type="file" id="storyAudioFileInput" accept="audio/*" style="font-size:11px; padding:4px;" onchange="prepareAudioTrimmer(event, 'story')">
                 <div class="trim-box" id="storyTrimBox" style="display:none;">
                     <strong>✂️ Trim Song (Seconds):</strong>
@@ -718,7 +771,7 @@
                     <div id="storyTrimStatus" style="color:#38bdf8; margin-top:4px; font-size:10px;"></div>
                 </div>
             </div>
-            <button onclick="publishNewStory()" style="width:100%; padding:10px; background:var(--primary-gradient); color:white; border:none; border-radius:10px; font-weight:800; cursor:pointer; margin-top:12px; font-size:12px;">Save Story (24h)</button>
+            <button onclick="publishNewStory()" style="width:100%; padding:10px; background:var(--primary-gradient); color:white; border:none; border-radius:10px; font-weight:800; cursor:pointer; margin-top:12px; font-size:12px;">Save Story (24h • Unlimited Views)</button>
             <button onclick="closeAddStoryModal()" style="width:100%; padding:6px; background:transparent; color:#94a3b8; font-weight:700; border:none; cursor:pointer; font-size:11px; margin-top:4px;">Cancel</button>
         </div>
     </div>
@@ -993,6 +1046,154 @@
         const noteCacheMap = new Map();
         const reelCacheMap = new Map();
 
+        // ================= AUTO-FIX SONG GENERATOR (PRESETS + URL + AUDIO) =================
+        function synthesizePresetBeatDataUrl(presetKey) {
+            const notesMap = {
+                midnight: [220, 261.63, 329.63, 293.66, 246.94, 293.66, 392.00, 329.63],
+                neon: [261.63, 311.13, 392.00, 466.16, 392.00, 311.13, 349.23, 415.30],
+                lofi: [196.00, 246.94, 293.66, 369.99, 329.63, 246.94, 220.00, 293.66],
+                epic: [146.83, 220.00, 293.66, 349.23, 440.00, 349.23, 293.66, 220.00]
+            };
+            const freqs = notesMap[presetKey] || notesMap.midnight;
+            const sampleRate = 22050;
+            const durationSec = 4;
+            const totalSamples = sampleRate * durationSec;
+            const buffer = new ArrayBuffer(44 + totalSamples * 2);
+            const view = new DataView(buffer);
+            const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+            writeStr(0, "RIFF"); view.setUint32(4, 36 + totalSamples * 2, true); writeStr(8, "WAVE"); writeStr(12, "fmt ");
+            view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true); view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true); view.setUint16(34, 16, true); writeStr(36, "data"); view.setUint32(40, totalSamples * 2, true);
+
+            const stepLen = totalSamples / freqs.length;
+            let offset = 44;
+            for (let i = 0; i < totalSamples; i++) {
+                const idx = Math.min(freqs.length - 1, Math.floor(i / stepLen));
+                const localT = (i % stepLen) / stepLen;
+                const env = Math.sin(Math.PI * Math.min(1, localT * 1.4)) * (1 - localT * 0.35);
+                const f = freqs[idx];
+                const t = i / sampleRate;
+                const wave = (Math.sin(2 * Math.PI * f * t) * 0.65 + Math.sin(2 * Math.PI * (f * 0.5) * t) * 0.35) * env * 0.45;
+                const pcm = Math.max(-1, Math.min(1, wave)) * 0x7FFF;
+                view.setInt16(offset, pcm, true);
+                offset += 2;
+            }
+            const bytes = new Uint8Array(buffer);
+            let binary = "";
+            for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
+            return "data:audio/wav;base64," + btoa(binary);
+        }
+
+        const presetSongMeta = {
+            midnight: { title: "Midnight Chill Beat", url: synthesizePresetBeatDataUrl("midnight") },
+            neon: { title: "Neon Synth Pulse", url: synthesizePresetBeatDataUrl("neon") },
+            lofi: { title: "Warm Lo-Fi Breeze", url: synthesizePresetBeatDataUrl("lofi") },
+            epic: { title: "Cinematic Rise", url: synthesizePresetBeatDataUrl("epic") }
+        };
+
+        window.applyPresetSong = (target, presetKey) => {
+            if (!presetKey || !presetSongMeta[presetKey]) return;
+            const meta = presetSongMeta[presetKey];
+            const urlInput = document.getElementById(`${target}IsaiifyUrlInput`);
+            const titleInput = document.getElementById(`${target}SongTitleInput`);
+            if (urlInput) urlInput.value = meta.url;
+            if (titleInput && !titleInput.value.trim()) titleInput.value = meta.title;
+            trimmedAudioData[target] = meta.url;
+        };
+
+        function resolveAutoSongPayload(target) {
+            const presetKey = document.getElementById(`${target}PresetSongSelect`)?.value || "";
+            const rawUrl = (trimmedAudioData[target] || document.getElementById(`${target}IsaiifyUrlInput`)?.value || "").trim();
+            const customTitle = (document.getElementById(`${target}SongTitleInput`)?.value || "").trim();
+            const trimStart = Math.max(0, parseFloat(document.getElementById(`${target}TrimStart`)?.value || "0")) || 0;
+            const trimEndVal = parseFloat(document.getElementById(`${target}TrimEnd`)?.value || "0");
+            const trimEnd = trimEndVal > trimStart ? trimEndVal : 0;
+
+            if (rawUrl) {
+                const label = customTitle || (presetKey && presetSongMeta[presetKey]?.title) || "Attached Song";
+                return { songUrl: rawUrl, songTitle: label, songTrimStart: trimStart, songTrimEnd: trimEnd };
+            }
+            if (presetKey && presetSongMeta[presetKey]) {
+                return {
+                    songUrl: presetSongMeta[presetKey].url,
+                    songTitle: customTitle || presetSongMeta[presetKey].title,
+                    songTrimStart: trimStart,
+                    songTrimEnd: trimEnd
+                };
+            }
+            return { songUrl: "", songTitle: "", songTrimStart: 0, songTrimEnd: 0 };
+        }
+
+        let storyTrimLoopInterval = null;
+        let noteTrimLoopInterval = null;
+
+        function startAutoSongForViewer(kind, songUrl, songTitle, trimStart = 0, trimEnd = 0) {
+            const isStory = kind === "story";
+            const audioEl = document.getElementById(isStory ? "viewerStoryAudio" : "viewerNoteAudio");
+            const pillEl = document.getElementById(isStory ? "storySongPill" : "noteSongPill");
+            const labelEl = document.getElementById(isStory ? "storySongLabel" : "noteSongLabel");
+            const toggleBtn = document.getElementById(isStory ? "storySongToggleBtn" : "noteSongToggleBtn");
+
+            if (isStory && storyTrimLoopInterval) { clearInterval(storyTrimLoopInterval); storyTrimLoopInterval = null; }
+            if (!isStory && noteTrimLoopInterval) { clearInterval(noteTrimLoopInterval); noteTrimLoopInterval = null; }
+
+            if (!audioEl || !pillEl) return;
+            if (!songUrl) {
+                audioEl.pause();
+                audioEl.src = "";
+                pillEl.style.display = "none";
+                return;
+            }
+
+            pillEl.style.display = "inline-flex";
+            if (labelEl) labelEl.innerText = songTitle || "Auto Song";
+            audioEl.src = songUrl;
+            audioEl.loop = trimEnd <= trimStart;
+            audioEl.currentTime = trimStart > 0 ? trimStart : 0;
+
+            const tryPlay = () => {
+                audioEl.play().then(() => {
+                    if (toggleBtn) toggleBtn.innerText = "⏸ Pause";
+                }).catch(() => {
+                    if (toggleBtn) toggleBtn.innerText = "▶ Play";
+                });
+            };
+            tryPlay();
+
+            if (trimEnd > trimStart) {
+                const timer = setInterval(() => {
+                    if (!audioEl.paused && audioEl.currentTime >= trimEnd) {
+                        audioEl.currentTime = trimStart;
+                        audioEl.play().catch(() => {});
+                    }
+                }, 150);
+                if (isStory) storyTrimLoopInterval = timer;
+                else noteTrimLoopInterval = timer;
+            }
+        }
+
+        function stopViewerAudio(kind) {
+            const isStory = kind === "story";
+            if (isStory && storyTrimLoopInterval) { clearInterval(storyTrimLoopInterval); storyTrimLoopInterval = null; }
+            if (!isStory && noteTrimLoopInterval) { clearInterval(noteTrimLoopInterval); noteTrimLoopInterval = null; }
+            const audioEl = document.getElementById(isStory ? "viewerStoryAudio" : "viewerNoteAudio");
+            if (audioEl) { audioEl.pause(); audioEl.src = ""; }
+        }
+
+        window.toggleViewerAudio = (kind) => {
+            const isStory = kind === "story";
+            const audioEl = document.getElementById(isStory ? "viewerStoryAudio" : "viewerNoteAudio");
+            const toggleBtn = document.getElementById(isStory ? "storySongToggleBtn" : "noteSongToggleBtn");
+            if (!audioEl || !audioEl.src) return;
+            if (audioEl.paused) {
+                audioEl.play().then(() => { if (toggleBtn) toggleBtn.innerText = "⏸ Pause"; }).catch(() => {});
+            } else {
+                audioEl.pause();
+                if (toggleBtn) toggleBtn.innerText = "▶ Play";
+            }
+        };
+
         // ================= VIEWERS LIST MODAL (STORIES & REELS) =================
         function resolveViewerLabel(uid, explicitNameMap = {}) {
             if (!uid) return "NEXORA User";
@@ -1008,7 +1209,7 @@
         window.openViewersModal = (title, viewerIds = [], nameMap = {}) => {
             const uniqueIds = Array.from(new Set(viewerIds || []));
             document.getElementById("viewersModalTitle").innerText = title || "👁️ Viewers";
-            document.getElementById("viewersModalCount").innerText = `${uniqueIds.length} ${uniqueIds.length === 1 ? "user" : "users"} viewed`;
+            document.getElementById("viewersModalCount").innerText = `${uniqueIds.length} unique ${uniqueIds.length === 1 ? "user" : "users"} viewed • Unlimited replays allowed`;
             const listEl = document.getElementById("viewersModalList");
             if (!uniqueIds.length) {
                 listEl.innerHTML = `<div style="color:var(--muted-text); padding:8px; text-align:center;">No viewers yet.</div>`;
@@ -1080,6 +1281,10 @@
             const box = document.getElementById(`${target}TrimBox`);
             const statusEl = document.getElementById(`${target}TrimStatus`);
             const urlInput = document.getElementById(`${target}IsaiifyUrlInput`);
+            const titleInput = document.getElementById(`${target}SongTitleInput`);
+            if (titleInput && !titleInput.value.trim()) {
+                titleInput.value = file.name.replace(/\.[^/.]+$/, "");
+            }
             const reader = new FileReader();
             reader.onload = (e) => {
                 const rawUrl = e.target.result;
@@ -1181,7 +1386,6 @@
                 ctx.drawImage(imgEl, 0, 0, probeSize, probeSize);
                 const data = ctx.getImageData(0, 0, probeSize, probeSize).data;
 
-                // Scan upper-middle region (where faces typically sit in portraits) for skin/warm contrast cluster
                 let sumX = 0, sumY = 0, weightSum = 0;
                 for (let y = 2; y < Math.floor(probeSize * 0.72); y++) {
                     for (let x = Math.floor(probeSize * 0.15); x < Math.floor(probeSize * 0.85); x++) {
@@ -1644,23 +1848,53 @@
 
         window.deleteReel = async (reelId) => { if(confirm("Delete this reel?")) await deleteDoc(doc(db, "reels", reelId)); };
 
-        // ================= NOTES =================
+        // ================= PUBLIC / PRIVATE VISIBILITY HELPER =================
+        function normalizePrivacyValue(rawPrivacy) {
+            const val = String(rawPrivacy || "public").toLowerCase().trim();
+            return val === "private" ? "private" : "public";
+        }
+
+        async function checkCanView(ownerId, privacySetting) {
+            if (!auth.currentUser) return false;
+            if (!ownerId) return true;
+            if (ownerId === auth.currentUser.uid) return true;
+            const mode = normalizePrivacyValue(privacySetting);
+            if (mode === "public") return true;
+            if (mode === "private") {
+                try {
+                    const roomId = [auth.currentUser.uid, ownerId].sort().join("_");
+                    const reqSnap = await getDoc(doc(db, "chat_requests", roomId));
+                    if (reqSnap.exists() && reqSnap.data().status === "accepted") return true;
+                } catch (_) {}
+            }
+            return false;
+        }
+
+        // ================= NOTES (UNLIMITED VIEWS + AUTO-PLAY SONG) =================
         window.triggerAddNote = (editId = null) => {
             if (!auth.currentUser) return alert("Please login first!");
             editingNoteId = editId || null; trimmedAudioData.note = "";
-            document.getElementById("noteTrimBox").style.display = "none"; document.getElementById("noteAudioFileInput").value = "";
+            document.getElementById("noteTrimBox").style.display = "none";
+            document.getElementById("noteAudioFileInput").value = "";
+            document.getElementById("notePresetSongSelect").value = "";
             if (editingNoteId && noteCacheMap.has(editingNoteId)) {
                 const n = noteCacheMap.get(editingNoteId);
                 document.getElementById("noteModalTitle").innerText = "✏️ Edit 24-Hour Note";
                 document.getElementById("noteCommentText").value = n.comment || "";
-                document.getElementById("notePrivacySelect").value = n.privacy || "public";
+                document.getElementById("notePrivacySelect").value = normalizePrivacyValue(n.privacy);
                 document.getElementById("noteIsaiifyUrlInput").value = n.songUrl || "";
+                document.getElementById("noteSongTitleInput").value = n.songTitle || "";
+                document.getElementById("noteTrimStart").value = n.songTrimStart || 0;
+                document.getElementById("noteTrimEnd").value = n.songTrimEnd || 15;
             } else {
                 editingNoteId = null;
                 document.getElementById("noteModalTitle").innerText = "💬 Leave a 24-Hour Note";
                 document.getElementById("noteCommentText").value = "";
                 document.getElementById("notePrivacySelect").value = "public";
                 document.getElementById("noteIsaiifyUrlInput").value = "";
+                document.getElementById("noteSongTitleInput").value = "";
+                document.getElementById("noteTrimStart").value = 0;
+                document.getElementById("noteTrimEnd").value = 15;
             }
             document.getElementById("addNoteModal").style.display = "flex";
         };
@@ -1676,45 +1910,37 @@
             try {
                 if (!auth.currentUser) return alert("Please login first!");
                 const comment = document.getElementById("noteCommentText")?.value.trim() || "";
-                const privacy = document.getElementById("notePrivacySelect")?.value || "public";
-                const isaiifyUrl = document.getElementById("noteIsaiifyUrlInput")?.value.trim() || "";
+                const privacy = normalizePrivacyValue(document.getElementById("notePrivacySelect")?.value || "public");
                 const fileInput = document.getElementById("noteAudioFileInput");
                 if (!comment) return alert("Please type a comment for your note!");
-                let finalSongUrl = trimmedAudioData.note || isaiifyUrl;
-                if (!finalSongUrl && fileInput?.files?.[0]) finalSongUrl = await readFileAsDataUrlSafe(fileInput.files[0], "Note audio");
-                await saveNoteToDb(comment, privacy, finalSongUrl);
+                if (!trimmedAudioData.note && !document.getElementById("noteIsaiifyUrlInput")?.value.trim() && fileInput?.files?.[0]) {
+                    const uploaded = await readFileAsDataUrlSafe(fileInput.files[0], "Note audio");
+                    document.getElementById("noteIsaiifyUrlInput").value = uploaded;
+                }
+                const songMeta = resolveAutoSongPayload("note");
+                await saveNoteToDb(comment, privacy, songMeta);
             } catch (err) { alert("❌ Note error: " + err.message); }
         };
 
-        async function saveNoteToDb(comment, privacy, songUrl) {
+        async function saveNoteToDb(comment, privacy, songMeta) {
             if (!auth.currentUser) return;
             const uid = editingNoteId || auth.currentUser.uid;
             const myName = document.getElementById("displayName")?.innerText || "NEXORA User";
             const existing = noteCacheMap.get(uid);
+            const normalizedPrivacy = normalizePrivacyValue(privacy);
             const notePayload = {
                 userId: existing?.userId || auth.currentUser.uid, userName: existing?.userName || myName,
-                comment: String(comment), privacy: privacy || "public", songUrl: songUrl ? String(songUrl) : "",
+                comment: String(comment), privacy: normalizedPrivacy,
+                songUrl: songMeta.songUrl || "", songTitle: songMeta.songTitle || "",
+                songTrimStart: songMeta.songTrimStart || 0, songTrimEnd: songMeta.songTrimEnd || 0,
+                unlimitedViews: true, viewCount: typeof existing?.viewCount === "number" ? existing.viewCount : 0,
                 likes: existing?.likes || [], comments: existing?.comments || [],
                 edited: Boolean(editingNoteId), createdAt: existing?.createdAt || serverTimestamp()
             };
             noteCacheMap.set(uid, { ...notePayload, createdAtMillis: Date.now() });
             await setDoc(doc(db, "notes", uid), notePayload, { merge: true });
             closeAddNoteModal();
-            alert(notePayload.edited ? "✏️ Note updated!" : "✅ Note published for 24 hours!");
-        }
-
-        async function checkCanView(ownerId, privacySetting) {
-            if (!auth.currentUser) return false;
-            if (ownerId === auth.currentUser.uid) return true;
-            if (!privacySetting || privacySetting === "public") return true;
-            if (privacySetting === "friends" || privacySetting === "private") {
-                try {
-                    const roomId = [auth.currentUser.uid, ownerId].sort().join('_');
-                    const reqSnap = await getDoc(doc(db, "chat_requests", roomId));
-                    if (reqSnap.exists() && reqSnap.data().status === "accepted") return true;
-                } catch (_) {}
-            }
-            return false;
+            alert(notePayload.edited ? "✏️ Note updated!" : `✅ ${normalizedPrivacy === "public" ? "Public" : "Private"} Note saved with unlimited views & auto-song!`);
         }
 
         function listenToNotes() {
@@ -1728,10 +1954,13 @@
                     if (!n || !n.comment) continue;
                     if (now - (n.createdAt?.toMillis ? n.createdAt.toMillis() : now) > TWENTY_FOUR_HOURS_MS) continue;
                     noteCacheMap.set(nId, n);
-                    if (await checkCanView(n.userId, n.privacy || "public")) {
-                        const label = (n.userId === auth.currentUser.uid) ? "Your Note (24h)" : (n.userName || "User");
+                    const privacyMode = normalizePrivacyValue(n.privacy);
+                    if (await checkCanView(n.userId, privacyMode)) {
+                        const lockIcon = privacyMode === "private" ? "🔒 " : "🌐 ";
+                        const songIcon = n.songUrl ? "🎵 " : "";
+                        const label = (n.userId === auth.currentUser.uid) ? `Your Note (${privacyMode})` : `${n.userName || "User"}`;
                         const safeText = String(n.comment).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-                        notesHtml += `<div class="note-bubble-card" onclick="openNoteViewer('${nId}')"><div class="note-bubble-text">💬 ${safeText}</div><div class="note-bubble-user">${label}</div></div>`;
+                        notesHtml += `<div class="note-bubble-card" onclick="openNoteViewer('${nId}')"><div class="note-bubble-text">${lockIcon}${songIcon}${safeText}</div><div class="note-bubble-user">${label} • ∞</div></div>`;
                     }
                 }
                 list.innerHTML = notesHtml;
@@ -1742,9 +1971,18 @@
             let n = noteCacheMap.get(noteId);
             if (!n && noteId) { const snap = await getDoc(doc(db, "notes", noteId)); if (snap.exists()) { n = snap.data(); noteCacheMap.set(noteId, n); } }
             if (!n) return alert("This note has expired or is no longer available.");
+            if (!(await checkCanView(n.userId, n.privacy || "public"))) return alert("🔒 This note is private.");
             currentViewingNoteId = noteId; currentNoteOwnerId = n.userId || "";
+
+            const nextViews = (typeof n.viewCount === "number" ? n.viewCount : 0) + 1;
+            n = { ...n, viewCount: nextViews, unlimitedViews: true };
+            noteCacheMap.set(noteId, n);
+            updateDoc(doc(db, "notes", noteId), { viewCount: nextViews, unlimitedViews: true }).catch(() => {});
+
             const likes = Array.isArray(n.likes) ? n.likes : [];
-            document.getElementById("noteViewerUser").innerText = `${n.userName || "NEXORA User"}'s Note${n.edited ? ' (edited)' : ''}`;
+            const modeLabel = normalizePrivacyValue(n.privacy) === "private" ? "Private" : "Public";
+            document.getElementById("noteViewerUser").innerText = `${n.userName || "NEXORA User"}'s Note (${modeLabel})${n.edited ? ' • edited' : ''}`;
+            document.getElementById("noteViewerViewsInfo").innerText = `👁️ ${nextViews} ${nextViews === 1 ? "view" : "views"} • Unlimited replays`;
             document.getElementById("noteViewerText").innerText = n.comment || "";
             document.getElementById("noteLikesCount").innerText = String(likes.length);
             const isLiked = Boolean(auth.currentUser && likes.includes(auth.currentUser.uid));
@@ -1754,14 +1992,14 @@
             const isMine = Boolean(auth.currentUser && n.userId === auth.currentUser.uid);
             document.getElementById("editNoteBtn").style.display = isMine ? "inline-block" : "none";
             document.getElementById("deleteNoteBtn").style.display = isMine ? "inline-block" : "none";
-            const audioEl = document.getElementById("viewerNoteAudio");
-            if (n.songUrl) { audioEl.src = n.songUrl; audioEl.play().catch(() => {}); } else { audioEl.pause(); audioEl.src = ""; }
+
+            startAutoSongForViewer("note", n.songUrl || "", n.songTitle || "Auto Song", n.songTrimStart || 0, n.songTrimEnd || 0);
             document.getElementById("noteViewerModal").style.display = "flex";
         };
 
         window.closeNoteViewer = () => {
             document.getElementById("noteViewerModal").style.display = "none";
-            const audioEl = document.getElementById("viewerNoteAudio"); if (audioEl) { audioEl.pause(); audioEl.src = ""; }
+            stopViewerAudio("note");
             currentViewingNoteId = null; currentNoteOwnerId = null;
         };
 
@@ -1798,7 +2036,7 @@
             }
         };
 
-        // ================= STORIES =================
+        // ================= STORIES (UNLIMITED VIEWS + AUTO-PLAY SONG) =================
         function populateStoryMentionDropdown() {
             const sel = document.getElementById("storyMentionUserSelect");
             if(!sel) return;
@@ -1807,14 +2045,20 @@
 
         window.triggerAddStory = (editId = null) => {
             populateStoryMentionDropdown(); editingStoryId = editId || null; trimmedAudioData.story = "";
-            document.getElementById("storyTrimBox").style.display = "none"; document.getElementById("storyMediaFileInput").value = ""; document.getElementById("storyAudioFileInput").value = "";
+            document.getElementById("storyTrimBox").style.display = "none";
+            document.getElementById("storyMediaFileInput").value = "";
+            document.getElementById("storyAudioFileInput").value = "";
+            document.getElementById("storyPresetSongSelect").value = "";
             if (editingStoryId && storyCacheMap.has(editingStoryId)) {
                 const s = storyCacheMap.get(editingStoryId);
                 document.getElementById("storyModalTitle").innerText = "✏️ Edit 24-Hour Story";
                 document.getElementById("storyImgLabel").innerText = "Replace Image (Optional, < 700 KB)";
                 document.getElementById("storyMentionUserSelect").value = s.mentionedUserId || "";
-                document.getElementById("storyPrivacySelect").value = s.privacy || "public";
+                document.getElementById("storyPrivacySelect").value = normalizePrivacyValue(s.privacy);
                 document.getElementById("storyIsaiifyUrlInput").value = s.songUrl || "";
+                document.getElementById("storySongTitleInput").value = s.songTitle || "";
+                document.getElementById("storyTrimStart").value = s.songTrimStart || 0;
+                document.getElementById("storyTrimEnd").value = s.songTrimEnd || 15;
             } else {
                 editingStoryId = null;
                 document.getElementById("storyModalTitle").innerText = "📸 Add New 24-Hour Story";
@@ -1822,6 +2066,9 @@
                 document.getElementById("storyMentionUserSelect").value = "";
                 document.getElementById("storyPrivacySelect").value = "public";
                 document.getElementById("storyIsaiifyUrlInput").value = "";
+                document.getElementById("storySongTitleInput").value = "";
+                document.getElementById("storyTrimStart").value = 0;
+                document.getElementById("storyTrimEnd").value = 15;
             }
             document.getElementById("addStoryModal").style.display = "flex";
         };
@@ -1833,8 +2080,7 @@
             try {
                 if (!auth.currentUser) return alert("Please login first!");
                 const fileInput = document.getElementById("storyMediaFileInput");
-                const privacy = document.getElementById("storyPrivacySelect").value || "public";
-                const isaiifyUrl = document.getElementById("storyIsaiifyUrlInput").value.trim();
+                const privacy = normalizePrivacyValue(document.getElementById("storyPrivacySelect").value || "public");
                 const audioFileInput = document.getElementById("storyAudioFileInput");
                 const mentionSel = document.getElementById("storyMentionUserSelect");
                 const mentionedUserId = mentionSel ? mentionSel.value : "";
@@ -1843,34 +2089,46 @@
                 const imgFile = fileInput?.files?.[0];
                 if (!imgFile && !existing) return alert("Select an image for your story!");
                 const mediaUrl = imgFile ? await readFileAsDataUrlSafe(imgFile, "Story image") : existing.mediaUrl;
-                let finalSongUrl = trimmedAudioData.story || isaiifyUrl;
-                if (!finalSongUrl && audioFileInput?.files?.[0]) finalSongUrl = await readFileAsDataUrlSafe(audioFileInput.files[0], "Story audio");
-                await saveStoryToDb(mediaUrl, privacy, finalSongUrl, mentionedUserId, mentionedUserName, existing);
+                if (!trimmedAudioData.story && !document.getElementById("storyIsaiifyUrlInput")?.value.trim() && audioFileInput?.files?.[0]) {
+                    const uploadedAudio = await readFileAsDataUrlSafe(audioFileInput.files[0], "Story audio");
+                    document.getElementById("storyIsaiifyUrlInput").value = uploadedAudio;
+                }
+                const songMeta = resolveAutoSongPayload("story");
+                await saveStoryToDb(mediaUrl, privacy, songMeta, mentionedUserId, mentionedUserName, existing);
             } catch (err) { alert("❌ " + err.message); }
         };
 
-        async function saveStoryToDb(mediaUrl, privacy, songUrl, mentionedUserId, mentionedUserName, existing = null) {
+        async function saveStoryToDb(mediaUrl, privacy, songMeta, mentionedUserId, mentionedUserName, existing = null) {
             const myName = document.getElementById("displayName").innerText;
             const safeAvatar = (selectedAvatarEmoji && selectedAvatarEmoji.length < 400000) ? selectedAvatarEmoji : "👨‍💻";
+            const normalizedPrivacy = normalizePrivacyValue(privacy);
             if (editingStoryId && existing) {
-                await updateDoc(doc(db, "stories", editingStoryId), { mediaUrl, privacy, songUrl: songUrl || "", mentionedUserId: mentionedUserId || "", mentionedUserName: mentionedUserName || "", edited: true });
+                await updateDoc(doc(db, "stories", editingStoryId), {
+                    mediaUrl, privacy: normalizedPrivacy,
+                    songUrl: songMeta.songUrl || "", songTitle: songMeta.songTitle || "",
+                    songTrimStart: songMeta.songTrimStart || 0, songTrimEnd: songMeta.songTrimEnd || 0,
+                    mentionedUserId: mentionedUserId || "", mentionedUserName: mentionedUserName || "", edited: true
+                });
                 closeAddStoryModal(); alert("✏️ Story updated!"); return;
             }
             const storyDoc = await addDoc(collection(db, "stories"), {
-                userId: auth.currentUser.uid, userName: myName, userAvatar: safeAvatar, mediaUrl, privacy, songUrl: songUrl || "",
-                mentionedUserId: mentionedUserId || "", mentionedUserName: mentionedUserName || "", viewers: [], viewerNames: {}, likes: [], createdAt: serverTimestamp()
+                userId: auth.currentUser.uid, userName: myName, userAvatar: safeAvatar, mediaUrl, privacy: normalizedPrivacy,
+                songUrl: songMeta.songUrl || "", songTitle: songMeta.songTitle || "",
+                songTrimStart: songMeta.songTrimStart || 0, songTrimEnd: songMeta.songTrimEnd || 0,
+                mentionedUserId: mentionedUserId || "", mentionedUserName: mentionedUserName || "",
+                unlimitedViews: true, totalViews: 0, viewers: [], viewerNames: {}, likes: [], createdAt: serverTimestamp()
             });
             if (mentionedUserId && mentionedUserId !== auth.currentUser.uid) {
                 await addDoc(collection(db, "story_mentions"), { toUserId: mentionedUserId, fromUserId: auth.currentUser.uid, fromUserName: myName, storyId: storyDoc.id, storyMediaUrl: mediaUrl, read: false, createdAt: serverTimestamp() });
                 const roomId = [auth.currentUser.uid, mentionedUserId].sort().join('_');
                 await addDoc(collection(db, "messages"), { text: `📣 ${myName} mentioned you in their story!`, mediaUrl, mediaType: "story_mention", storyFromName: myName, senderId: auth.currentUser.uid, senderName: myName, chatRoom: roomId, status: 'sent', reactions: {}, createdAt: serverTimestamp() });
             }
-            closeAddStoryModal(); alert(mentionedUserId ? `Story published for 24h & @${mentionedUserName} notified!` : "Story published for 24 hours!");
+            closeAddStoryModal(); alert(mentionedUserId ? `${normalizedPrivacy === "public" ? "Public" : "Private"} story published with unlimited views & @${mentionedUserName} notified!` : `${normalizedPrivacy === "public" ? "Public" : "Private"} story published for 24h with unlimited views & auto-song!`);
         }
 
         window.addMentionedStoryToMyStory = async (storyMediaUrl, fromName) => {
             if(!auth.currentUser || !storyMediaUrl) return;
-            await addDoc(collection(db, "stories"), { userId: auth.currentUser.uid, userName: document.getElementById("displayName").innerText, userAvatar: selectedAvatarEmoji, mediaUrl: storyMediaUrl, privacy: "public", songUrl: "", repostedFrom: fromName || "", viewers: [], viewerNames: {}, likes: [], createdAt: serverTimestamp() });
+            await addDoc(collection(db, "stories"), { userId: auth.currentUser.uid, userName: document.getElementById("displayName").innerText, userAvatar: selectedAvatarEmoji, mediaUrl: storyMediaUrl, privacy: "public", songUrl: "", songTitle: "", repostedFrom: fromName || "", unlimitedViews: true, totalViews: 0, viewers: [], viewerNames: {}, likes: [], createdAt: serverTimestamp() });
             alert("🎉 Added to your 24-hour Story!");
         };
 
@@ -1884,11 +2142,13 @@
                     let s = docSnap.data(); let sId = docSnap.id; storyCacheMap.set(sId, s);
                     if(now - (s.createdAt?.toMillis ? s.createdAt.toMillis() : now) > TWENTY_FOUR_HOURS_MS) continue;
                     if(auth.currentUser && s.userId === auth.currentUser.uid) { hasMyStory = true; document.getElementById("myStoryThumb").innerHTML = `<img src="${s.mediaUrl}" alt="My Story">`; }
-                    if(await checkCanView(s.userId, s.privacy || "public") && auth.currentUser) {
+                    const privacyMode = normalizePrivacyValue(s.privacy);
+                    if(await checkCanView(s.userId, privacyMode) && auth.currentUser) {
                         let hasSeen = Array.isArray(s.viewers) && s.viewers.includes(auth.currentUser.uid);
                         const av = s.userAvatar || "👤";
-                        const seenCount = Array.isArray(s.viewers) ? s.viewers.length : 0;
-                        storiesHtml += `<div class="story-ring ${hasSeen ? 'seen' : ''}" onclick="openStoryViewer('${sId}')" title="${s.userName || 'Story'} • ${seenCount} seen"><div class="story-thumb">${av.startsWith('data:') ? `<img src="${av}" alt="Avatar">` : av}</div></div>`;
+                        const viewsTotal = Math.max(Array.isArray(s.viewers) ? s.viewers.length : 0, typeof s.totalViews === "number" ? s.totalViews : 0);
+                        const modeTag = privacyMode === "private" ? "Private" : "Public";
+                        storiesHtml += `<div class="story-ring ${hasSeen ? 'seen' : ''}" onclick="openStoryViewer('${sId}')" title="${s.userName || 'Story'} (${modeTag}) • ${viewsTotal} views • Unlimited"><div class="story-thumb">${av.startsWith('data:') ? `<img src="${av}" alt="Avatar">` : av}</div></div>`;
                     }
                 }
                 if(!hasMyStory) document.getElementById("myStoryThumb").innerHTML = "➕";
@@ -1899,36 +2159,51 @@
         window.openStoryViewer = async (storyId) => {
             let s = storyCacheMap.get(storyId);
             if (!s) { const snap = await getDoc(doc(db, "stories", storyId)); if (!snap.exists()) return alert("Story not found."); s = snap.data(); storyCacheMap.set(storyId, s); }
+            if (!(await checkCanView(s.userId, s.privacy || "public"))) return alert("🔒 This story is private.");
             currentViewingStoryId = storyId; currentStoryOwnerId = s.userId;
-            const viewers = Array.isArray(s.viewers) ? [...s.viewers] : [], likes = Array.isArray(s.likes) ? [...s.likes] : [];
+
+            const viewers = Array.isArray(s.viewers) ? [...s.viewers] : [];
+            const likes = Array.isArray(s.likes) ? [...s.likes] : [];
             const viewerNames = { ...(s.viewerNames || {}) };
-            document.getElementById("viewerUserName").innerText = `${s.userName || "NEXORA User"}${s.edited ? ' (edited)' : ''}`;
+            const nextTotalViews = Math.max(viewers.length, typeof s.totalViews === "number" ? s.totalViews : 0) + 1;
+
+            if (auth.currentUser && !viewers.includes(auth.currentUser.uid)) {
+                viewers.push(auth.currentUser.uid);
+            }
+            if (auth.currentUser) {
+                viewerNames[auth.currentUser.uid] = document.getElementById("displayName")?.innerText || "User";
+            }
+
+            s = { ...s, viewers, viewerNames, totalViews: nextTotalViews, unlimitedViews: true };
+            storyCacheMap.set(storyId, s);
+
+            const modeLabel = normalizePrivacyValue(s.privacy) === "private" ? "Private" : "Public";
+            document.getElementById("viewerUserName").innerText = `${s.userName || "NEXORA User"} (${modeLabel})${s.edited ? ' • edited' : ''}`;
             document.getElementById("viewerUserMentionTag").innerText = s.mentionedUserName ? `📣 Mentioned @${s.mentionedUserName}` : "";
             const av = s.userAvatar || "👤";
             document.getElementById("viewerUserAvatar").innerHTML = av.startsWith('data:') ? `<img src="${av}" alt="Avatar">` : av;
             document.getElementById("viewerStoryImage").src = s.mediaUrl || "";
-            document.getElementById("storyViewersCount").innerText = viewers.length;
+            document.getElementById("storyViewersCount").innerText = nextTotalViews;
+            document.getElementById("storyUniqueViewersCount").innerText = viewers.length;
             document.getElementById("storyLikesCount").innerText = likes.length;
+
             const likeBtn = document.getElementById("storyLikeBtn"), isLiked = auth.currentUser && likes.includes(auth.currentUser.uid);
             likeBtn.innerText = isLiked ? "❤️ Liked" : "🤍 Like"; likeBtn.style.background = isLiked ? "#ef4444" : "rgba(255,255,255,0.2)";
             const isMine = Boolean(auth.currentUser && s.userId === auth.currentUser.uid);
             document.getElementById("editStoryBtn").style.display = isMine ? "inline-block" : "none";
             document.getElementById("deleteStoryBtn").style.display = isMine ? "inline-block" : "none";
-            const audioEl = document.getElementById("viewerStoryAudio");
-            if(s.songUrl) { audioEl.src = s.songUrl; audioEl.play().catch(() => {}); } else { audioEl.pause(); audioEl.src = ""; }
+
+            startAutoSongForViewer("story", s.songUrl || "", s.songTitle || "Auto Song", s.songTrimStart || 0, s.songTrimEnd || 0);
             document.getElementById("storyViewerModal").style.display = "flex";
-            if(auth.currentUser && s.userId !== auth.currentUser.uid && !viewers.includes(auth.currentUser.uid)) {
-                viewers.push(auth.currentUser.uid);
-                viewerNames[auth.currentUser.uid] = document.getElementById("displayName")?.innerText || "User";
-                s.viewers = viewers; s.viewerNames = viewerNames; storyCacheMap.set(storyId, s);
-                document.getElementById("storyViewersCount").innerText = viewers.length;
-                await updateDoc(doc(db, "stories", storyId), { viewers, viewerNames }).catch(() => {});
+
+            if (auth.currentUser) {
+                await updateDoc(doc(db, "stories", storyId), { viewers, viewerNames, totalViews: nextTotalViews, unlimitedViews: true }).catch(() => {});
             }
         };
 
         window.closeStoryViewer = () => {
             document.getElementById("storyViewerModal").style.display = "none";
-            const audioEl = document.getElementById("viewerStoryAudio"); if (audioEl) { audioEl.pause(); audioEl.src = ""; }
+            stopViewerAudio("story");
             currentViewingStoryId = null; currentStoryOwnerId = null;
         };
 
