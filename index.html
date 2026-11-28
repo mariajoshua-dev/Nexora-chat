@@ -89,9 +89,9 @@
         @keyframes pulseGlow { 0% { transform: scale(1); box-shadow: 0 0 12px rgba(99,102,241,0.45); } 100% { transform: scale(1.05); box-shadow: 0 0 22px rgba(14,165,233,0.7); } }
         .logo { font-size: 32px; font-weight: 800; margin-bottom: 6px; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 0.8px; } 
         .subtitle { color: var(--muted-text); margin-bottom: 18px; font-size: 13px; font-weight: 600; } 
-        .input-group { text-align: left; margin-top: 14px; } 
-        .input-group label { display: block; margin-bottom: 6px; font-size: 12px; color: #e2e8f0; font-weight: 700; } 
-        input, select, textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--border-color); outline: none; border-radius: 12px; background: rgba(2, 6, 23, 0.55); color: #f8fafc; font-size: 13.5px; font-weight: 500; } 
+        .input-group { text-align: left; margin-top: 12px; } 
+        .input-group label { display: block; margin-bottom: 5px; font-size: 11.5px; color: #e2e8f0; font-weight: 700; } 
+        input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); outline: none; border-radius: 12px; background: rgba(2, 6, 23, 0.55); color: #f8fafc; font-size: 13px; font-weight: 500; } 
         input:focus, select:focus, textarea:focus { border-color: var(--accent-color); }
         
         .password-wrapper { position: relative; width: 100%; }
@@ -131,86 +131,28 @@
             align-items: center;
             text-align: center;
         }
-        .splash-orb-wrap {
-            position: relative;
-            width: 84px;
-            height: 84px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 16px;
-        }
+        .splash-orb-wrap { position: relative; width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
         .splash-spinner-ring {
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
+            position: absolute; inset: 0; border-radius: 50%;
             border: 2px solid rgba(148, 163, 184, 0.14);
-            border-top-color: #6366f1;
-            border-right-color: #0ea5e9;
+            border-top-color: #6366f1; border-right-color: #0ea5e9;
             animation: spinRing 1s linear infinite;
         }
-        @keyframes spinRing {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
+        @keyframes spinRing { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         .splash-core-icon {
-            width: 64px;
-            height: 64px;
-            border-radius: 20px;
-            background: var(--primary-gradient);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 28px;
+            width: 64px; height: 64px; border-radius: 20px; background: var(--primary-gradient);
+            display: flex; align-items: center; justify-content: center; font-size: 28px;
             box-shadow: 0 10px 24px rgba(99, 102, 241, 0.35);
         }
-        .splash-logo { 
-            font-size: 30px; 
-            font-weight: 800; 
-            background: var(--primary-gradient); 
-            -webkit-background-clip: text; 
-            -webkit-text-fill-color: transparent; 
-            letter-spacing: 2.5px;
-        }
-        .splash-sub {
-            color: var(--muted-text);
-            margin-top: 6px;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 0.25px;
-        }
-        .splash-progress-track {
-            width: 100%;
-            max-width: 190px;
-            height: 3.5px;
-            background: rgba(148, 163, 184, 0.14);
-            border-radius: 999px;
-            overflow: hidden;
-            margin-top: 20px;
-        }
-        .splash-progress-bar {
-            width: 45%;
-            height: 100%;
-            background: var(--primary-gradient);
-            border-radius: 999px;
-            animation: loadSlide 1.05s ease-in-out infinite alternate;
-        }
-        @keyframes loadSlide {
-            0% { transform: translateX(-25%); width: 35%; }
-            100% { transform: translateX(135%); width: 55%; }
-        }
-        .splash-version {
-            margin-top: 14px;
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: rgba(148, 163, 184, 0.65);
-        }
+        .splash-logo { font-size: 30px; font-weight: 800; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 2.5px; }
+        .splash-sub { color: var(--muted-text); margin-top: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.25px; }
+        .splash-progress-track { width: 100%; max-width: 190px; height: 3.5px; background: rgba(148, 163, 184, 0.14); border-radius: 999px; overflow: hidden; margin-top: 20px; }
+        .splash-progress-bar { width: 45%; height: 100%; background: var(--primary-gradient); border-radius: 999px; animation: loadSlide 1.05s ease-in-out infinite alternate; }
+        @keyframes loadSlide { 0% { transform: translateX(-25%); width: 35%; } 100% { transform: translateX(135%); width: 55%; } }
+        .splash-version { margin-top: 14px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: rgba(148, 163, 184, 0.65); }
 
         #app { display: none; width: 100%; height: 100%; background: var(--gradient-bg); position: fixed; top: 0; left: 0; overflow: hidden; } 
         .app-container { width: 100%; height: 100%; display: flex; flex-direction: column; background: var(--panel-bg); position: relative; overflow: hidden; } 
-        
         .mobile-view-container { flex: 1; width: 100%; height: 100%; position: relative; overflow: hidden; display: flex; }
         
         .sidebar { width: 100%; height: 100%; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; background: rgba(11, 15, 25, 0.94); position: absolute; top: 0; left: 0; transition: transform 0.25s ease; z-index: 2; } 
@@ -246,83 +188,48 @@
         
         .users-list-container { flex: 1; overflow-y: auto; background: rgba(2, 6, 23, 0.4); border-radius: 12px; padding: 10px; border: 1px solid var(--border-color); } 
         .users-list-container h4 { font-size: 11.5px; font-weight: 700; color: #e2e8f0; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; text-transform: uppercase; letter-spacing: 0.7px; } 
-        
         .create-group-btn { background: var(--accent-color); border: none; color: white; padding: 4px 10px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 700; }
         
         .user-item { 
-            padding: 10px 12px; 
-            border-radius: 14px; 
-            cursor: pointer; 
-            margin-bottom: 8px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: space-between; 
-            gap: 10px;
-            background: rgba(30, 41, 59, 0.5); 
-            border: 1px solid var(--border-color);
-            transition: all 0.2s ease;
+            padding: 10px 12px; border-radius: 14px; cursor: pointer; margin-bottom: 8px; 
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            background: rgba(30, 41, 59, 0.5); border: 1px solid var(--border-color); transition: all 0.2s ease;
         } 
-        .user-item:hover { 
-            background: rgba(51, 65, 85, 0.72); 
-            border-color: rgba(99, 102, 241, 0.45);
-            transform: translateY(-1px);
-        }
+        .user-item:hover { background: rgba(51, 65, 85, 0.72); border-color: rgba(99, 102, 241, 0.45); transform: translateY(-1px); }
         .chat-card-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
         .chat-card-avatar { 
-            width: 44px; 
-            height: 44px; 
-            border-radius: 50%; 
-            background: var(--primary-gradient); 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            font-size: 19px; 
-            position: relative; 
-            flex-shrink: 0;
-            border: 2px solid rgba(255,255,255,0.18);
+            width: 44px; height: 44px; border-radius: 50%; background: var(--primary-gradient); 
+            display: flex; align-items: center; justify-content: center; font-size: 19px; 
+            position: relative; flex-shrink: 0; border: 2px solid rgba(255,255,255,0.18);
         }
         .chat-card-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
         .chat-card-details { min-width: 0; flex: 1; }
         .chat-card-name { font-size: 14px; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 4px; }
         .chat-card-sub { font-size: 11.5px; color: var(--muted-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; margin-top: 2px; }
         .chat-open-pill { 
-            font-size: 11px; 
-            font-weight: 700; 
-            color: #a5b4fc; 
-            background: rgba(99, 102, 241, 0.14); 
-            border: 1px solid rgba(99, 102, 241, 0.35); 
-            padding: 4px 9px; 
-            border-radius: 20px; 
-            flex-shrink: 0;
+            font-size: 11px; font-weight: 700; color: #a5b4fc; background: rgba(99, 102, 241, 0.14); 
+            border: 1px solid rgba(99, 102, 241, 0.35); padding: 4px 9px; border-radius: 20px; flex-shrink: 0;
         }
 
         #chatList.reels-scroll-mode {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            scroll-snap-type: y mandatory;
-            scroll-behavior: smooth;
-            padding: 6px;
+            display: flex; flex-direction: column; gap: 14px;
+            scroll-snap-type: y mandatory; scroll-behavior: smooth; padding: 6px;
         }
-
         .reel-card {
             background: linear-gradient(160deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.88));
-            border: 1px solid rgba(148, 163, 184, 0.22);
-            border-radius: 18px;
-            padding: 12px;
-            margin-bottom: 4px;
-            scroll-snap-align: start;
-            scroll-snap-stop: always;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-            flex-shrink: 0;
+            border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 18px; padding: 12px; margin-bottom: 4px;
+            scroll-snap-align: start; scroll-snap-stop: always;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45); flex-shrink: 0;
         }
-        .reel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12.5px; font-weight: 700; }
-        .reel-media { width: 100%; height: 280px; object-fit: cover; border-radius: 14px; background: #020617; margin-bottom: 10px; }
-        .reel-caption { font-size: 13px; font-weight: 500; color: #f8fafc; margin-bottom: 8px; }
+        .reel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12.5px; font-weight: 700; gap: 6px; }
+        .reel-media { width: 100%; height: 260px; object-fit: cover; border-radius: 14px; background: #020617; margin-bottom: 10px; }
+        .reel-caption { font-size: 13px; font-weight: 500; color: #f8fafc; margin-bottom: 6px; }
+        .reel-meta-line { font-size: 11px; color: #cbd5e1; margin-bottom: 8px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
         .reel-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border-color); }
         .reel-action-btn { background: rgba(255,255,255,0.08); border: 1px solid var(--border-color); color: #f8fafc; padding: 6px 12px; border-radius: 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
-        .reel-comments-box { margin-top: 8px; background: rgba(2, 6, 23, 0.55); border-radius: 10px; padding: 7px 9px; max-height: 95px; overflow-y: auto; font-size: 11.5px; }
-        .reel-comment-item { padding: 4px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.08); }
+        .reel-comments-box { margin-top: 8px; background: rgba(2, 6, 23, 0.55); border-radius: 10px; padding: 7px 9px; max-height: 115px; overflow-y: auto; font-size: 11.5px; }
+        .reel-comment-item { padding: 5px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.08); display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+        .mini-btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(148,163,184,0.25); color: #f8fafc; border-radius: 6px; padding: 2px 6px; font-size: 10px; font-weight: 700; cursor: pointer; }
 
         .chat-area { width: 100%; height: 100%; display: flex; flex-direction: column; position: absolute; top: 0; left: 0; background: rgba(11, 15, 25, 0.9); background-size: cover; background-position: center; transition: transform 0.25s ease; z-index: 1; transform: translateX(100%); } 
         .chat-area.active-mobile { transform: translateX(0); z-index: 3; }
@@ -333,115 +240,37 @@
         .back-btn-mobile { background: none; border: none; color: white; font-size: 18px; font-weight: 700; cursor: pointer; padding-right: 4px; display: none; }
         @media (max-width: 1024px) { .back-btn-mobile { display: inline-block; } }
 
-        .header-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--primary-gradient); display: flex; align-items: center; justify-content: center; font-size: 17px; overflow: hidden; border: 1.5px solid rgba(255,255,255,0.25); flex-shrink: 0; }
+        .header-avatar-wrap { position: relative; width: 40px; height: 40px; flex-shrink: 0; }
+        .header-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--primary-gradient); display: flex; align-items: center; justify-content: center; font-size: 17px; overflow: hidden; border: 1.5px solid rgba(255,255,255,0.25); }
         .header-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
         .header-actions { display: flex; align-items: center; gap: 8px; }
-        
         .aesthetic-call-btn { 
             background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(14, 165, 233, 0.22)); 
-            border: 1px solid rgba(52, 211, 153, 0.45); 
-            color: #6ee7b7; 
-            padding: 7px 13px; 
-            border-radius: 20px; 
-            display: inline-flex; 
-            align-items: center; 
-            gap: 6px; 
-            font-size: 12px; 
-            font-weight: 700; 
-            cursor: pointer;
-            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.18);
-            transition: all 0.2s ease;
+            border: 1px solid rgba(52, 211, 153, 0.45); color: #6ee7b7; padding: 7px 13px; border-radius: 20px; 
+            display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.18); transition: all 0.2s ease;
         }
-        .aesthetic-call-btn:hover {
-            background: linear-gradient(135deg, #10b981, #0ea5e9);
-            color: #ffffff;
-            transform: scale(1.04);
-            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
-        }
+        .aesthetic-call-btn:hover { background: linear-gradient(135deg, #10b981, #0ea5e9); color: #ffffff; transform: scale(1.04); }
 
         .call-screen-overlay {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: radial-gradient(circle at top, #1e1b4b 0%, #090d16 65%, #05070d 100%);
-            display: none;
-            flex-direction: column;
-            justify-content: space-between;
-            align-items: center;
-            padding: 48px 24px;
-            z-index: 6000;
-            backdrop-filter: blur(20px);
+            display: none; flex-direction: column; justify-content: space-between; align-items: center;
+            padding: 48px 24px; z-index: 6000; backdrop-filter: blur(20px);
         }
-        .call-top-badge {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            color: #a5b4fc;
-            letter-spacing: 0.5px;
-        }
-        .call-center-info {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-        .call-avatar-ring {
-            width: 112px;
-            height: 112px;
-            border-radius: 50%;
-            padding: 4px;
-            background: var(--primary-gradient);
-            box-shadow: 0 0 0 12px rgba(99, 102, 241, 0.12), 0 0 36px rgba(14, 165, 233, 0.45);
-            margin-bottom: 18px;
-            animation: callPulse 2s infinite ease-in-out;
-        }
-        @keyframes callPulse {
-            0%, 100% { box-shadow: 0 0 0 8px rgba(99, 102, 241, 0.14), 0 0 28px rgba(14, 165, 233, 0.4); }
-            50% { box-shadow: 0 0 0 18px rgba(99, 102, 241, 0.05), 0 0 42px rgba(14, 165, 233, 0.65); }
-        }
-        .call-avatar-inner {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            background: #0f172a;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 46px;
-            overflow: hidden;
-        }
+        .call-top-badge { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; color: #a5b4fc; letter-spacing: 0.5px; }
+        .call-center-info { display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .call-avatar-ring { width: 112px; height: 112px; border-radius: 50%; padding: 4px; background: var(--primary-gradient); box-shadow: 0 0 0 12px rgba(99, 102, 241, 0.12), 0 0 36px rgba(14, 165, 233, 0.45); margin-bottom: 18px; animation: callPulse 2s infinite ease-in-out; }
+        @keyframes callPulse { 0%, 100% { box-shadow: 0 0 0 8px rgba(99, 102, 241, 0.14), 0 0 28px rgba(14, 165, 233, 0.4); } 50% { box-shadow: 0 0 0 18px rgba(99, 102, 241, 0.05), 0 0 42px rgba(14, 165, 233, 0.65); } }
+        .call-avatar-inner { width: 100%; height: 100%; border-radius: 50%; background: #0f172a; display: flex; align-items: center; justify-content: center; font-size: 46px; overflow: hidden; }
         .call-avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
         .call-user-name { font-size: 24px; color: #f8fafc; margin-bottom: 6px; }
         .call-status-text { font-size: 14px; color: #38bdf8; font-weight: 600; }
         .call-device-note { font-size: 11.5px; color: #94a3b8; margin-top: 6px; font-weight: 500; }
-        .call-controls-bar {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            background: rgba(15, 23, 42, 0.78);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            padding: 16px 28px;
-            border-radius: 40px;
-            box-shadow: 0 12px 32px rgba(0,0,0,0.6);
-        }
+        .call-controls-bar { display: flex; align-items: center; gap: 24px; background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(255, 255, 255, 0.12); padding: 16px 28px; border-radius: 40px; box-shadow: 0 12px 32px rgba(0,0,0,0.6); }
         .call-control-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-        .call-circle-btn {
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            border: none;
-            font-size: 21px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.18s ease, background 0.2s ease;
-        }
-        .call-circle-btn:active { transform: scale(0.92); }
+        .call-circle-btn { width: 56px; height: 56px; border-radius: 50%; border: none; font-size: 21px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.18s ease, background 0.2s ease; }
         .btn-mute { background: rgba(255, 255, 255, 0.12); color: #f8fafc; border: 1px solid rgba(255,255,255,0.18); }
         .btn-mute.muted { background: #f59e0b; color: #0f172a; }
         .btn-speaker { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; border: 1px solid rgba(125, 211, 252, 0.35); }
@@ -450,38 +279,26 @@
         .call-control-label { font-size: 11px; font-weight: 600; color: #cbd5e1; }
 
         .crop-stage {
-            width: 210px;
-            height: 210px;
-            margin: 10px auto;
-            border-radius: 50%;
-            overflow: hidden;
-            position: relative;
-            border: 3px solid var(--accent-color);
-            background: #020617;
-            touch-action: none;
-            cursor: grab;
+            width: 190px; height: 190px; margin: 8px auto; border-radius: 50%;
+            overflow: hidden; position: relative; border: 3px solid var(--accent-color);
+            background: #020617; touch-action: none; cursor: grab;
         }
         .crop-stage:active { cursor: grabbing; }
         .crop-stage img {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform-origin: center center;
-            max-width: none;
-            user-select: none;
-            -webkit-user-drag: none;
+            position: absolute; top: 50%; left: 50%;
+            transform-origin: center center; max-width: none;
+            user-select: none; -webkit-user-drag: none;
         }
 
         .pinned-msg-banner { background: rgba(99, 102, 241, 0.2); border-bottom: 1px solid rgba(99, 102, 241, 0.45); padding: 7px 12px; font-size: 12px; font-weight: 600; display: none; justify-content: space-between; align-items: center; color: #e0e7ff; z-index: 4; }
-        .typing-floating-banner { position: absolute; top: 62px; left: 50%; transform: translateX(-50%); background: rgba(99, 102, 241, 0.3); backdrop-filter: blur(10px); border: 1px solid rgba(99, 102, 241, 0.5); color: #f8fafc; padding: 4px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; font-style: italic; z-index: 15; display: none; }
+        .typing-floating-banner { position: absolute; top: 64px; left: 50%; transform: translateX(-50%); background: rgba(99, 102, 241, 0.88); backdrop-filter: blur(10px); border: 1px solid rgba(165, 180, 252, 0.65); color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 11.5px; font-weight: 700; z-index: 15; display: none; box-shadow: 0 6px 18px rgba(0,0,0,0.45); }
 
         .messages { flex: 1; padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: rgba(2, 6, 23, 0.35); } 
-        
         .message-wrapper { position: relative; width: 100%; display: flex; flex-direction: column; transition: transform 0.2s ease; }
         .message-wrapper.sent-wrap { align-items: flex-end; }
         .message-wrapper.received-wrap { align-items: flex-start; }
 
-        .message { max-width: 82%; padding: 10px 13px; border-radius: 15px; background: rgba(30, 41, 59, 0.88); backdrop-filter: blur(6px); word-break: break-word; font-size: 13.5px; line-height: 1.5; font-weight: 500; position: relative; border: 1px solid var(--border-color); cursor: pointer; user-select: none; } 
+        .message { max-width: 84%; padding: 10px 13px; border-radius: 15px; background: rgba(30, 41, 59, 0.88); backdrop-filter: blur(6px); word-break: break-word; font-size: 13.5px; line-height: 1.5; font-weight: 500; position: relative; border: 1px solid var(--border-color); cursor: pointer; user-select: none; } 
         .sent { background: var(--primary-gradient); border: none; color: #ffffff; } 
         
         .sender-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 8px; } 
@@ -491,9 +308,10 @@
         .tick { font-size: 11px; opacity: 0.85; } 
         .tick.blue { color: #38bdf8; font-weight: 800; }
         
-        .action-btns-row { display: flex; gap: 5px; align-items: center; }
-        .action-icon-btn { background: none; border: none; cursor: pointer; font-size: 12px; opacity: 0.85; }
+        .action-btns-row { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+        .action-icon-btn { background: none; border: none; cursor: pointer; font-size: 12px; opacity: 0.9; }
         .delete-btn { color: #fecaca; font-size: 10px; font-weight: 700; } 
+        .edit-msg-btn { color: #e0f2fe; font-size: 10px; font-weight: 700; }
         .download-btn { color: #38bdf8; font-size: 11px; font-weight: 700; text-decoration: underline; background:none; border:none; cursor:pointer; }
 
         .story-mention-card { background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 8px; margin-top: 6px; }
@@ -502,17 +320,14 @@
 
         .msg-reactions-badge { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 5px; }
         .reaction-pill { background: rgba(2, 6, 23, 0.65); border: 1px solid rgba(255,255,255,0.2); padding: 2px 7px; border-radius: 12px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; color: #f8fafc; }
-        .reaction-pill:hover { border-color: #f87171; }
 
         .reactions-popup-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); display: none; justify-content: center; align-items: center; z-index: 5000; backdrop-filter: blur(4px); }
         .reactions-grid-box { background: #0f172a; border: 1px solid var(--border-color); border-radius: 20px; padding: 16px; width: min(330px, 92%); text-align: center; box-shadow: 0 12px 32px rgba(0,0,0,0.8); }
         .reactions-20-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; }
-        .reaction-emoji-item { font-size: 22px; cursor: pointer; padding: 6px; background: rgba(30, 41, 59, 0.7); border-radius: 11px; transition: transform 0.1s; }
-        .reaction-emoji-item:active { transform: scale(1.18); background: rgba(99, 102, 241, 0.35); }
+        .reaction-emoji-item { font-size: 22px; cursor: pointer; padding: 6px; background: rgba(30, 41, 59, 0.7); border-radius: 11px; }
         .remove-reaction-btn { width: 100%; padding: 7px; background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; border-radius: 10px; cursor: pointer; font-size: 11px; font-weight: 700; margin-top: 4px; }
 
         .active-reply-container { display: none; background: rgba(15, 23, 42, 0.96); padding: 7px 12px; border-top: 1px solid var(--border-color); justify-content: space-between; align-items: center; font-size: 11px; }
-        
         .message-input { display: flex; gap: 6px; padding: 10px 12px; border-top: 1px solid var(--border-color); background: rgba(11, 15, 25, 0.92); backdrop-filter: blur(12px); align-items: center; flex-shrink: 0; z-index: 5; } 
         .message-input input { flex: 1; min-width: 0; padding: 11px 13px; font-size: 13.5px; border-radius: 20px; } 
         .attach-btn, .snap-btn-icon, .sticker-btn-icon, .mic-btn { background: transparent; border: none; color: #cbd5e1; font-size: 18px; cursor: pointer; padding: 4px; }
@@ -523,23 +338,23 @@
         .voice-play-btn { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.2); border: none; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px; }
 
         .send-btn { width: 40px; height: 40px; background: var(--primary-gradient); font-size: 14px; font-weight: 700; color: white; display: flex; align-items: center; justify-content: center; border: none; border-radius: 50%; cursor: pointer; flex-shrink: 0; } 
-        .media-preview { max-width: 210px; border-radius: 10px; margin-top: 5px; display: block; }
+        .media-preview { max-width: 220px; max-height: 220px; object-fit: cover; border-radius: 10px; margin-top: 5px; display: block; }
         
         .stickers-popup { position: absolute; bottom: 65px; left: 10px; width: min(320px, 94%); background: rgba(15, 23, 42, 0.97); backdrop-filter: blur(15px); border: 1px solid var(--border-color); border-radius: 16px; padding: 12px; display: none; flex-direction: column; z-index: 100; }
         .stickers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-height: 180px; overflow-y: auto; margin-top: 8px; }
         .sticker-item { width: 100%; aspect-ratio: 1; background: rgba(30, 41, 59, 0.6); border: 1px solid var(--border-color); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; }
 
         .story-viewer-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); display: none; flex-direction: column; justify-content: space-between; align-items: center; z-index: 4000; padding: 20px; }
-        .story-container { width: min(350px, 94%); height: 76vh; background: #0f172a; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; position: relative; border: 1px solid var(--border-color); }
+        .story-container { width: min(350px, 94%); height: 78vh; background: #0f172a; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; position: relative; border: 1px solid var(--border-color); }
         .story-media { width: 100%; flex: 1; object-fit: cover; background: #000; }
         .story-header-bar { position: absolute; top: 0; left: 0; width: 100%; padding: 12px; background: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent); display: flex; justify-content: space-between; align-items: center; z-index: 5; }
         .story-footer-bar { position: absolute; bottom: 0; left: 0; width: 100%; padding: 14px; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); display: flex; justify-content: space-between; align-items: center; z-index: 5; }
 
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(2, 6, 23, 0.78); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 10px; backdrop-filter: blur(6px); }
-        .modal-content { background: #0f172a; padding: 18px; border-radius: 20px; width: min(370px, 94%); text-align: center; border: 1px solid var(--border-color); max-height: 88vh; overflow-y: auto; }
+        .modal-content { background: #0f172a; padding: 18px; border-radius: 20px; width: min(380px, 94%); text-align: center; border: 1px solid var(--border-color); max-height: 88vh; overflow-y: auto; }
         .avatar-preview-box { width: 68px; height: 68px; margin: 0 auto 8px; border-radius: 50%; background: var(--primary-gradient); display: flex; align-items: center; justify-content: center; font-size: 30px; border: 2px solid rgba(255,255,255,0.25); overflow: hidden; }
         .avatar-preview-box img { width: 100%; height: 100%; object-fit: cover; }
-        .outfit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+        .outfit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
         .outfit-card { padding: 8px 4px; background: rgba(30, 41, 59, 0.65); border: 1px solid var(--border-color); border-radius: 8px; cursor: pointer; font-size: 10px; font-weight: 700; text-align: center; color: #f8fafc; }
         .group-member-checkbox-item { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; background: rgba(30, 41, 59, 0.5); border-radius: 6px; margin-bottom: 4px; font-size: 11px; font-weight: 600; }
         .group-members-pill-box { background: rgba(2, 6, 23, 0.5); border: 1px solid var(--border-color); border-radius: 8px; padding: 8px; margin-bottom: 8px; text-align: left; font-size: 11px; color: #cbd5e1; }
@@ -549,14 +364,20 @@
         .search-result-item { padding: 6px 8px; font-size: 11px; font-weight: 600; border-bottom: 1px solid rgba(148, 163, 184, 0.08); display: flex; justify-content: space-between; align-items: center; }
 
         .camera-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.96); display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 2000; padding: 10px; }
-        .camera-view { width: min(350px, 94%); height: 42vh; border-radius: 16px; object-fit: cover; background: #000; border: 2px solid var(--accent-color); cursor: pointer; }
-        .filter-options-bar { display: flex; gap: 6px; margin: 10px 0; overflow-x: auto; max-width: 94%; padding: 4px; }
+        .camera-stage-wrap { width: min(350px, 94%); height: 40vh; border-radius: 16px; overflow: hidden; background: #000; border: 2px solid var(--accent-color); position: relative; display: flex; align-items: center; justify-content: center; }
+        .camera-view { width: 100%; height: 100%; object-fit: cover; transform-origin: center center; transition: transform 0.1s ease-out; }
+        .filter-options-bar { display: flex; gap: 6px; margin: 8px 0; overflow-x: auto; max-width: 94%; padding: 4px; }
         .filter-chip { background: rgba(30, 41, 59, 0.7); border: 1px solid var(--border-color); color: #cbd5e1; padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
         .filter-chip.active { background: var(--accent-color); border-color: white; color: white; font-weight: 800; }
-        .camera-controls { display: flex; gap: 12px; margin-top: 6px; }
-        .cam-btn { padding: 9px 20px; border-radius: 30px; border: none; font-weight: 700; cursor: pointer; color: white; font-size: 12px; }
+        .camera-controls { display: flex; gap: 10px; margin-top: 6px; flex-wrap: wrap; justify-content: center; }
+        .cam-btn { padding: 9px 16px; border-radius: 30px; border: none; font-weight: 700; cursor: pointer; color: white; font-size: 11.5px; }
         .capture-btn { background: #22c55e; color: #052e16; font-weight: 800; }
+        .video-snap-btn { background: #0ea5e9; color: #ffffff; font-weight: 800; }
         .close-cam-btn { background: #ef4444; }
+
+        .trim-box { background: rgba(2, 6, 23, 0.65); border: 1px solid rgba(99, 102, 241, 0.35); border-radius: 10px; padding: 8px; margin-top: 6px; font-size: 11px; text-align: left; }
+        .trim-row { display: flex; gap: 6px; align-items: center; margin-top: 5px; }
+        .trim-row input { padding: 5px 8px; font-size: 11px; }
 
         .f-normal { filter: none; }
         .f-cyberpunk { filter: contrast(150%) saturate(200%) hue-rotate(310deg); }
@@ -669,15 +490,18 @@
                         <button onclick="unpinMessage()" style="background:none; border:none; color:#fca5a5; cursor:pointer; font-size:11px; font-weight:700;">Unpin</button>
                     </div>
 
-                    <div class="typing-floating-banner" id="typingIndicator">✍️ Typing.....</div>
+                    <div class="typing-floating-banner" id="typingIndicator">✍️ Typing...</div>
 
                     <div class="chat-header">
                         <div class="chat-header-profile" onclick="openSelectedUserProfile()">
                             <button class="back-btn-mobile" onclick="backToSidebar(event)">←</button>
-                            <div class="header-avatar" id="headerUserAvatar">👤</div>
+                            <div class="header-avatar-wrap">
+                                <div class="header-avatar" id="headerUserAvatar">👤</div>
+                                <span id="headerStatusDot" class="offline-dot"></span>
+                            </div>
                             <div style="min-width: 0;">
                                 <h3 id="chatTitle" style="font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Select a Chat</h3>
-                                <small id="chatSub" style="font-size: 11px; font-weight: 600; color: var(--muted-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;">● Tap for profile</small>
+                                <small id="chatSub" style="font-size: 11px; font-weight: 600; color: var(--muted-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;">Tap for profile</small>
                             </div>
                         </div>
                         <div class="header-actions">
@@ -712,7 +536,7 @@
                     </div>
 
                     <div class="message-input" id="messageInputArea">
-                        <button class="snap-btn-icon" onclick="openCameraModal()" title="Take Live Snap">📸</button>
+                        <button class="snap-btn-icon" onclick="openCameraModal()" title="Photo or Video Snap">📸</button>
                         <button class="sticker-btn-icon" onclick="toggleStickersPanel()" title="Nexora Stickers">🌟</button>
                         <label class="attach-btn" title="Send Attachment">
                             📎 <input type="file" id="mediaInput" accept="image/*,video/*,application/pdf,text/plain,application/zip" style="display:none;" onclick="event.stopPropagation();" onchange="handleMediaUpload(event)">
@@ -734,6 +558,7 @@
         </div>
     </div>
 
+    <!-- CALL OVERLAY -->
     <div class="call-screen-overlay" id="voiceCallOverlay">
         <div class="call-top-badge">🎙️ Live Mic & Speaker • NEXORA Voice</div>
         <div class="call-center-info">
@@ -761,6 +586,7 @@
         </div>
     </div>
 
+    <!-- REACTIONS MODAL -->
     <div class="reactions-popup-overlay" id="reactionsModal">
         <div class="reactions-grid-box">
             <h3 style="font-size:15px; font-weight:800; color:#a5b4fc; margin-bottom:4px;">React with Emoji</h3>
@@ -771,22 +597,24 @@
         </div>
     </div>
 
+    <!-- ADD / EDIT REEL MODAL -->
     <div class="modal-overlay" id="addReelModal">
         <div class="modal-content">
-            <h3 style="margin-bottom:10px; color:#f8fafc; font-size: 16px; font-weight: 800;">🎬 Upload a Permanent Reel</h3>
+            <h3 id="reelModalTitle" style="margin-bottom:10px; color:#f8fafc; font-size: 16px; font-weight: 800;">🎬 Upload a Permanent Reel</h3>
             <div class="input-group">
-                <label>Select Video or Photo (&lt; 700 KB)</label>
+                <label id="reelFileLabel">Select Video or Photo (&lt; 700 KB)</label>
                 <input type="file" id="reelMediaInput" accept="video/*,image/*" style="font-size:11px; padding:6px;">
             </div>
             <div class="input-group">
                 <label>Caption</label>
                 <textarea id="reelCaptionInput" rows="2" placeholder="Write a caption for your reel..."></textarea>
             </div>
-            <button onclick="publishNewReel()" style="width:100%; padding:10px; background:var(--primary-gradient); color:white; border:none; border-radius:10px; font-weight:800; cursor:pointer; margin-top:12px; font-size:12px;">Publish Reel</button>
+            <button onclick="publishNewReel()" style="width:100%; padding:10px; background:var(--primary-gradient); color:white; border:none; border-radius:10px; font-weight:800; cursor:pointer; margin-top:12px; font-size:12px;">Save Reel</button>
             <button onclick="closeAddReelModal()" style="width:100%; padding:6px; background:transparent; color:#94a3b8; font-weight:700; border:none; cursor:pointer; font-size:11px; margin-top:6px;">Cancel</button>
         </div>
     </div>
 
+    <!-- NOTE VIEWER MODAL -->
     <div class="story-viewer-overlay" id="noteViewerModal">
         <div class="story-container" style="background:#0f172a; padding:16px; justify-content: space-between;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -798,9 +626,12 @@
             </div>
             <audio id="viewerNoteAudio" loop style="display:none;"></audio>
             <div style="display:flex; flex-direction:column; gap:6px;">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
                     <button id="noteLikeBtn" onclick="toggleNoteLike()" style="background:rgba(255,255,255,0.14); border:none; padding:6px 14px; border-radius:20px; color:white; font-size:12px; font-weight:700; cursor:pointer;">🤍 Like (<span id="noteLikesCount">0</span>)</button>
-                    <button id="deleteNoteBtn" onclick="deleteCurrentNote()" style="display:none; background:#ef4444; border:none; padding:6px 12px; border-radius:8px; color:white; font-size:11px; font-weight:800; cursor:pointer;">🗑️ Delete Note</button>
+                    <div style="display:flex; gap:6px;">
+                        <button id="editNoteBtn" onclick="editCurrentNote()" style="display:none; background:#3b82f6; border:none; padding:6px 10px; border-radius:8px; color:white; font-size:11px; font-weight:800; cursor:pointer;">✏️ Edit</button>
+                        <button id="deleteNoteBtn" onclick="deleteCurrentNote()" style="display:none; background:#ef4444; border:none; padding:6px 10px; border-radius:8px; color:white; font-size:11px; font-weight:800; cursor:pointer;">🗑️ Delete</button>
+                    </div>
                 </div>
                 <div style="display:flex; gap:6px; margin-top:4px;">
                     <input type="text" id="noteCommentInput" placeholder="Reply to note..." style="padding:7px 10px; font-size:11px;">
@@ -810,12 +641,13 @@
         </div>
     </div>
 
+    <!-- ADD / EDIT NOTE MODAL (WITH AUDIO TRIMMER) -->
     <div class="modal-overlay" id="addNoteModal">
         <div class="modal-content">
-            <h3 style="margin-bottom:10px; color:#f8fafc; font-size: 16px; font-weight: 800;">💬 Leave a 24-Hour Note</h3>
+            <h3 id="noteModalTitle" style="margin-bottom:8px; color:#f8fafc; font-size: 16px; font-weight: 800;">💬 Leave a 24-Hour Note</h3>
             <div class="input-group">
                 <label>What's on your mind? (Comment)</label>
-                <textarea id="noteCommentText" rows="3" placeholder="Type your note comment..."></textarea>
+                <textarea id="noteCommentText" rows="2" placeholder="Type your note comment..."></textarea>
             </div>
             <div class="input-group">
                 <label>🔒 Who can see this note?</label>
@@ -825,15 +657,27 @@
                 </select>
             </div>
             <div class="input-group">
-                <label>🎵 Song URL / Local Audio (&lt; 700 KB)</label>
+                <label>🎵 Song URL / Local Audio + Trim (&lt; 700 KB)</label>
                 <input type="text" id="noteIsaiifyUrlInput" placeholder="Paste song URL or choose file below..." style="margin-bottom:6px; font-size:11px;">
-                <input type="file" id="noteAudioFileInput" accept="audio/*" style="font-size:11px; padding:4px;">
+                <input type="file" id="noteAudioFileInput" accept="audio/*" style="font-size:11px; padding:4px;" onchange="prepareAudioTrimmer(event, 'note')">
+                <div class="trim-box" id="noteTrimBox" style="display:none;">
+                    <strong>✂️ Trim Song (Seconds):</strong>
+                    <div class="trim-row">
+                        <label>Start:</label>
+                        <input type="number" id="noteTrimStart" min="0" value="0" step="0.5">
+                        <label>End:</label>
+                        <input type="number" id="noteTrimEnd" min="0.5" value="15" step="0.5">
+                        <button type="button" onclick="applyAudioTrim('note')" style="padding:5px 8px; background:#10b981; color:#052e16; border:none; border-radius:7px; font-weight:800; font-size:10.5px; cursor:pointer;">Trim</button>
+                    </div>
+                    <div id="noteTrimStatus" style="color:#38bdf8; margin-top:4px; font-size:10px;"></div>
+                </div>
             </div>
-            <button onclick="publishNewNote()" style="width:100%; padding:10px; background:var(--primary-gradient); color:white; border:none; border-radius:10px; font-weight:800; cursor:pointer; margin-top:12px; font-size:12px;">Share Note (24h)</button>
-            <button onclick="closeAddNoteModal()" style="width:100%; padding:6px; background:transparent; color:#94a3b8; font-weight:700; border:none; cursor:pointer; font-size:11px; margin-top:6px;">Cancel</button>
+            <button onclick="publishNewNote()" style="width:100%; padding:10px; background:var(--primary-gradient); color:white; border:none; border-radius:10px; font-weight:800; cursor:pointer; margin-top:12px; font-size:12px;">Save Note (24h)</button>
+            <button onclick="closeAddNoteModal()" style="width:100%; padding:6px; background:transparent; color:#94a3b8; font-weight:700; border:none; cursor:pointer; font-size:11px; margin-top:4px;">Cancel</button>
         </div>
     </div>
 
+    <!-- STORY VIEWER MODAL -->
     <div class="story-viewer-overlay" id="storyViewerModal">
         <div class="story-container">
             <div class="story-header-bar">
@@ -850,20 +694,24 @@
             <audio id="viewerStoryAudio" loop style="display:none;"></audio>
             <div class="story-footer-bar">
                 <button id="storyLikeBtn" onclick="toggleStoryLike()" style="background:rgba(255,255,255,0.2); border:none; padding:6px 12px; border-radius:20px; color:white; font-size:12px; font-weight:700; cursor:pointer;">🤍 Like</button>
-                <button id="deleteStoryBtn" onclick="deleteCurrentStory()" style="display:none; background:#ef4444; border:none; padding:6px 12px; border-radius:8px; color:white; font-size:11px; font-weight:800; cursor:pointer;">🗑️ Delete Story</button>
+                <div style="display:flex; gap:5px;">
+                    <button id="editStoryBtn" onclick="editCurrentStory()" style="display:none; background:#3b82f6; border:none; padding:6px 10px; border-radius:8px; color:white; font-size:11px; font-weight:800; cursor:pointer;">✏️ Edit</button>
+                    <button id="deleteStoryBtn" onclick="deleteCurrentStory()" style="display:none; background:#ef4444; border:none; padding:6px 10px; border-radius:8px; color:white; font-size:11px; font-weight:800; cursor:pointer;">🗑️ Delete</button>
+                </div>
                 <div id="storySeenAndLikesInfo" style="font-size:10px; font-weight:700; color:#e2e8f0; text-align:right;">
-                    <div>👁️ Seen by: <span id="storyViewersCount">0</span></div>
+                    <div>👁️ Seen: <span id="storyViewersCount">0</span></div>
                     <div>❤️ Likes: <span id="storyLikesCount">0</span></div>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- ADD / EDIT STORY MODAL (WITH AUDIO TRIMMER) -->
     <div class="modal-overlay" id="addStoryModal">
         <div class="modal-content">
-            <h3 style="margin-bottom:10px; color:#f8fafc; font-size: 16px; font-weight: 800;">📸 Add New 24-Hour Story</h3>
+            <h3 id="storyModalTitle" style="margin-bottom:8px; color:#f8fafc; font-size: 16px; font-weight: 800;">📸 Add New 24-Hour Story</h3>
             <div class="input-group">
-                <label>Select Image / Media (&lt; 700 KB)</label>
+                <label id="storyImgLabel">Select Image / Media (&lt; 700 KB)</label>
                 <input type="file" id="storyMediaFileInput" accept="image/*" style="font-size:11px; padding:6px;">
             </div>
             <div class="input-group">
@@ -880,15 +728,27 @@
                 </select>
             </div>
             <div class="input-group">
-                <label>🎵 Song URL / Local Audio (&lt; 700 KB)</label>
+                <label>🎵 Song URL / Local Audio + Trim (&lt; 700 KB)</label>
                 <input type="text" id="storyIsaiifyUrlInput" placeholder="Paste song URL or choose file below..." style="margin-bottom:6px; font-size:11px;">
-                <input type="file" id="storyAudioFileInput" accept="audio/*" style="font-size:11px; padding:4px;">
+                <input type="file" id="storyAudioFileInput" accept="audio/*" style="font-size:11px; padding:4px;" onchange="prepareAudioTrimmer(event, 'story')">
+                <div class="trim-box" id="storyTrimBox" style="display:none;">
+                    <strong>✂️ Trim Song (Seconds):</strong>
+                    <div class="trim-row">
+                        <label>Start:</label>
+                        <input type="number" id="storyTrimStart" min="0" value="0" step="0.5">
+                        <label>End:</label>
+                        <input type="number" id="storyTrimEnd" min="0.5" value="15" step="0.5">
+                        <button type="button" onclick="applyAudioTrim('story')" style="padding:5px 8px; background:#10b981; color:#052e16; border:none; border-radius:7px; font-weight:800; font-size:10.5px; cursor:pointer;">Trim</button>
+                    </div>
+                    <div id="storyTrimStatus" style="color:#38bdf8; margin-top:4px; font-size:10px;"></div>
+                </div>
             </div>
-            <button onclick="publishNewStory()" style="width:100%; padding:10px; background:var(--primary-gradient); color:white; border:none; border-radius:10px; font-weight:800; cursor:pointer; margin-top:12px; font-size:12px;">Publish Story (24h)</button>
-            <button onclick="closeAddStoryModal()" style="width:100%; padding:6px; background:transparent; color:#94a3b8; font-weight:700; border:none; cursor:pointer; font-size:11px; margin-top:6px;">Cancel</button>
+            <button onclick="publishNewStory()" style="width:100%; padding:10px; background:var(--primary-gradient); color:white; border:none; border-radius:10px; font-weight:800; cursor:pointer; margin-top:12px; font-size:12px;">Save Story (24h)</button>
+            <button onclick="closeAddStoryModal()" style="width:100%; padding:6px; background:transparent; color:#94a3b8; font-weight:700; border:none; cursor:pointer; font-size:11px; margin-top:4px;">Cancel</button>
         </div>
     </div>
 
+    <!-- STORE MODAL -->
     <div class="modal-overlay" id="nexoraStoreModal">
         <div class="modal-content">
             <h3 style="margin-bottom:8px; color:#f8fafc; font-size: 16px; font-weight: 800;">🏪 Nexora Rewards Store</h3>
@@ -907,6 +767,7 @@
         </div>
     </div>
 
+    <!-- FORWARD MODAL -->
     <div class="modal-overlay" id="forwardModal">
         <div class="modal-content">
             <h3 style="margin-bottom:10px; color:#f8fafc; font-size: 16px; font-weight: 800;">📤 Forward Message To:</h3>
@@ -915,6 +776,7 @@
         </div>
     </div>
 
+    <!-- CREATE GROUP MODAL -->
     <div class="modal-overlay" id="createGroupModal">
         <div class="modal-content">
             <h3 style="margin-bottom:10px; color:#f8fafc; font-size: 16px; font-weight: 800;">👥 Create Private Group</h3>
@@ -929,17 +791,29 @@
         </div>
     </div>
 
+    <!-- SNAP CAMERA MODAL (PHOTO + LIVE VIDEO SNAP + ZOOM) -->
     <div class="camera-overlay" id="cameraOverlay">
-        <h3 style="color:white; margin-bottom:4px; font-size:14px; font-weight:800;">📸 Snap Studio (Double Tap screen to flip camera)</h3>
-        <video id="cameraVideo" class="camera-view f-normal" autoplay playsinline ondblclick="toggleCameraFacing()"></video>
+        <h3 style="color:white; margin-bottom:4px; font-size:13.5px; font-weight:800;">📸 Snap Studio (Double-tap to flip • Pinch or slide zoom)</h3>
+        <div class="camera-stage-wrap" id="cameraStageWrap">
+            <video id="cameraVideo" class="camera-view f-normal" autoplay playsinline muted ondblclick="toggleCameraFacing()"></video>
+        </div>
         <canvas id="cameraCanvas" style="display:none;"></canvas>
+
+        <div style="width: min(350px, 94%); display:flex; align-items:center; gap:8px; margin-top:8px; font-size:11px; color:#cbd5e1; font-weight:700;">
+            <span>🔍 Zoom:</span>
+            <input type="range" id="snapZoomSlider" min="1" max="3" step="0.1" value="1" oninput="updateSnapZoom(this.value)" style="padding:2px;">
+            <span id="snapZoomLabel">1.0x</span>
+        </div>
+
         <div class="filter-options-bar" id="filterChipsContainer"></div>
         <div class="camera-controls">
-            <button class="cam-btn capture-btn" onclick="captureLiveSnap()">Capture & Send (+10pts)</button>
+            <button class="cam-btn capture-btn" onclick="captureLiveSnap()">📷 Photo Snap (+10pts)</button>
+            <button class="cam-btn video-snap-btn" id="recordVideoSnapBtn" onclick="toggleLiveVideoSnap()">🎥 Video Snap</button>
             <button class="cam-btn close-cam-btn" onclick="closeCameraModal()">Cancel</button>
         </div>
     </div>
 
+    <!-- ACCOUNT SETTINGS & FACE ADJUSTER MODAL -->
     <div class="modal-overlay" id="accountSettingsModal">
         <div class="modal-content">
             <h3 style="margin-bottom:10px; color:#f8fafc; font-size: 16px; font-weight: 800;">⚙️ Account Settings</h3>
@@ -968,19 +842,33 @@
             </div>
 
             <div style="background: rgba(30, 41, 59, 0.55); padding: 9px; border-radius: 10px; border:1px solid var(--border-color); margin-bottom: 7px; text-align: left;">
-                <label style="color:#e2e8f0; font-size:11px; display:block; margin-bottom:4px; font-weight:700;">🎭 Avatar Style & Custom Face Cropper</label>
-                <div class="avatar-preview-box" id="modalAvatarPreview" style="width:54px; height:54px; font-size:24px;">👨‍💻</div>
+                <label style="color:#e2e8f0; font-size:11px; display:block; margin-bottom:4px; font-weight:700;">🎭 Avatar Style & Easy Face Adjuster</label>
+                <div class="avatar-preview-box" id="modalAvatarPreview" style="width:58px; height:58px; font-size:26px;">👨‍💻</div>
                 
-                <label style="color:#94a3b8; font-size:10px; display:block; margin:6px 0 3px; font-weight:700;">📷 Upload Custom Face Photo to Crop:</label>
+                <label style="color:#94a3b8; font-size:10px; display:block; margin:6px 0 3px; font-weight:700;">📷 Upload Face Photo & Adjust:</label>
                 <input type="file" id="customFacePhotoInput" accept="image/*" style="font-size:10.5px; padding:4px;" onchange="loadFaceForCropping(event)">
                 
-                <div id="faceCropperBox" style="display:none; margin-top:8px; text-align:center; background:rgba(2,6,23,0.7); padding:8px; border-radius:10px;">
-                    <div style="font-size:10px; color:#cbd5e1; font-weight:600;">Drag photo to position • Adjust zoom</div>
+                <div id="faceCropperBox" style="display:none; margin-top:8px; text-align:center; background:rgba(2,6,23,0.8); padding:8px; border-radius:10px;">
+                    <div style="font-size:10px; color:#cbd5e1; font-weight:600;">Drag directly or use sliders below to adjust face</div>
                     <div class="crop-stage" id="cropStage">
                         <img id="cropImageEl" src="" alt="Crop Preview">
                     </div>
-                    <input type="range" id="cropZoomSlider" min="1" max="3" step="0.05" value="1.2" oninput="updateCropTransform()" style="padding:2px; margin-top:4px;">
-                    <button type="button" onclick="applyCroppedFaceAvatar()" style="width:100%; padding:6px; background:#10b981; color:#052e16; border:none; border-radius:7px; font-weight:800; cursor:pointer; font-size:11px; margin-top:6px;">✂️ Apply Cropped Face</button>
+                    <div style="font-size:10px; color:#94a3b8; text-align:left; margin-top:4px;">Zoom: <span id="cropZoomVal">1.2x</span></div>
+                    <input type="range" id="cropZoomSlider" min="1" max="3" step="0.05" value="1.2" oninput="updateCropTransform()" style="padding:2px;">
+
+                    <div style="font-size:10px; color:#94a3b8; text-align:left; margin-top:4px;">Horizontal (Left / Right):</div>
+                    <input type="range" id="cropPanXSlider" min="-90" max="90" step="1" value="0" oninput="syncCropFromSliders()" style="padding:2px;">
+
+                    <div style="font-size:10px; color:#94a3b8; text-align:left; margin-top:4px;">Vertical (Up / Down):</div>
+                    <input type="range" id="cropPanYSlider" min="-90" max="90" step="1" value="0" oninput="syncCropFromSliders()" style="padding:2px;">
+
+                    <div style="font-size:10px; color:#94a3b8; text-align:left; margin-top:4px;">Rotate: <span id="cropRotVal">0°</span></div>
+                    <input type="range" id="cropRotSlider" min="-180" max="180" step="1" value="0" oninput="syncCropFromSliders()" style="padding:2px;">
+
+                    <div style="display:flex; gap:6px; margin-top:6px;">
+                        <button type="button" onclick="resetCropAdjustments()" style="flex:1; padding:6px; background:#334155; color:#f8fafc; border:none; border-radius:7px; font-weight:700; cursor:pointer; font-size:10.5px;">Reset</button>
+                        <button type="button" onclick="applyCroppedFaceAvatar()" style="flex:2; padding:6px; background:#10b981; color:#052e16; border:none; border-radius:7px; font-weight:800; cursor:pointer; font-size:11px;">✂️ Apply Face</button>
+                    </div>
                 </div>
 
                 <select id="avatarGenderSelect" style="width:100%; padding:6px; font-size:11px; font-weight:600; background:#020617; color:#fff; border-radius:7px; margin-top:8px;" onchange="renderAvatarOptions(this.value)">
@@ -1005,6 +893,7 @@
         </div>
     </div>
 
+    <!-- SELECTED USER / GROUP PROFILE MODAL -->
     <div class="modal-overlay" id="selectedUserProfileModal">
         <div class="modal-content">
             <div class="avatar-preview-box" id="modalTargetAvatar" style="width:54px; height:54px; font-size:26px; margin: 0 auto 6px;">👤</div>
@@ -1067,6 +956,18 @@
             });
         }
 
+        function formatLastSeen(lastSeenVal, isOnline) {
+            if (isOnline) return "🟢 Active now";
+            if (!lastSeenVal) return "⚫ Offline";
+            const ms = typeof lastSeenVal === "number" ? lastSeenVal : (lastSeenVal?.toMillis ? lastSeenVal.toMillis() : Date.parse(lastSeenVal));
+            if (!ms || Number.isNaN(ms)) return "⚫ Offline";
+            const diffSec = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+            if (diffSec < 60) return "Last seen just now";
+            if (diffSec < 3600) return `Last seen ${Math.floor(diffSec / 60)}m ago`;
+            if (diffSec < 86400) return `Last seen ${Math.floor(diffSec / 3600)}h ago`;
+            return `Last seen ${new Date(ms).toLocaleDateString()}`;
+        }
+
         let currentChatId = "";
         let currentChatName = "";
         let currentChatAvatar = "";
@@ -1074,52 +975,202 @@
         let currentChatHasBadge = false;
         let currentGroupMemberNames = [];
         let isCurrentChatGroup = false;
-        let activeSidebarTab = "chats"; 
-        let unsubscribeMessages = null, unsubscribeUsers = null, unsubscribeGroups = null, unsubscribeChatMeta = null, unsubscribeRequests = null, unsubscribeStories = null, unsubscribeNotes = null, unsubscribeReels = null, unsubscribeStoryMentions = null;
+        let activeSidebarTab = "chats";
+        let unsubscribeMessages = null, unsubscribeUsers = null, unsubscribeGroups = null, unsubscribeChatMeta = null, unsubscribeRequests = null, unsubscribeStories = null, unsubscribeNotes = null, unsubscribeReels = null, unsubscribeStoryMentions = null, unsubscribeTyping = null, unsubscribeTargetUser = null;
         let typingTimeout = null;
         let selectedAvatarEmoji = "👨‍💻";
         let hasNexoraVipBadge = false;
         let myBlockedUsers = [];
         let currentNexoraPoints = 0;
         let mediaStream = null;
-        let currentFacingMode = "user"; 
+        let currentFacingMode = "user";
         let activeSnapFilterClass = "f-normal";
+        let snapZoomLevel = 1;
+        let videoSnapRecorder = null;
+        let videoSnapChunks = [];
+        let isRecordingVideoSnap = false;
         let availableUsersList = [];
+        let usersByIdMap = new Map();
         let replyingToMessage = null;
         let mediaRecorder = null, audioChunks = [], isRecordingAudio = false, audioRecordTimer = null, audioSeconds = 0;
         let messageToForward = null;
+
+        // Editing state
+        let editingStoryId = null;
+        let editingNoteId = null;
+        let editingReelId = null;
         let currentViewingStoryId = null;
         let currentStoryOwnerId = null;
         let currentViewingNoteId = null;
         let currentNoteOwnerId = null;
 
+        // Audio trim buffers
+        const trimmedAudioData = { story: "", note: "" };
+
         const storyCacheMap = new Map();
         const noteCacheMap = new Map();
+        const reelCacheMap = new Map();
 
-        // ================= CUSTOM FACE PHOTO + CROPPING =================
-        let cropState = { panX: 0, panY: 0, scale: 1.2, dragging: false, startX: 0, startY: 0 };
+        // ================= AUDIO TRIMMER FOR STORIES & NOTES =================
+        window.prepareAudioTrimmer = (event, target) => {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const box = document.getElementById(`${target}TrimBox`);
+            const statusEl = document.getElementById(`${target}TrimStatus`);
+            const urlInput = document.getElementById(`${target}IsaiifyUrlInput`);
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const rawUrl = e.target.result;
+                if (urlInput) urlInput.value = rawUrl;
+                const tempAud = new Audio(rawUrl);
+                tempAud.onloadedmetadata = () => {
+                    const dur = Number.isFinite(tempAud.duration) ? Math.round(tempAud.duration * 10) / 10 : 15;
+                    document.getElementById(`${target}TrimStart`).value = 0;
+                    document.getElementById(`${target}TrimEnd`).value = Math.min(dur || 15, 30);
+                    if (statusEl) statusEl.innerText = `Duration: ${dur}s • Set start & end and click Trim`;
+                };
+                if (box) box.style.display = "block";
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.applyAudioTrim = async (target) => {
+            const urlInput = document.getElementById(`${target}IsaiifyUrlInput`);
+            const statusEl = document.getElementById(`${target}TrimStatus`);
+            const src = urlInput?.value.trim() || "";
+            if (!src) return alert("Please select an audio file or enter an audio URL first!");
+
+            const startSec = Math.max(0, parseFloat(document.getElementById(`${target}TrimStart`).value || "0"));
+            const endSec = Math.max(startSec + 0.5, parseFloat(document.getElementById(`${target}TrimEnd`).value || "15"));
+
+            if (statusEl) statusEl.innerText = "✂️ Trimming audio...";
+            try {
+                const resp = await fetch(src);
+                const arrBuf = await resp.arrayBuffer();
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const audioCtx = new AudioCtx();
+                const decoded = await audioCtx.decodeAudioData(arrBuf);
+
+                const safeStart = Math.min(startSec, decoded.duration);
+                const safeEnd = Math.min(endSec, decoded.duration);
+                const trimLen = Math.max(0.5, safeEnd - safeStart);
+                const sampleRate = decoded.sampleRate;
+                const frameCount = Math.floor(trimLen * sampleRate);
+                const startFrame = Math.floor(safeStart * sampleRate);
+
+                const trimmedBuffer = audioCtx.createBuffer(decoded.numberOfChannels, frameCount, sampleRate);
+                for (let ch = 0; ch < decoded.numberOfChannels; ch++) {
+                    const srcData = decoded.getChannelData(ch);
+                    const dstData = trimmedBuffer.getChannelData(ch);
+                    for (let i = 0; i < frameCount; i++) {
+                        dstData[i] = srcData[startFrame + i] || 0;
+                    }
+                }
+
+                const wavBlob = audioBufferToWavBlob(trimmedBuffer);
+                if (wavBlob.size > MAX_FIRESTORE_MEDIA_BYTES) {
+                    await audioCtx.close();
+                    return alert("⚠️ Trimmed clip is still over 700 KB. Try a shorter trim range!");
+                }
+                const trimmedDataUrl = await new Promise((res) => {
+                    const r = new FileReader();
+                    r.onload = () => res(r.result);
+                    r.readAsDataURL(wavBlob);
+                });
+                await audioCtx.close();
+
+                trimmedAudioData[target] = trimmedDataUrl;
+                if (urlInput) urlInput.value = trimmedDataUrl;
+                if (statusEl) statusEl.innerText = `✅ Trimmed (${safeStart}s – ${safeEnd}s, ${Math.round(wavBlob.size / 1024)} KB)`;
+            } catch (err) {
+                if (statusEl) statusEl.innerText = `ℹ️ Trim range saved (${startSec}s – ${endSec}s)`;
+                alert("Note: Cross-origin URLs cannot be re-encoded in browser; trimmed range (" + startSec + "s–" + endSec + "s) will be applied for local files.");
+            }
+        };
+
+        function audioBufferToWavBlob(buffer) {
+            const numChannels = buffer.numberOfChannels;
+            const sampleRate = buffer.sampleRate;
+            const format = 1;
+            const bitDepth = 16;
+            const samples = buffer.length;
+            const dataSize = samples * numChannels * (bitDepth / 8);
+            const arrayBuffer = new ArrayBuffer(44 + dataSize);
+            const view = new DataView(arrayBuffer);
+
+            const writeString = (offset, str) => {
+                for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+            };
+            writeString(0, "RIFF");
+            view.setUint32(4, 36 + dataSize, true);
+            writeString(8, "WAVE");
+            writeString(12, "fmt ");
+            view.setUint32(16, 16, true);
+            view.setUint16(20, format, true);
+            view.setUint16(22, numChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * numChannels * (bitDepth / 8), true);
+            view.setUint16(32, numChannels * (bitDepth / 8), true);
+            view.setUint16(34, bitDepth, true);
+            writeString(36, "data");
+            view.setUint32(40, dataSize, true);
+
+            let offset = 44;
+            for (let i = 0; i < samples; i++) {
+                for (let ch = 0; ch < numChannels; ch++) {
+                    let s = Math.max(-1, Math.min(1, buffer.getChannelData(ch)[i]));
+                    s = s < 0 ? s * 0x8000 : s * 0x7FFF;
+                    view.setInt16(offset, s, true);
+                    offset += 2;
+                }
+            }
+            return new Blob([arrayBuffer], { type: "audio/wav" });
+        }
+
+        // ================= FACE PHOTO + EASY ADJUSTMENTS =================
+        let cropState = { panX: 0, panY: 0, scale: 1.2, rot: 0, dragging: false, startX: 0, startY: 0 };
 
         window.loadFaceForCropping = (event) => {
-            const file = event.target.files[0];
+            const file = event.target.files?.[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = (e) => {
                 const img = document.getElementById("cropImageEl");
                 img.src = e.target.result;
-                cropState = { panX: 0, panY: 0, scale: 1.2, dragging: false, startX: 0, startY: 0 };
-                document.getElementById("cropZoomSlider").value = 1.2;
+                resetCropAdjustments();
                 document.getElementById("faceCropperBox").style.display = "block";
-                updateCropTransform();
             };
             reader.readAsDataURL(file);
+        };
+
+        window.resetCropAdjustments = () => {
+            cropState = { panX: 0, panY: 0, scale: 1.2, rot: 0, dragging: false, startX: 0, startY: 0 };
+            document.getElementById("cropZoomSlider").value = 1.2;
+            document.getElementById("cropPanXSlider").value = 0;
+            document.getElementById("cropPanYSlider").value = 0;
+            document.getElementById("cropRotSlider").value = 0;
+            updateCropTransform();
+        };
+
+        window.syncCropFromSliders = () => {
+            cropState.scale = parseFloat(document.getElementById("cropZoomSlider").value || 1.2);
+            cropState.panX = parseFloat(document.getElementById("cropPanXSlider").value || 0);
+            cropState.panY = parseFloat(document.getElementById("cropPanYSlider").value || 0);
+            cropState.rot = parseFloat(document.getElementById("cropRotSlider").value || 0);
+            updateCropTransform();
         };
 
         window.updateCropTransform = () => {
             const zoom = parseFloat(document.getElementById("cropZoomSlider").value || 1.2);
             cropState.scale = zoom;
+            document.getElementById("cropZoomVal").innerText = `${zoom.toFixed(2)}x`;
+            document.getElementById("cropRotVal").innerText = `${Math.round(cropState.rot)}°`;
+            document.getElementById("cropPanXSlider").value = Math.round(cropState.panX);
+            document.getElementById("cropPanYSlider").value = Math.round(cropState.panY);
+
             const img = document.getElementById("cropImageEl");
             if (img) {
-                img.style.transform = `translate(calc(-50% + ${cropState.panX}px), calc(-50% + ${cropState.panY}px)) scale(${cropState.scale})`;
+                img.style.transform = `translate(calc(-50% + ${cropState.panX}px), calc(-50% + ${cropState.panY}px)) scale(${cropState.scale}) rotate(${cropState.rot}deg)`;
             }
         };
 
@@ -1134,8 +1185,8 @@
             };
             const onMove = (x, y) => {
                 if (!cropState.dragging) return;
-                cropState.panX = x - cropState.startX;
-                cropState.panY = y - cropState.startY;
+                cropState.panX = Math.max(-90, Math.min(90, x - cropState.startX));
+                cropState.panY = Math.max(-90, Math.min(90, y - cropState.startY));
                 updateCropTransform();
             };
             const onEnd = () => { cropState.dragging = false; };
@@ -1159,8 +1210,7 @@
             if (!img || !img.src) return;
             const size = 240;
             const canvas = document.createElement("canvas");
-            canvas.width = size;
-            canvas.height = size;
+            canvas.width = size; canvas.height = size;
             const ctx = canvas.getContext("2d");
 
             ctx.save();
@@ -1169,8 +1219,9 @@
             ctx.closePath();
             ctx.clip();
 
-            const ratio = size / 210;
+            const ratio = size / 190;
             ctx.translate(size / 2 + cropState.panX * ratio, size / 2 + cropState.panY * ratio);
+            ctx.rotate((cropState.rot * Math.PI) / 180);
             ctx.scale(cropState.scale, cropState.scale);
 
             const natRatio = img.naturalHeight / (img.naturalWidth || 1);
@@ -1183,15 +1234,11 @@
             selectedAvatarEmoji = croppedDataUrl;
             document.getElementById("modalAvatarPreview").innerHTML = `<img src="${croppedDataUrl}" alt="Cropped Face">`;
             document.getElementById("faceCropperBox").style.display = "none";
-            alert("✂️ Face cropped! Click 'Save Avatar' to update your profile.");
+            alert("✂️ Face adjusted! Click 'Save Avatar' to update your profile.");
         };
 
-        // ================= WORKING VOICE CALL =================
-        let callTimerInterval = null;
-        let callDurationSeconds = 0;
-        let isCallMuted = false;
-        let isSpeakerOn = true;
-        let activeCallStream = null;
+        // ================= VOICE CALL =================
+        let callTimerInterval = null, callDurationSeconds = 0, isCallMuted = false, isSpeakerOn = true, activeCallStream = null;
 
         window.startVoiceCall = async () => {
             if (!currentChatId) return alert("Please select a user or group first!");
@@ -1202,8 +1249,7 @@
             } else {
                 avEl.innerText = isCurrentChatGroup ? "👥" : (currentChatAvatar || "👤");
             }
-            isCallMuted = false;
-            isSpeakerOn = true;
+            isCallMuted = false; isSpeakerOn = true;
             document.getElementById("callMuteBtn").classList.remove("muted");
             document.getElementById("callMuteBtn").innerText = "🎙️";
             document.getElementById("callMuteLabel").innerText = "Mute";
@@ -1221,8 +1267,7 @@
                     video: false
                 });
                 const remoteAudio = document.getElementById("remoteCallAudio");
-                remoteAudio.muted = false;
-                remoteAudio.volume = 1.0;
+                remoteAudio.muted = false; remoteAudio.volume = 1.0;
                 document.getElementById("callAudioDeviceStatus").innerText = "🎙️ Mic: Connected • 🔊 Speaker: Ready";
                 document.getElementById("callScreenTimer").innerText = "00:00";
                 if (callTimerInterval) clearInterval(callTimerInterval);
@@ -1234,31 +1279,27 @@
                 }, 1000);
             } catch (err) {
                 document.getElementById("callScreenTimer").innerText = "Mic Permission Denied";
-                document.getElementById("callAudioDeviceStatus").innerText = "⚠️ Please allow microphone permission in browser/app settings.";
+                document.getElementById("callAudioDeviceStatus").innerText = "⚠️ Please allow microphone permission.";
             }
         };
 
         window.toggleCallMute = () => {
             isCallMuted = !isCallMuted;
-            if (activeCallStream) {
-                activeCallStream.getAudioTracks().forEach(track => { track.enabled = !isCallMuted; });
-            }
+            if (activeCallStream) activeCallStream.getAudioTracks().forEach(t => { t.enabled = !isCallMuted; });
             const muteBtn = document.getElementById("callMuteBtn");
-            const muteLabel = document.getElementById("callMuteLabel");
             muteBtn.classList.toggle("muted", isCallMuted);
             muteBtn.innerText = isCallMuted ? "🔇" : "🎙️";
-            muteLabel.innerText = isCallMuted ? "Unmute" : "Mute";
+            document.getElementById("callMuteLabel").innerText = isCallMuted ? "Unmute" : "Mute";
             document.getElementById("callAudioDeviceStatus").innerText = `${isCallMuted ? '🔇 Mic: Muted' : '🎙️ Mic: Active'} • ${isSpeakerOn ? '🔊 Speaker: On' : '🔈 Speaker: Soft'}`;
         };
 
         window.toggleCallSpeaker = async () => {
             isSpeakerOn = !isSpeakerOn;
             const spkBtn = document.getElementById("callSpeakerBtn");
-            const spkLabel = document.getElementById("callSpeakerLabel");
             const remoteAudio = document.getElementById("remoteCallAudio");
             spkBtn.classList.toggle("off", !isSpeakerOn);
             spkBtn.innerText = isSpeakerOn ? "🔊" : "🔈";
-            spkLabel.innerText = isSpeakerOn ? "Speaker" : "Earpiece";
+            document.getElementById("callSpeakerLabel").innerText = isSpeakerOn ? "Speaker" : "Earpiece";
             remoteAudio.volume = isSpeakerOn ? 1.0 : 0.35;
             if (isSpeakerOn && typeof remoteAudio.setSinkId === "function") {
                 try { await remoteAudio.setSinkId(""); } catch (_) {}
@@ -1269,10 +1310,7 @@
         window.endVoiceCall = () => {
             if (callTimerInterval) clearInterval(callTimerInterval);
             callTimerInterval = null;
-            if (activeCallStream) {
-                activeCallStream.getTracks().forEach(track => track.stop());
-                activeCallStream = null;
-            }
+            if (activeCallStream) { activeCallStream.getTracks().forEach(t => t.stop()); activeCallStream = null; }
             document.getElementById("remoteCallAudio").srcObject = null;
             document.getElementById("voiceCallOverlay").style.display = "none";
         };
@@ -1282,6 +1320,7 @@
             if (badgeEl) badgeEl.style.display = hasNexoraVipBadge ? "inline-flex" : "none";
         }
 
+        // ================= REACTIONS =================
         let activeReactingMessageId = null;
         const twentyEmojisList = ["❤️", "👍", "🔥", "😂", "😮", "😢", "👏", "🎉", "💩", "🚀", "⭐", "💯", "💀", "😍", "🙏", "💪", "🍀", "💎", "🦄", "⚡"];
 
@@ -1326,16 +1365,13 @@
             const snap = await getDoc(msgRef);
             if(snap.exists()) {
                 let reactions = { ...(snap.data().reactions || {}) };
-                if (reactions[auth.currentUser.uid]) {
-                    delete reactions[auth.currentUser.uid];
-                    await updateDoc(msgRef, { reactions });
-                }
+                if (reactions[auth.currentUser.uid]) { delete reactions[auth.currentUser.uid]; await updateDoc(msgRef, { reactions }); }
             }
         };
 
         const nexoraStickers = ["🔥", "🚀", "💎", "⭐", "🎉", "😎", "🦄", "⚡", "🍀", "💖", "👑", "🐱", "🐶", "🐼", "🍕", "🍔", "🍿", "🍩", "☕", "🍺", "🏆", "🎯", "💻", "📱", "⌚", "💡"];
-        const maleAvatars = [{ name: "Developer", emoji: "👨‍💻" }, { name: "Gentleman", emoji: "👨‍💼" }, { name: "Cool Guy", emoji: "😎" }, { name: "Hacker", emoji: "🥷" }];
-        const femaleAvatars = [{ name: "Professional", emoji: "👩‍💼" }, { name: "Stylish", emoji: "👩‍🎤" }, { name: "Princess", emoji: "👸" }, { name: "Scientist", emoji: "👩‍🔬" }];
+        const maleAvatars = [{ name: "Dev", emoji: "👨‍💻" }, { name: "Suit", emoji: "👨‍💼" }, { name: "Cool", emoji: "😎" }, { name: "Ninja", emoji: "🥷" }];
+        const femaleAvatars = [{ name: "Pro", emoji: "👩‍💼" }, { name: "Star", emoji: "👩‍🎤" }, { name: "Royal", emoji: "👸" }, { name: "Sci", emoji: "👩‍🔬" }];
         const snapFiltersList = [
             { id: "f-normal", name: "Normal" }, { id: "f-cyberpunk", name: "Cyberpunk" }, { id: "f-neon", name: "Neon Glow" },
             { id: "f-grayscale", name: "Grayscale" }, { id: "f-sepia", name: "Sepia" }
@@ -1356,34 +1392,61 @@
         window.toggleStickersPanel = () => { const p = document.getElementById("stickersPopup"); p.style.display = p.style.display === "flex" ? "none" : "flex"; };
         window.sendSticker = async (st) => { toggleStickersPanel(); await sendMessage(st, "sticker", "🌟 [STICKER]"); };
 
-        // ================= REELS FEATURE =================
-        window.openAddReelModal = () => { document.getElementById("addReelModal").style.display = "flex"; };
+        // ================= REELS (ADD, EDIT, VIEWS, LIKER NAMES, EDIT/DELETE COMMENTS) =================
+        window.openAddReelModal = (editId = null) => {
+            editingReelId = editId || null;
+            const modal = document.getElementById("addReelModal");
+            if (editingReelId && reelCacheMap.has(editingReelId)) {
+                const r = reelCacheMap.get(editingReelId);
+                document.getElementById("reelModalTitle").innerText = "✏️ Edit Reel";
+                document.getElementById("reelFileLabel").innerText = "Replace Video/Photo (Optional, < 700 KB)";
+                document.getElementById("reelCaptionInput").value = r.caption || "";
+            } else {
+                editingReelId = null;
+                document.getElementById("reelModalTitle").innerText = "🎬 Upload a Permanent Reel";
+                document.getElementById("reelFileLabel").innerText = "Select Video or Photo (< 700 KB)";
+                document.getElementById("reelCaptionInput").value = "";
+            }
+            document.getElementById("reelMediaInput").value = "";
+            modal.style.display = "flex";
+        };
+
         window.closeAddReelModal = () => {
             document.getElementById("addReelModal").style.display = "none";
             document.getElementById("reelMediaInput").value = "";
             document.getElementById("reelCaptionInput").value = "";
+            editingReelId = null;
         };
 
         window.publishNewReel = async () => {
             const fileInput = document.getElementById("reelMediaInput");
             const caption = document.getElementById("reelCaptionInput").value.trim();
-            if (!fileInput.files[0]) return alert("Please select a video or image for your reel!");
             if (!auth.currentUser) return alert("Please login first!");
-            const file = fileInput.files[0];
-            if (file.size > MAX_FIRESTORE_MEDIA_BYTES) {
-                return alert("⚠️ File too large for Firestore! Please pick a small photo or short clip under 700 KB.");
+
+            const existing = editingReelId ? reelCacheMap.get(editingReelId) : null;
+            if (!fileInput.files[0] && !existing) {
+                return alert("Please select a video or image for your reel!");
             }
-            const mediaType = file.type.startsWith("video/") ? "video" : "image";
-            const reader = new FileReader();
-            reader.onload = async (evt) => {
-                try {
+
+            const saveReelPayload = async (mediaUrl, mediaType) => {
+                if (editingReelId) {
+                    await updateDoc(doc(db, "reels", editingReelId), {
+                        caption: caption || "Nexora Reel ✨",
+                        mediaUrl,
+                        mediaType,
+                        edited: true
+                    });
+                    closeAddReelModal();
+                    alert("✏️ Reel updated!");
+                } else {
                     await addDoc(collection(db, "reels"), {
                         userId: auth.currentUser.uid,
                         userName: document.getElementById("displayName").innerText || "NEXORA User",
-                        mediaUrl: evt.target.result,
+                        mediaUrl,
                         mediaType,
                         caption: caption || "Nexora Reel ✨",
                         likes: [],
+                        views: 0,
                         comments: [],
                         createdAt: serverTimestamp()
                     });
@@ -1391,11 +1454,24 @@
                     if (activeSidebarTab !== "reels") switchSidebarTab("reels");
                     else renderReelsFeed();
                     alert("🎬 Reel published permanently!");
-                } catch (err) {
-                    alert("❌ Failed to publish reel: " + err.message);
                 }
             };
-            reader.readAsDataURL(file);
+
+            if (fileInput.files[0]) {
+                const file = fileInput.files[0];
+                if (file.size > MAX_FIRESTORE_MEDIA_BYTES) {
+                    return alert("⚠️ File too large for Firestore! Please pick a file under 700 KB.");
+                }
+                const mediaType = file.type.startsWith("video/") ? "video" : "image";
+                const reader = new FileReader();
+                reader.onload = async (evt) => {
+                    try { await saveReelPayload(evt.target.result, mediaType); }
+                    catch (err) { alert("❌ Failed to save reel: " + err.message); }
+                };
+                reader.readAsDataURL(file);
+            } else {
+                await saveReelPayload(existing.mediaUrl, existing.mediaType);
+            }
         };
 
         function listenToReels() {
@@ -1409,10 +1485,13 @@
             const chatList = document.getElementById("chatList");
             const snapshot = existingSnap || await getDocs(collection(db, "reels"));
             let reels = [];
+            reelCacheMap.clear();
             snapshot.forEach((d) => {
                 const data = d.data();
                 const createdAtMillis = data.createdAt?.toMillis ? data.createdAt.toMillis() : Date.now();
-                reels.push({ id: d.id, ...data, createdAtMillis });
+                const item = { id: d.id, ...data, createdAtMillis };
+                reelCacheMap.set(d.id, item);
+                reels.push(item);
             });
             reels.sort((a,b) => b.createdAtMillis - a.createdAtMillis);
 
@@ -1424,23 +1503,48 @@
             chatList.innerHTML = reels.map(r => {
                 const likes = r.likes || [];
                 const isLiked = auth.currentUser && likes.includes(auth.currentUser.uid);
+                const likerNames = likes.map(uid => {
+                    if (auth.currentUser && uid === auth.currentUser.uid) return document.getElementById("displayName")?.innerText || "You";
+                    return usersByIdMap.get(uid)?.name || "User";
+                });
+                const viewsCount = typeof r.views === "number" ? r.views : 0;
                 const comments = r.comments || [];
                 const isOwner = auth.currentUser && r.userId === auth.currentUser.uid;
                 const mediaEl = r.mediaType === "video"
-                    ? `<video class="reel-media" src="${r.mediaUrl}" controls playsinline></video>`
-                    : `<img class="reel-media" src="${r.mediaUrl}" alt="Reel">`;
+                    ? `<video class="reel-media" src="${r.mediaUrl}" controls playsinline onplay="incrementReelView('${r.id}')"></video>`
+                    : `<img class="reel-media" src="${r.mediaUrl}" alt="Reel" onclick="incrementReelView('${r.id}')">`;
+
                 const commentsHtml = comments.length
-                    ? comments.map(c => `<div class="reel-comment-item"><strong>${c.userName}:</strong> ${c.text}</div>`).join("")
+                    ? comments.map((c, idx) => {
+                        const isCommentOwner = auth.currentUser && c.userId === auth.currentUser.uid;
+                        return `
+                            <div class="reel-comment-item">
+                                <div style="flex:1; word-break:break-word;"><strong>${c.userName}:</strong> ${c.text}${c.edited ? ' <em style="font-size:9.5px; color:#94a3b8;">(edited)</em>' : ''}</div>
+                                ${isCommentOwner ? `
+                                    <div style="display:flex; gap:3px; flex-shrink:0;">
+                                        <button class="mini-btn" onclick="editReelComment('${r.id}', ${idx})">✏️</button>
+                                        <button class="mini-btn" style="color:#fca5a5;" onclick="deleteReelComment('${r.id}', ${idx})">🗑️</button>
+                                    </div>` : ''}
+                            </div>`;
+                    }).join("")
                     : `<div style="color:var(--muted-text);">No comments yet.</div>`;
 
                 return `
                     <div class="reel-card">
                         <div class="reel-header">
-                            <span>🎬 <strong>${r.userName || "User"}</strong> <small style="color:#a5b4fc; font-weight:600;">• Permanent</small></span>
-                            ${isOwner ? `<button onclick="deleteReel('${r.id}')" style="background:#ef4444; color:white; border:none; border-radius:6px; padding:3px 8px; font-size:10px; font-weight:700; cursor:pointer;">🗑️ Delete</button>` : ''}
+                            <span>🎬 <strong>${r.userName || "User"}</strong> ${r.edited ? '<small style="color:#94a3b8;">(edited)</small>' : ''}</span>
+                            ${isOwner ? `
+                                <div style="display:flex; gap:4px;">
+                                    <button onclick="openAddReelModal('${r.id}')" style="background:#3b82f6; color:white; border:none; border-radius:6px; padding:3px 7px; font-size:10px; font-weight:700; cursor:pointer;">✏️ Edit</button>
+                                    <button onclick="deleteReel('${r.id}')" style="background:#ef4444; color:white; border:none; border-radius:6px; padding:3px 7px; font-size:10px; font-weight:700; cursor:pointer;">🗑️ Delete</button>
+                                </div>` : ''}
                         </div>
                         ${mediaEl}
                         <div class="reel-caption">${r.caption}</div>
+                        <div class="reel-meta-line">
+                            <span>👁️ <strong>${viewsCount}</strong> views</span>
+                            <span>${likerNames.length ? `❤️ Liked by ${likerNames.join(", ")}` : 'No likes yet'}</span>
+                        </div>
                         <div class="reel-actions">
                             <button class="reel-action-btn" onclick="toggleReelLike('${r.id}')">${isLiked ? '❤️' : '🤍'} <strong>Like</strong> (${likes.length})</button>
                             <span style="font-size:11px; font-weight:700; color:var(--muted-text);">💬 ${comments.length} Comments</span>
@@ -1454,6 +1558,18 @@
                 `;
             }).join("");
         }
+
+        const viewedReelsSession = new Set();
+        window.incrementReelView = async (reelId) => {
+            if (viewedReelsSession.has(reelId)) return;
+            viewedReelsSession.add(reelId);
+            const ref = doc(db, "reels", reelId);
+            const snap = await getDoc(ref);
+            if (snap.exists()) {
+                const currentViews = typeof snap.data().views === "number" ? snap.data().views : 0;
+                await updateDoc(ref, { views: currentViews + 1 });
+            }
+        };
 
         window.toggleReelLike = async (reelId) => {
             if(!auth.currentUser) return;
@@ -1484,25 +1600,75 @@
             }
         };
 
+        window.editReelComment = async (reelId, index) => {
+            if (!auth.currentUser) return;
+            const ref = doc(db, "reels", reelId);
+            const snap = await getDoc(ref);
+            if (!snap.exists()) return;
+            const comments = [...(snap.data().comments || [])];
+            const target = comments[index];
+            if (!target || target.userId !== auth.currentUser.uid) return;
+            const updated = prompt("Edit your comment:", target.text);
+            if (updated !== null && updated.trim() !== "") {
+                comments[index] = { ...target, text: updated.trim(), edited: true };
+                await updateDoc(ref, { comments });
+            }
+        };
+
+        window.deleteReelComment = async (reelId, index) => {
+            if (!auth.currentUser) return;
+            const ref = doc(db, "reels", reelId);
+            const snap = await getDoc(ref);
+            if (!snap.exists()) return;
+            const comments = [...(snap.data().comments || [])];
+            const target = comments[index];
+            if (!target || target.userId !== auth.currentUser.uid) return;
+            if (confirm("Delete this comment?")) {
+                comments.splice(index, 1);
+                await updateDoc(ref, { comments });
+            }
+        };
+
         window.deleteReel = async (reelId) => {
             if(confirm("Delete this reel?")) await deleteDoc(doc(db, "reels", reelId));
         };
 
-        // ================= NOTES FEATURE (NULL-SAFE & RELIABLE) =================
-        window.triggerAddNote = () => {
+        // ================= NOTES (ADD, EDIT, DELETE, TRIM AUDIO) =================
+        window.triggerAddNote = (editId = null) => {
             if (!auth.currentUser) return alert("Please login first!");
+            editingNoteId = editId || null;
+            trimmedAudioData.note = "";
+            document.getElementById("noteTrimBox").style.display = "none";
+            document.getElementById("noteAudioFileInput").value = "";
+
+            if (editingNoteId && noteCacheMap.has(editingNoteId)) {
+                const n = noteCacheMap.get(editingNoteId);
+                document.getElementById("noteModalTitle").innerText = "✏️ Edit 24-Hour Note";
+                document.getElementById("noteCommentText").value = n.comment || "";
+                document.getElementById("notePrivacySelect").value = n.privacy || "public";
+                document.getElementById("noteIsaiifyUrlInput").value = n.songUrl || "";
+            } else {
+                editingNoteId = null;
+                document.getElementById("noteModalTitle").innerText = "💬 Leave a 24-Hour Note";
+                document.getElementById("noteCommentText").value = "";
+                document.getElementById("notePrivacySelect").value = "public";
+                document.getElementById("noteIsaiifyUrlInput").value = "";
+            }
             const modal = document.getElementById("addNoteModal");
             if (modal) modal.style.display = "flex";
         };
+
         window.closeAddNoteModal = () => {
             const modal = document.getElementById("addNoteModal");
             if (modal) modal.style.display = "none";
-            const urlEl = document.getElementById("noteIsaiifyUrlInput");
-            const commentEl = document.getElementById("noteCommentText");
-            const fileInput = document.getElementById("noteAudioFileInput");
-            if (urlEl) urlEl.value = "";
-            if (commentEl) commentEl.value = "";
-            if (fileInput) fileInput.value = "";
+            editingNoteId = null;
+        };
+
+        window.editCurrentNote = () => {
+            if (!currentViewingNoteId || !auth.currentUser || currentNoteOwnerId !== auth.currentUser.uid) return;
+            const idToEdit = currentViewingNoteId;
+            closeNoteViewer();
+            triggerAddNote(idToEdit);
         };
 
         window.publishNewNote = async () => {
@@ -1515,7 +1681,7 @@
 
                 if (!comment) return alert("Please type a comment for your note!");
 
-                let finalSongUrl = isaiifyUrl;
+                let finalSongUrl = trimmedAudioData.note || isaiifyUrl;
                 if (!finalSongUrl && fileInput?.files?.[0]) {
                     finalSongUrl = await readFileAsDataUrlSafe(fileInput.files[0], "Note audio");
                 }
@@ -1529,24 +1695,26 @@
 
         async function saveNoteToDb(comment, privacy, songUrl) {
             if (!auth.currentUser) return;
-            const uid = auth.currentUser.uid;
+            const uid = editingNoteId || auth.currentUser.uid;
             const myName = document.getElementById("displayName")?.innerText || "NEXORA User";
+            const existing = noteCacheMap.get(uid);
 
             const notePayload = {
-                userId: uid,
-                userName: myName,
+                userId: existing?.userId || auth.currentUser.uid,
+                userName: existing?.userName || myName,
                 comment: String(comment),
                 privacy: privacy || "public",
                 songUrl: songUrl ? String(songUrl) : "",
-                likes: [],
-                comments: [],
-                createdAt: serverTimestamp()
+                likes: existing?.likes || [],
+                comments: existing?.comments || [],
+                edited: Boolean(editingNoteId),
+                createdAt: existing?.createdAt || serverTimestamp()
             };
 
             noteCacheMap.set(uid, { ...notePayload, createdAtMillis: Date.now() });
             await setDoc(doc(db, "notes", uid), notePayload, { merge: true });
             closeAddNoteModal();
-            alert("✅ Note published for 24 hours!");
+            alert(notePayload.edited ? "✏️ Note updated!" : "✅ Note published for 24 hours!");
         }
 
         async function checkCanView(ownerId, privacySetting) {
@@ -1558,146 +1726,88 @@
                     const roomId = [auth.currentUser.uid, ownerId].sort().join('_');
                     const reqSnap = await getDoc(doc(db, "chat_requests", roomId));
                     if (reqSnap.exists() && reqSnap.data().status === "accepted") return true;
-                } catch (err) {
-                    console.warn("Friend check error:", err);
-                }
+                } catch (_) {}
             }
             return false;
         }
 
         function listenToNotes() {
             if (unsubscribeNotes) unsubscribeNotes();
-            unsubscribeNotes = onSnapshot(
-                collection(db, "notes"),
-                async (snapshot) => {
-                    const list = document.getElementById("activeNotesList");
-                    if (!list) return;
-                    if (!auth.currentUser) {
-                        list.innerHTML = "";
-                        return;
+            unsubscribeNotes = onSnapshot(collection(db, "notes"), async (snapshot) => {
+                const list = document.getElementById("activeNotesList");
+                if (!list) return;
+                if (!auth.currentUser) { list.innerHTML = ""; return; }
+
+                let notesHtml = "";
+                const now = Date.now();
+                noteCacheMap.clear();
+
+                for (const docSnap of snapshot.docs) {
+                    const n = docSnap.data();
+                    const nId = docSnap.id;
+                    if (!n || !n.comment) continue;
+                    const createdAtMillis = n.createdAt?.toMillis ? n.createdAt.toMillis() : now;
+                    if (now - createdAtMillis > TWENTY_FOUR_HOURS_MS) continue;
+
+                    noteCacheMap.set(nId, n);
+                    const canSee = await checkCanView(n.userId, n.privacy || "public");
+                    if (canSee) {
+                        const noteUserLabel = (n.userId === auth.currentUser.uid) ? "Your Note (24h)" : (n.userName || "User");
+                        const safeCommentText = String(n.comment).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                        notesHtml += `
+                            <div class="note-bubble-card" onclick="openNoteViewer('${nId}')">
+                                <div class="note-bubble-text">💬 ${safeCommentText}</div>
+                                <div class="note-bubble-user">${noteUserLabel}</div>
+                            </div>`;
                     }
-
-                    let notesHtml = "";
-                    const now = Date.now();
-                    noteCacheMap.clear();
-
-                    for (const docSnap of snapshot.docs) {
-                        const n = docSnap.data();
-                        const nId = docSnap.id;
-                        if (!n || !n.comment) continue;
-
-                        const createdAtMillis = n.createdAt?.toMillis ? n.createdAt.toMillis() : now;
-                        if (now - createdAtMillis > TWENTY_FOUR_HOURS_MS) continue;
-
-                        noteCacheMap.set(nId, n);
-
-                        const canSee = await checkCanView(n.userId, n.privacy || "public");
-                        if (canSee) {
-                            const noteUserLabel = (n.userId === auth.currentUser.uid)
-                                ? "Your Note (24h)"
-                                : (n.userName || "User");
-                            const safeCommentText = String(n.comment)
-                                .replace(/&/g, "&amp;")
-                                .replace(/</g, "&lt;")
-                                .replace(/>/g, "&gt;");
-
-                            notesHtml += `
-                                <div class="note-bubble-card" onclick="openNoteViewer('${nId}')">
-                                    <div class="note-bubble-text">💬 ${safeCommentText}</div>
-                                    <div class="note-bubble-user">${noteUserLabel}</div>
-                                </div>`;
-                        }
-                    }
-
-                    list.innerHTML = notesHtml;
-                },
-                (err) => {
-                    console.error("Notes listener error:", err);
                 }
-            );
+                list.innerHTML = notesHtml;
+            });
         }
 
         window.openNoteViewer = async (noteId) => {
-            try {
-                let n = noteCacheMap.get(noteId);
-                if (!n && noteId) {
-                    const snap = await getDoc(doc(db, "notes", noteId));
-                    if (snap.exists()) {
-                        n = snap.data();
-                        noteCacheMap.set(noteId, n);
-                    }
-                }
-                if (!n) {
-                    return alert("This note has expired or is no longer available.");
-                }
-
-                currentViewingNoteId = noteId;
-                currentNoteOwnerId = n.userId || "";
-
-                const uName = n.userName || "NEXORA User";
-                const likes = Array.isArray(n.likes) ? n.likes : [];
-
-                const userEl = document.getElementById("noteViewerUser");
-                const textEl = document.getElementById("noteViewerText");
-                const likesCountEl = document.getElementById("noteLikesCount");
-                const likeBtn = document.getElementById("noteLikeBtn");
-                const delBtn = document.getElementById("deleteNoteBtn");
-                const audioEl = document.getElementById("viewerNoteAudio");
-                const modalEl = document.getElementById("noteViewerModal");
-
-                if (userEl) userEl.innerText = `${uName}'s Note`;
-                if (textEl) textEl.innerText = n.comment || "";
-                if (likesCountEl) likesCountEl.innerText = String(likes.length);
-
-                const isLiked = Boolean(auth.currentUser && likes.includes(auth.currentUser.uid));
-                if (likeBtn) {
-                    likeBtn.innerText = isLiked ? `❤️ Liked (${likes.length})` : `🤍 Like (${likes.length})`;
-                    likeBtn.style.background = isLiked ? "#ef4444" : "rgba(255,255,255,0.15)";
-                }
-
-                if (delBtn) {
-                    delBtn.style.display =
-                        auth.currentUser && n.userId === auth.currentUser.uid ? "inline-block" : "none";
-                }
-
-                if (audioEl) {
-                    if (n.songUrl) {
-                        audioEl.src = n.songUrl;
-                        audioEl.play().catch(() => {});
-                    } else {
-                        audioEl.pause();
-                        audioEl.src = "";
-                    }
-                }
-
-                if (modalEl) {
-                    modalEl.style.display = "flex";
-                }
-            } catch (err) {
-                console.error("Open note error:", err);
-                alert("Unable to open note right now. Please refresh once.");
+            let n = noteCacheMap.get(noteId);
+            if (!n && noteId) {
+                const snap = await getDoc(doc(db, "notes", noteId));
+                if (snap.exists()) { n = snap.data(); noteCacheMap.set(noteId, n); }
             }
+            if (!n) return alert("This note has expired or is no longer available.");
+
+            currentViewingNoteId = noteId;
+            currentNoteOwnerId = n.userId || "";
+            const uName = n.userName || "NEXORA User";
+            const likes = Array.isArray(n.likes) ? n.likes : [];
+
+            document.getElementById("noteViewerUser").innerText = `${uName}'s Note${n.edited ? ' (edited)' : ''}`;
+            document.getElementById("noteViewerText").innerText = n.comment || "";
+            document.getElementById("noteLikesCount").innerText = String(likes.length);
+
+            const isLiked = Boolean(auth.currentUser && likes.includes(auth.currentUser.uid));
+            const likeBtn = document.getElementById("noteLikeBtn");
+            likeBtn.innerText = isLiked ? `❤️ Liked (${likes.length})` : `🤍 Like (${likes.length})`;
+            likeBtn.style.background = isLiked ? "#ef4444" : "rgba(255,255,255,0.15)";
+
+            const isMine = Boolean(auth.currentUser && n.userId === auth.currentUser.uid);
+            document.getElementById("editNoteBtn").style.display = isMine ? "inline-block" : "none";
+            document.getElementById("deleteNoteBtn").style.display = isMine ? "inline-block" : "none";
+
+            const audioEl = document.getElementById("viewerNoteAudio");
+            if (n.songUrl) { audioEl.src = n.songUrl; audioEl.play().catch(() => {}); }
+            else { audioEl.pause(); audioEl.src = ""; }
+
+            document.getElementById("noteViewerModal").style.display = "flex";
         };
 
         window.closeNoteViewer = () => {
-            const modalEl = document.getElementById("noteViewerModal");
-            if (modalEl) modalEl.style.display = "none";
+            document.getElementById("noteViewerModal").style.display = "none";
             const audioEl = document.getElementById("viewerNoteAudio");
-            if (audioEl) {
-                audioEl.pause();
-                audioEl.src = "";
-            }
-            currentViewingNoteId = null;
-            currentNoteOwnerId = null;
+            if (audioEl) { audioEl.pause(); audioEl.src = ""; }
+            currentViewingNoteId = null; currentNoteOwnerId = null;
         };
 
         window.deleteCurrentNote = async () => {
             if(!currentViewingNoteId || !auth.currentUser || currentNoteOwnerId !== auth.currentUser.uid) return;
-            if(confirm("Delete note?")) {
-                await deleteDoc(doc(db, "notes", currentViewingNoteId));
-                closeNoteViewer();
-                alert("Note deleted!");
-            }
+            if(confirm("Delete note?")) { await deleteDoc(doc(db, "notes", currentViewingNoteId)); closeNoteViewer(); alert("Note deleted!"); }
         };
 
         window.toggleNoteLike = async () => {
@@ -1710,20 +1820,11 @@
                 if(likes.includes(auth.currentUser.uid)) likes = likes.filter(id => id !== auth.currentUser.uid);
                 else likes.push(auth.currentUser.uid);
                 await updateDoc(noteRef, { likes });
-                data.likes = likes;
-                noteCacheMap.set(currentViewingNoteId, data);
-                const likesCountEl = document.getElementById("noteLikesCount");
-                if (likesCountEl) likesCountEl.innerText = String(likes.length);
+                data.likes = likes; noteCacheMap.set(currentViewingNoteId, data);
+                document.getElementById("noteLikesCount").innerText = String(likes.length);
                 const likeBtn = document.getElementById("noteLikeBtn");
-                if (likeBtn) {
-                    if(likes.includes(auth.currentUser.uid)) {
-                        likeBtn.innerText = `❤️ Liked (${likes.length})`;
-                        likeBtn.style.background = "#ef4444";
-                    } else {
-                        likeBtn.innerText = `🤍 Like (${likes.length})`;
-                        likeBtn.style.background = "rgba(255,255,255,0.15)";
-                    }
-                }
+                if(likes.includes(auth.currentUser.uid)) { likeBtn.innerText = `❤️ Liked (${likes.length})`; likeBtn.style.background = "#ef4444"; }
+                else { likeBtn.innerText = `🤍 Like (${likes.length})`; likeBtn.style.background = "rgba(255,255,255,0.15)"; }
             }
         };
 
@@ -1737,14 +1838,9 @@
                 let roomId = [auth.currentUser.uid, noteOwnerId].sort().join('_');
                 await addDoc(collection(db, "messages"), {
                     text: `Replied to Note: "${noteSnap.data().comment}" -> ${replyText}`,
-                    mediaUrl: "",
-                    mediaType: "text",
-                    senderId: auth.currentUser.uid,
+                    mediaUrl: "", mediaType: "text", senderId: auth.currentUser.uid,
                     senderName: document.getElementById("displayName")?.innerText || "NEXORA User",
-                    chatRoom: roomId,
-                    status: 'sent',
-                    createdAt: serverTimestamp(),
-                    reactions: {}
+                    chatRoom: roomId, status: 'sent', createdAt: serverTimestamp(), reactions: {}
                 });
                 if (commentInput) commentInput.value = "";
                 alert("Reply sent as direct chat!");
@@ -1752,23 +1848,49 @@
             }
         };
 
-        // ================= STORIES SYSTEM =================
+        // ================= STORIES (ADD, EDIT, DELETE, TRIM AUDIO) =================
         function populateStoryMentionDropdown() {
             const sel = document.getElementById("storyMentionUserSelect");
             if(!sel) return;
             sel.innerHTML = `<option value="">-- No Mention --</option>` + availableUsersList.map(u => `<option value="${u.id}" data-name="${u.name}">📣 @${u.name}</option>`).join("");
         }
 
-        window.triggerAddStory = () => {
+        window.triggerAddStory = (editId = null) => {
             populateStoryMentionDropdown();
-            document.getElementById("addStoryModal").style.display = "flex";
-        };
-        window.closeAddStoryModal = () => {
-            document.getElementById("addStoryModal").style.display = "none";
+            editingStoryId = editId || null;
+            trimmedAudioData.story = "";
+            document.getElementById("storyTrimBox").style.display = "none";
             document.getElementById("storyMediaFileInput").value = "";
             document.getElementById("storyAudioFileInput").value = "";
-            document.getElementById("storyIsaiifyUrlInput").value = "";
-            document.getElementById("storyMentionUserSelect").value = "";
+
+            if (editingStoryId && storyCacheMap.has(editingStoryId)) {
+                const s = storyCacheMap.get(editingStoryId);
+                document.getElementById("storyModalTitle").innerText = "✏️ Edit 24-Hour Story";
+                document.getElementById("storyImgLabel").innerText = "Replace Image (Optional, < 700 KB)";
+                document.getElementById("storyMentionUserSelect").value = s.mentionedUserId || "";
+                document.getElementById("storyPrivacySelect").value = s.privacy || "public";
+                document.getElementById("storyIsaiifyUrlInput").value = s.songUrl || "";
+            } else {
+                editingStoryId = null;
+                document.getElementById("storyModalTitle").innerText = "📸 Add New 24-Hour Story";
+                document.getElementById("storyImgLabel").innerText = "Select Image / Media (< 700 KB)";
+                document.getElementById("storyMentionUserSelect").value = "";
+                document.getElementById("storyPrivacySelect").value = "public";
+                document.getElementById("storyIsaiifyUrlInput").value = "";
+            }
+            document.getElementById("addStoryModal").style.display = "flex";
+        };
+
+        window.closeAddStoryModal = () => {
+            document.getElementById("addStoryModal").style.display = "none";
+            editingStoryId = null;
+        };
+
+        window.editCurrentStory = () => {
+            if (!currentViewingStoryId || !auth.currentUser || currentStoryOwnerId !== auth.currentUser.uid) return;
+            const idToEdit = currentViewingStoryId;
+            closeStoryViewer();
+            triggerAddStory(idToEdit);
         };
 
         window.publishNewStory = async () => {
@@ -1782,63 +1904,57 @@
                 const mentionedUserId = mentionSel ? mentionSel.value : "";
                 const mentionedUserName = mentionedUserId ? mentionSel.options[mentionSel.selectedIndex].getAttribute("data-name") : "";
 
+                const existing = editingStoryId ? storyCacheMap.get(editingStoryId) : null;
                 const imgFile = fileInput?.files?.[0];
-                if (!imgFile) return alert("Select an image for your story!");
+                if (!imgFile && !existing) return alert("Select an image for your story!");
 
-                const mediaUrl = await readFileAsDataUrlSafe(imgFile, "Story image");
-                let finalSongUrl = isaiifyUrl;
+                const mediaUrl = imgFile ? await readFileAsDataUrlSafe(imgFile, "Story image") : existing.mediaUrl;
+                let finalSongUrl = trimmedAudioData.story || isaiifyUrl;
                 if (!finalSongUrl && audioFileInput?.files?.[0]) {
                     finalSongUrl = await readFileAsDataUrlSafe(audioFileInput.files[0], "Story audio");
                 }
 
-                await saveStoryToDb(mediaUrl, privacy, finalSongUrl, mentionedUserId, mentionedUserName);
+                await saveStoryToDb(mediaUrl, privacy, finalSongUrl, mentionedUserId, mentionedUserName, existing);
             } catch (err) {
-                console.error("Publish story error:", err);
                 alert("❌ " + err.message);
             }
         };
 
-        async function saveStoryToDb(mediaUrl, privacy, songUrl, mentionedUserId, mentionedUserName) {
+        async function saveStoryToDb(mediaUrl, privacy, songUrl, mentionedUserId, mentionedUserName, existing = null) {
             const myName = document.getElementById("displayName").innerText;
             const safeAvatar = (selectedAvatarEmoji && selectedAvatarEmoji.length < 400000) ? selectedAvatarEmoji : "👨‍💻";
 
+            if (editingStoryId && existing) {
+                await updateDoc(doc(db, "stories", editingStoryId), {
+                    mediaUrl,
+                    privacy,
+                    songUrl: songUrl || "",
+                    mentionedUserId: mentionedUserId || "",
+                    mentionedUserName: mentionedUserName || "",
+                    edited: true
+                });
+                closeAddStoryModal();
+                alert("✏️ Story updated!");
+                return;
+            }
+
             const storyDoc = await addDoc(collection(db, "stories"), {
-                userId: auth.currentUser.uid,
-                userName: myName,
-                userAvatar: safeAvatar,
-                mediaUrl,
-                privacy,
-                songUrl: songUrl || "",
-                mentionedUserId: mentionedUserId || "",
-                mentionedUserName: mentionedUserName || "",
-                viewers: [],
-                likes: [],
-                createdAt: serverTimestamp()
+                userId: auth.currentUser.uid, userName: myName, userAvatar: safeAvatar,
+                mediaUrl, privacy, songUrl: songUrl || "",
+                mentionedUserId: mentionedUserId || "", mentionedUserName: mentionedUserName || "",
+                viewers: [], likes: [], createdAt: serverTimestamp()
             });
 
             if (mentionedUserId && mentionedUserId !== auth.currentUser.uid) {
                 await addDoc(collection(db, "story_mentions"), {
-                    toUserId: mentionedUserId,
-                    fromUserId: auth.currentUser.uid,
-                    fromUserName: myName,
-                    storyId: storyDoc.id,
-                    storyMediaUrl: mediaUrl,
-                    read: false,
-                    createdAt: serverTimestamp()
+                    toUserId: mentionedUserId, fromUserId: auth.currentUser.uid, fromUserName: myName,
+                    storyId: storyDoc.id, storyMediaUrl: mediaUrl, read: false, createdAt: serverTimestamp()
                 });
-
                 const roomId = [auth.currentUser.uid, mentionedUserId].sort().join('_');
                 await addDoc(collection(db, "messages"), {
-                    text: `📣 ${myName} mentioned you in their story!`,
-                    mediaUrl: mediaUrl,
-                    mediaType: "story_mention",
-                    storyFromName: myName,
-                    senderId: auth.currentUser.uid,
-                    senderName: myName,
-                    chatRoom: roomId,
-                    status: 'sent',
-                    reactions: {},
-                    createdAt: serverTimestamp()
+                    text: `📣 ${myName} mentioned you in their story!`, mediaUrl, mediaType: "story_mention",
+                    storyFromName: myName, senderId: auth.currentUser.uid, senderName: myName,
+                    chatRoom: roomId, status: 'sent', reactions: {}, createdAt: serverTimestamp()
                 });
             }
 
@@ -1849,16 +1965,9 @@
         window.addMentionedStoryToMyStory = async (storyMediaUrl, fromName) => {
             if(!auth.currentUser || !storyMediaUrl) return;
             await addDoc(collection(db, "stories"), {
-                userId: auth.currentUser.uid,
-                userName: document.getElementById("displayName").innerText,
-                userAvatar: selectedAvatarEmoji,
-                mediaUrl: storyMediaUrl,
-                privacy: "public",
-                songUrl: "",
-                repostedFrom: fromName || "",
-                viewers: [],
-                likes: [],
-                createdAt: serverTimestamp()
+                userId: auth.currentUser.uid, userName: document.getElementById("displayName").innerText,
+                userAvatar: selectedAvatarEmoji, mediaUrl: storyMediaUrl, privacy: "public",
+                songUrl: "", repostedFrom: fromName || "", viewers: [], likes: [], createdAt: serverTimestamp()
             });
             alert("🎉 Added to your 24-hour Story!");
         };
@@ -1877,7 +1986,6 @@
                     let s = docSnap.data();
                     let sId = docSnap.id;
                     storyCacheMap.set(sId, s);
-
                     let createdAtMillis = s.createdAt?.toMillis ? s.createdAt.toMillis() : now;
                     if(now - createdAtMillis > TWENTY_FOUR_HOURS_MS) continue;
 
@@ -1894,60 +2002,50 @@
                         storiesHtml += `<div class="story-ring ${hasSeen ? 'seen' : ''}" onclick="openStoryViewer('${sId}')"><div class="story-thumb">${avHtml}</div></div>`;
                     }
                 }
-
                 if(!hasMyStory) document.getElementById("myStoryThumb").innerHTML = "➕";
                 list.innerHTML = storiesHtml;
             });
         }
 
         window.openStoryViewer = async (storyId) => {
-            try {
-                let s = storyCacheMap.get(storyId);
-                if (!s) {
-                    const snap = await getDoc(doc(db, "stories", storyId));
-                    if (!snap.exists()) return alert("Story not found.");
-                    s = snap.data();
-                    storyCacheMap.set(storyId, s);
-                }
+            let s = storyCacheMap.get(storyId);
+            if (!s) {
+                const snap = await getDoc(doc(db, "stories", storyId));
+                if (!snap.exists()) return alert("Story not found.");
+                s = snap.data(); storyCacheMap.set(storyId, s);
+            }
 
-                currentViewingStoryId = storyId;
-                currentStoryOwnerId = s.userId;
+            currentViewingStoryId = storyId; currentStoryOwnerId = s.userId;
+            const uName = s.userName || "NEXORA User";
+            const uAvatar = s.userAvatar || "👤";
+            const viewers = Array.isArray(s.viewers) ? [...s.viewers] : [];
+            const likes = Array.isArray(s.likes) ? [...s.likes] : [];
 
-                const uName = s.userName || "NEXORA User";
-                const uAvatar = s.userAvatar || "👤";
-                const viewers = Array.isArray(s.viewers) ? [...s.viewers] : [];
-                const likes = Array.isArray(s.likes) ? [...s.likes] : [];
+            document.getElementById("viewerUserName").innerText = `${uName}${s.edited ? ' (edited)' : ''}`;
+            document.getElementById("viewerUserMentionTag").innerText = s.mentionedUserName ? `📣 Mentioned @${s.mentionedUserName}` : "";
+            document.getElementById("viewerUserAvatar").innerHTML = uAvatar.startsWith('data:') ? `<img src="${uAvatar}" alt="Avatar">` : uAvatar;
+            document.getElementById("viewerStoryImage").src = s.mediaUrl || "";
+            document.getElementById("storyViewersCount").innerText = viewers.length;
+            document.getElementById("storyLikesCount").innerText = likes.length;
 
-                document.getElementById("viewerUserName").innerText = uName;
-                document.getElementById("viewerUserMentionTag").innerText = s.mentionedUserName ? `📣 Mentioned @${s.mentionedUserName}` : "";
-                document.getElementById("viewerUserAvatar").innerHTML = uAvatar.startsWith('data:') ? `<img src="${uAvatar}" alt="Avatar">` : uAvatar;
-                document.getElementById("viewerStoryImage").src = s.mediaUrl || "";
+            const likeBtn = document.getElementById("storyLikeBtn");
+            const isLiked = auth.currentUser && likes.includes(auth.currentUser.uid);
+            likeBtn.innerText = isLiked ? "❤️ Liked" : "🤍 Like";
+            likeBtn.style.background = isLiked ? "#ef4444" : "rgba(255,255,255,0.2)";
+
+            const isMine = Boolean(auth.currentUser && s.userId === auth.currentUser.uid);
+            document.getElementById("editStoryBtn").style.display = isMine ? "inline-block" : "none";
+            document.getElementById("deleteStoryBtn").style.display = isMine ? "inline-block" : "none";
+
+            const audioEl = document.getElementById("viewerStoryAudio");
+            if(s.songUrl) { audioEl.src = s.songUrl; audioEl.play().catch(() => {}); } else { audioEl.pause(); audioEl.src = ""; }
+
+            document.getElementById("storyViewerModal").style.display = "flex";
+
+            if(auth.currentUser && s.userId !== auth.currentUser.uid && !viewers.includes(auth.currentUser.uid)) {
+                viewers.push(auth.currentUser.uid); s.viewers = viewers; storyCacheMap.set(storyId, s);
                 document.getElementById("storyViewersCount").innerText = viewers.length;
-                document.getElementById("storyLikesCount").innerText = likes.length;
-
-                const likeBtn = document.getElementById("storyLikeBtn");
-                const isLiked = auth.currentUser && likes.includes(auth.currentUser.uid);
-                likeBtn.innerText = isLiked ? "❤️ Liked" : "🤍 Like";
-                likeBtn.style.background = isLiked ? "#ef4444" : "rgba(255,255,255,0.2)";
-
-                document.getElementById("deleteStoryBtn").style.display =
-                    auth.currentUser && s.userId === auth.currentUser.uid ? "inline-block" : "none";
-
-                const audioEl = document.getElementById("viewerStoryAudio");
-                if(s.songUrl) { audioEl.src = s.songUrl; audioEl.play().catch(e => {}); } else { audioEl.pause(); audioEl.src = ""; }
-
-                document.getElementById("storyViewerModal").style.display = "flex";
-
-                if(auth.currentUser && s.userId !== auth.currentUser.uid && !viewers.includes(auth.currentUser.uid)) {
-                    viewers.push(auth.currentUser.uid);
-                    s.viewers = viewers;
-                    storyCacheMap.set(storyId, s);
-                    document.getElementById("storyViewersCount").innerText = viewers.length;
-                    await updateDoc(doc(db, "stories", storyId), { viewers }).catch(() => {});
-                }
-            } catch (err) {
-                console.error("Open story error:", err);
-                alert("Could not open story: " + err.message);
+                await updateDoc(doc(db, "stories", storyId), { viewers }).catch(() => {});
             }
         };
 
@@ -1972,13 +2070,12 @@
                 if(likes.includes(auth.currentUser.uid)) { likes = likes.filter(id => id !== auth.currentUser.uid); likeBtn.innerText = "🤍 Like"; likeBtn.style.background = "rgba(255,255,255,0.2)"; }
                 else { likes.push(auth.currentUser.uid); likeBtn.innerText = "❤️ Liked"; likeBtn.style.background = "#ef4444"; }
                 await updateDoc(storyRef, { likes });
-                data.likes = likes;
-                storyCacheMap.set(currentViewingStoryId, data);
+                data.likes = likes; storyCacheMap.set(currentViewingStoryId, data);
                 document.getElementById("storyLikesCount").innerText = likes.length;
             }
         };
 
-        // ================= VOICE RECORDING =================
+        // ================= VOICE RECORDING & ATTACHMENTS =================
         window.toggleVoiceRecording = async () => {
             if (!isRecordingAudio) {
                 try {
@@ -2025,22 +2122,19 @@
         
         window.handleMediaUpload = (e) => {
             const file = e.target.files[0]; if (!file || !currentChatId) return;
+            if (file.size > MAX_FIRESTORE_MEDIA_BYTES) return alert("⚠️ File too large (< 700 KB max).");
             const reader = new FileReader();
             reader.onload = function(evt) {
-                let type = file.type.includes("pdf") || file.type.includes("text") || file.type.includes("zip") ? "file" : "image";
-                sendMessage(evt.target.result, type, `📎 [File: ${file.name}]`);
+                let type = file.type.startsWith("video/") ? "video" : (file.type.startsWith("image/") ? "image" : "file");
+                let label = type === "video" ? "🎥 [Video]" : (type === "image" ? "🖼️ [Photo]" : `📎 [File: ${file.name}]`);
+                sendMessage(evt.target.result, type, label);
             };
             reader.readAsDataURL(file);
         };
 
         window.downloadMedia = (url, name) => { 
-            const a = document.createElement("a"); 
-            a.href = url; 
-            a.download = name || `nexora_local_file_${Date.now()}`; 
-            document.body.appendChild(a); 
-            a.click(); 
-            document.body.removeChild(a); 
-            alert("📥 File downloaded successfully to your local device!");
+            const a = document.createElement("a"); a.href = url; a.download = name || `nexora_local_file_${Date.now()}`; 
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); 
         };
 
         window.pinMessage = async (msgId, text) => {
@@ -2080,10 +2174,7 @@
         window.openStoreModal = () => {
             document.getElementById("storePointsDisplay").innerText = `⭐ Available Points: ${currentNexoraPoints}`;
             const badgeBtn = document.getElementById("buyBadgeBtn");
-            if (badgeBtn) {
-                badgeBtn.innerText = hasNexoraVipBadge ? "Owned ✓" : "50 ⭐";
-                badgeBtn.disabled = hasNexoraVipBadge;
-            }
+            if (badgeBtn) { badgeBtn.innerText = hasNexoraVipBadge ? "Owned ✓" : "50 ⭐"; badgeBtn.disabled = hasNexoraVipBadge; }
             document.getElementById("nexoraStoreModal").style.display = "flex";
         };
         window.closeStoreModal = () => document.getElementById("nexoraStoreModal").style.display = "none";
@@ -2093,14 +2184,10 @@
             if(currentNexoraPoints < cost) return alert("Not enough Points!");
             currentNexoraPoints -= cost;
             const updatePayload = { nexoraPoints: currentNexoraPoints };
-            if (item === "badge") {
-                hasNexoraVipBadge = true;
-                updatePayload.hasBadge = true;
-                refreshMyBadgeUI();
-            }
+            if (item === "badge") { hasNexoraVipBadge = true; updatePayload.hasBadge = true; refreshMyBadgeUI(); }
             await updateDoc(doc(db, "users", auth.currentUser.uid), updatePayload);
             document.getElementById("displayNexoraPoints").innerText = `⭐ Points: ${currentNexoraPoints} (Open Store)`;
-            alert(item === "badge" ? "🎉 Unlocked NEXORA VIP Badge next to your ID!" : `🎉 Success! Unlocked ${item}!`);
+            alert(item === "badge" ? "🎉 Unlocked NEXORA VIP Badge!" : `🎉 Success! Unlocked ${item}!`);
             closeStoreModal();
         };
 
@@ -2112,19 +2199,44 @@
             });
         }
 
-        // ================= CAMERA & TIMESTAMP SNAP =================
+        // ================= CAMERA: PHOTO SNAP, LIVE VIDEO SNAP & ZOOM =================
         window.openCameraModal = async () => {
             if(!currentChatId) return alert("Select chat first!");
+            snapZoomLevel = 1;
+            document.getElementById("snapZoomSlider").value = 1;
+            document.getElementById("snapZoomLabel").innerText = "1.0x";
+            applySnapVideoTransform();
             document.getElementById("cameraOverlay").style.display = "flex";
             await startCameraStream();
         };
 
+        function applySnapVideoTransform() {
+            const v = document.getElementById("cameraVideo");
+            if (v) v.style.transform = `scale(${snapZoomLevel})`;
+        }
+
+        window.updateSnapZoom = (val) => {
+            snapZoomLevel = Math.max(1, Math.min(3, parseFloat(val) || 1));
+            document.getElementById("snapZoomLabel").innerText = `${snapZoomLevel.toFixed(1)}x`;
+            applySnapVideoTransform();
+        };
+
         async function startCameraStream() {
-            if(mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); }
+            if(mediaStream) mediaStream.getTracks().forEach(t => t.stop());
             try {
-                mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: currentFacingMode }, audio: false });
-                document.getElementById("cameraVideo").srcObject = mediaStream;
-            } catch(err) { alert("Camera access error: " + err.message); }
+                mediaStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: currentFacingMode },
+                    audio: true
+                });
+                const vid = document.getElementById("cameraVideo");
+                vid.srcObject = mediaStream;
+                vid.muted = true;
+            } catch(_) {
+                try {
+                    mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: currentFacingMode }, audio: false });
+                    document.getElementById("cameraVideo").srcObject = mediaStream;
+                } catch(err) { alert("Camera access error: " + err.message); }
+            }
         }
 
         window.toggleCameraFacing = async () => {
@@ -2132,9 +2244,16 @@
             await startCameraStream();
         };
 
-        window.closeCameraModal = () => { 
-            if(mediaStream) mediaStream.getTracks().forEach(t => t.stop()); 
-            document.getElementById("cameraOverlay").style.display = "none"; 
+        window.closeCameraModal = () => {
+            if (videoSnapRecorder && isRecordingVideoSnap) {
+                videoSnapRecorder.ondataavailable = null;
+                videoSnapRecorder.onstop = null;
+                videoSnapRecorder.stop();
+                isRecordingVideoSnap = false;
+            }
+            if(mediaStream) mediaStream.getTracks().forEach(t => t.stop());
+            document.getElementById("recordVideoSnapBtn").innerText = "🎥 Video Snap";
+            document.getElementById("cameraOverlay").style.display = "none";
         };
 
         window.setSnapFilter = (cls, btn) => {
@@ -2145,21 +2264,29 @@
 
         window.captureLiveSnap = async () => {
             const v = document.getElementById("cameraVideo"), c = document.getElementById("cameraCanvas");
-            c.width = v.videoWidth || 360; c.height = v.videoHeight || 360;
-            const ctx = c.getContext("2d"); 
+            const vw = v.videoWidth || 360, vh = v.videoHeight || 360;
+            c.width = vw; c.height = vh;
+            const ctx = c.getContext("2d");
+
             ctx.save();
             if(activeSnapFilterClass === "f-cyberpunk") ctx.filter = "contrast(150%) saturate(200%) hue-rotate(310deg)";
             else if(activeSnapFilterClass === "f-neon") ctx.filter = "brightness(120%) contrast(140%)";
             else if(activeSnapFilterClass === "f-grayscale") ctx.filter = "grayscale(100%)";
             else if(activeSnapFilterClass === "f-sepia") ctx.filter = "sepia(90%)";
-            ctx.drawImage(v, 0, 0, c.width, c.height);
+
+            const sw = vw / snapZoomLevel;
+            const sh = vh / snapZoomLevel;
+            const sx = (vw - sw) / 2;
+            const sy = (vh - sh) / 2;
+            ctx.drawImage(v, sx, sy, sw, sh, 0, 0, vw, vh);
             ctx.restore();
+
             const now = new Date();
-            ctx.font = "bold 16px sans-serif";
+            ctx.font = "bold 15px sans-serif";
             ctx.fillStyle = "#38bdf8";
-            ctx.shadowColor = "#000";
-            ctx.shadowBlur = 6;
-            ctx.fillText(`📍 NEXORA SNAP | ${now.toLocaleString()}`, 20, c.height - 25);
+            ctx.shadowColor = "#000"; ctx.shadowBlur = 6;
+            ctx.fillText(`📍 NEXORA SNAP (${snapZoomLevel.toFixed(1)}x) | ${now.toLocaleString()}`, 16, vh - 22);
+
             closeCameraModal();
             await sendMessage(c.toDataURL("image/jpeg", 0.85), "image", "📸 [SNAP with Timestamp]");
             currentNexoraPoints += 10;
@@ -2167,7 +2294,46 @@
             document.getElementById("displayNexoraPoints").innerText = `⭐ Points: ${currentNexoraPoints} (Open Store)`;
         };
 
-        // ================= REQUESTS & STORY MENTIONS IN NOTIFICATIONS =================
+        window.toggleLiveVideoSnap = () => {
+            const btn = document.getElementById("recordVideoSnapBtn");
+            if (!isRecordingVideoSnap) {
+                if (!mediaStream) return alert("Camera stream not ready!");
+                try {
+                    videoSnapChunks = [];
+                    videoSnapRecorder = new MediaRecorder(mediaStream, { mimeType: MediaRecorder.isTypeSupported("video/webm") ? "video/webm" : "" });
+                    videoSnapRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) videoSnapChunks.push(e.data); };
+                    videoSnapRecorder.onstop = async () => {
+                        const blob = new Blob(videoSnapChunks, { type: videoSnapRecorder.mimeType || "video/webm" });
+                        if (blob.size > MAX_FIRESTORE_MEDIA_BYTES) {
+                            alert("⚠️ Video snap exceeded 700 KB. Try a shorter clip!");
+                            return;
+                        }
+                        const reader = new FileReader();
+                        reader.onload = async (evt) => {
+                            await sendMessage(evt.target.result, "video", `🎥 [LIVE VIDEO SNAP ${snapZoomLevel.toFixed(1)}x]`);
+                            currentNexoraPoints += 10;
+                            await updateDoc(doc(db, "users", auth.currentUser.uid), { nexoraPoints: currentNexoraPoints }).catch(() => {});
+                            document.getElementById("displayNexoraPoints").innerText = `⭐ Points: ${currentNexoraPoints} (Open Store)`;
+                        };
+                        reader.readAsDataURL(blob);
+                    };
+                    videoSnapRecorder.start();
+                    isRecordingVideoSnap = true;
+                    btn.innerText = "⏹️ Stop & Send";
+                    btn.style.background = "#ef4444";
+                } catch (err) {
+                    alert("Video recording not supported on this device/browser: " + err.message);
+                }
+            } else {
+                isRecordingVideoSnap = false;
+                btn.innerText = "🎥 Video Snap";
+                btn.style.background = "#0ea5e9";
+                if (videoSnapRecorder && videoSnapRecorder.state !== "inactive") videoSnapRecorder.stop();
+                closeCameraModal();
+            }
+        };
+
+        // ================= REQUESTS & STORY MENTIONS =================
         let cachedPendingRequests = [];
         let cachedStoryMentions = [];
 
@@ -2190,7 +2356,7 @@
                     let roomId = [auth.currentUser.uid, userId].sort().join('_');
                     const reqSnap = await getDoc(doc(db, "chat_requests", roomId));
                     if (reqSnap.exists() && reqSnap.data().status === "accepted") {
-                        btn.innerText = "Chat"; btn.onclick = () => { selectChat(userId, userData.name || "User", userData.avatar||'', userData.email||'', false, userData.online, userData.statusMsg||'', [], Boolean(userData.hasBadge)); closeAccountSettings(); };
+                        btn.innerText = "Chat"; btn.onclick = () => { selectChat(userId, userData.name || "User", userData.avatar||'', userData.email||'', false, userData.online, userData.statusMsg||'', [], Boolean(userData.hasBadge), userData.lastSeen); closeAccountSettings(); };
                     } else if (reqSnap.exists() && reqSnap.data().status === "pending") {
                         btn.innerText = "Requested"; btn.disabled = true;
                     } else {
@@ -2205,11 +2371,8 @@
         window.sendChatRequest = async function(targetUid) {
             let roomId = [auth.currentUser.uid, targetUid].sort().join('_');
             await setDoc(doc(db, "chat_requests", roomId), {
-                from: auth.currentUser.uid,
-                fromName: document.getElementById("displayName").innerText,
-                to: targetUid,
-                status: "pending",
-                createdAt: serverTimestamp()
+                from: auth.currentUser.uid, fromName: document.getElementById("displayName").innerText,
+                to: targetUid, status: "pending", createdAt: serverTimestamp()
             });
             alert("Chat request sent!");
         };
@@ -2218,12 +2381,8 @@
             const badge = document.getElementById("notifBadge");
             const unreadMentions = cachedStoryMentions.filter(m => !m.read).length;
             const totalCount = cachedPendingRequests.length + unreadMentions;
-            if (totalCount > 0) {
-                badge.innerText = totalCount;
-                badge.style.display = "inline-block";
-            } else {
-                badge.style.display = "none";
-            }
+            if (totalCount > 0) { badge.innerText = totalCount; badge.style.display = "inline-block"; }
+            else badge.style.display = "none";
         }
 
         function listenToIncomingRequests() {
@@ -2233,12 +2392,9 @@
                 const reqs = [];
                 snapshot.forEach(docSnap => {
                     let data = docSnap.data();
-                    if (data.to === auth.currentUser.uid && data.status === "pending") {
-                        reqs.push({ id: docSnap.id, ...data });
-                    }
+                    if (data.to === auth.currentUser.uid && data.status === "pending") reqs.push({ id: docSnap.id, ...data });
                 });
-                cachedPendingRequests = reqs;
-                updateNotifBadge();
+                cachedPendingRequests = reqs; updateNotifBadge();
                 if (activeSidebarTab === 'notifs') renderNotificationsList();
                 if (activeSidebarTab === 'chats') renderChatListAndGroups();
             });
@@ -2249,13 +2405,10 @@
                 const mentions = [];
                 snapshot.forEach(docSnap => {
                     const data = docSnap.data();
-                    if (data.toUserId === auth.currentUser.uid) {
-                        mentions.push({ id: docSnap.id, ...data });
-                    }
+                    if (data.toUserId === auth.currentUser.uid) mentions.push({ id: docSnap.id, ...data });
                 });
                 mentions.sort((a,b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
-                cachedStoryMentions = mentions;
-                updateNotifBadge();
+                cachedStoryMentions = mentions; updateNotifBadge();
                 if (activeSidebarTab === 'notifs') renderNotificationsList();
             });
         }
@@ -2276,16 +2429,14 @@
                             <button onclick="acceptChatRequest('${req.id}')" style="flex:1; padding:6px; background:#22c55e; color:#052e16; border:none; border-radius:7px; font-size:11px; font-weight:800; cursor:pointer;">Accept</button>
                             <button onclick="rejectChatRequest('${req.id}')" style="flex:1; padding:6px; background:#ef4444; color:white; border:none; border-radius:7px; font-size:11px; font-weight:800; cursor:pointer;">Reject</button>
                         </div>
-                    </div>
-                `;
+                    </div>`;
             }
             for (const m of cachedStoryMentions) {
                 html += `
                     <div class="user-item" style="flex-direction:column; align-items:flex-start; gap:6px; padding:10px; border-color:rgba(99,102,241,0.45);" onclick="openChatWithUser('${m.fromUserId}', '${m.id}')">
                         <span>📣 <strong>${m.fromUserName}</strong> mentioned you in a <strong>Story</strong>!</span>
                         <small style="color:#38bdf8; font-weight:700; font-size:10px;">Tap to open chat & Add to Story →</small>
-                    </div>
-                `;
+                    </div>`;
             }
             chatList.innerHTML = html || `<div style="font-size:11px; font-weight:600; color:var(--muted-text); padding:10px;">No pending notifications.</div>`;
         }
@@ -2294,7 +2445,7 @@
             if (mentionId) await updateDoc(doc(db, "story_mentions", mentionId), { read: true }).catch(() => {});
             const uSnap = await getDoc(doc(db, "users", targetUserId));
             const uData = uSnap.exists() ? uSnap.data() : {};
-            selectChat(targetUserId, uData.name || "User", uData.avatar || "", uData.email || "", false, uData.online, uData.statusMsg || "Available", [], Boolean(uData.hasBadge));
+            selectChat(targetUserId, uData.name || "User", uData.avatar || "", uData.email || "", false, uData.online, uData.statusMsg || "Available", [], Boolean(uData.hasBadge), uData.lastSeen);
         };
 
         window.acceptChatRequest = async function(roomId) { await updateDoc(doc(db, "chat_requests", roomId), { status: "accepted" }); switchSidebarTab('chats'); };
@@ -2320,7 +2471,7 @@
             if (!email || !password) return alert("Enter credentials.");
             try {
                 const res = await createUserWithEmailAndPassword(auth, email, password);
-                await setDoc(doc(db, "users", res.user.uid), { email, name: "NEXORA User", privacy: "private", online: true, statusMsg: "Available", avatar: "👨‍💻", blocked: [], nexoraPoints: 0, hasBadge: false });
+                await setDoc(doc(db, "users", res.user.uid), { email, name: "NEXORA User", privacy: "private", online: true, lastSeen: Date.now(), statusMsg: "Available", avatar: "👨‍💻", blocked: [], nexoraPoints: 0, hasBadge: false });
             } catch(e) { alert(e.message); }
         };
 
@@ -2345,14 +2496,19 @@
                 updateAvatarDisplay(selectedAvatarEmoji);
                 document.getElementById("modalAvatarPreview").innerHTML = selectedAvatarEmoji.startsWith("data:") ? `<img src="${selectedAvatarEmoji}">` : selectedAvatarEmoji;
                 renderAvatarOptions("male");
-                await setDoc(doc(db, "users", user.uid), { online: true, hasBadge: hasNexoraVipBadge }, { merge: true });
+
+                await setDoc(doc(db, "users", user.uid), { online: true, lastSeen: Date.now(), hasBadge: hasNexoraVipBadge }, { merge: true });
+                window.addEventListener("beforeunload", () => {
+                    updateDoc(doc(db, "users", user.uid), { online: false, lastSeen: Date.now() }).catch(() => {});
+                });
+
                 listenToActiveUsersAndGroups();
                 listenToIncomingRequests();
                 listenToStories();
                 listenToNotes();
                 listenToReels();
             } else {
-                if(auth.currentUser) await setDoc(doc(db, "users", auth.currentUser.uid), { online: false }, { merge: true });
+                if(auth.currentUser) await setDoc(doc(db, "users", auth.currentUser.uid), { online: false, lastSeen: Date.now() }, { merge: true });
                 document.getElementById("app").style.display = "none"; document.getElementById("loginPage").style.display = "flex";
             }
         });
@@ -2418,8 +2574,16 @@
         function listenToActiveUsersAndGroups() {
             unsubscribeUsers = onSnapshot(collection(db, "users"), snap => {
                 availableUsersList = [];
-                snap.forEach(d => { if(d.id !== auth.currentUser.uid) availableUsersList.push({ id: d.id, name: d.data().name || "User" }); });
+                usersByIdMap.clear();
+                snap.forEach(d => {
+                    const uData = d.data();
+                    usersByIdMap.set(d.id, uData);
+                    if(auth.currentUser && d.id !== auth.currentUser.uid) {
+                        availableUsersList.push({ id: d.id, name: uData.name || "User" });
+                    }
+                });
                 if(activeSidebarTab === 'chats' || activeSidebarTab === 'groups') renderChatListAndGroups();
+                if(activeSidebarTab === 'reels') renderReelsFeed();
             });
         }
 
@@ -2466,9 +2630,10 @@
                                 let avatarInner = avatar.startsWith("data:") ? `<img src="${avatar}" alt="${name}">` : avatar;
                                 let dotHtml = `<span class="${userData.online ? 'online-dot' : 'offline-dot'}"></span>`;
                                 let badgeHtml = hasBadge ? `<span class="nexora-vip-badge">👑 VIP</span>` : "";
+                                let presenceText = formatLastSeen(userData.lastSeen, Boolean(userData.online));
 
                                 listHtml += `
-                                    <div class="user-item" onclick="selectChat('${userId}', '${name.replace(/'/g, "\\'")}', '${avatar}', '${(userData.email||'').replace(/'/g, "\\'")}', false, ${Boolean(userData.online)}, '${statusMsg.replace(/'/g, "\\'")}', '', ${hasBadge})">
+                                    <div class="user-item" onclick="selectChat('${userId}', '${name.replace(/'/g, "\\'")}', '${avatar}', '${(userData.email||'').replace(/'/g, "\\'")}', false, ${Boolean(userData.online)}, '${statusMsg.replace(/'/g, "\\'")}', '', ${hasBadge}, ${userData.lastSeen || 0})">
                                         <div class="chat-card-left">
                                             <div class="chat-card-avatar">
                                                 ${avatarInner}
@@ -2476,7 +2641,7 @@
                                             </div>
                                             <div class="chat-card-details">
                                                 <span class="chat-card-name">${name}${badgeHtml}</span>
-                                                <span class="chat-card-sub">${userData.online ? '🟢 Online' : '⚫ Offline'} • ${statusMsg}</span>
+                                                <span class="chat-card-sub">${presenceText} • ${statusMsg}</span>
                                             </div>
                                         </div>
                                         <span class="chat-open-pill">Chat →</span>
@@ -2489,26 +2654,26 @@
             }
         }
 
-        window.selectChat = (id, name, avatar, email, isGroup, online, statusMsg, encodedMembers = "", hasBadge = false) => {
-            currentChatId = id;
-            currentChatName = name;
-            currentChatAvatar = avatar;
-            currentChatEmail = email;
-            currentChatHasBadge = Boolean(hasBadge);
-            isCurrentChatGroup = isGroup;
-            try {
-                currentGroupMemberNames = encodedMembers ? JSON.parse(decodeURIComponent(encodedMembers)) : [];
-            } catch (_) {
-                currentGroupMemberNames = [];
-            }
+        // ================= SELECT CHAT + LIVE PRESENCE & TYPING LISTENER =================
+        window.selectChat = (id, name, avatar, email, isGroup, online, statusMsg, encodedMembers = "", hasBadge = false, lastSeen = 0) => {
+            currentChatId = id; currentChatName = name; currentChatAvatar = avatar;
+            currentChatEmail = email; currentChatHasBadge = Boolean(hasBadge); isCurrentChatGroup = isGroup;
+            try { currentGroupMemberNames = encodedMembers ? JSON.parse(decodeURIComponent(encodedMembers)) : []; }
+            catch (_) { currentGroupMemberNames = []; }
+
             const titleEl = document.getElementById("chatTitle");
             titleEl.innerHTML = `${name}${currentChatHasBadge && !isGroup ? `<span class="nexora-vip-badge">👑 VIP</span>` : ""}`;
+
+            const statusDot = document.getElementById("headerStatusDot");
             if (isGroup) {
+                statusDot.className = "online-dot";
                 const membersPreview = currentGroupMemberNames.length ? currentGroupMemberNames.join(", ") : "Group Members";
                 document.getElementById("chatSub").innerText = `👥 ${membersPreview}`;
             } else {
-                document.getElementById("chatSub").innerText = `${statusMsg || 'Online'} • Tap for profile`;
+                statusDot.className = online ? "online-dot" : "offline-dot";
+                document.getElementById("chatSub").innerText = `${formatLastSeen(lastSeen, online)} • ${statusMsg || 'Available'}`;
             }
+
             const headerAv = document.getElementById("headerUserAvatar");
             if (isGroup) headerAv.innerHTML = "👥";
             else if (avatar && avatar.startsWith("data:")) headerAv.innerHTML = `<img src="${avatar}" alt="${name}">`;
@@ -2516,9 +2681,45 @@
 
             document.getElementById("sidebarView").classList.add("hidden-mobile");
             document.getElementById("chatAreaBackground").classList.add("active-mobile");
+
             let roomId = isGroup ? id : [auth.currentUser.uid, id].sort().join('_');
-            listenToChatMeta(roomId); listenToMessages(roomId);
+            listenToChatMeta(roomId);
+            listenToMessages(roomId);
+            listenToRoomTyping(roomId);
+
+            if (unsubscribeTargetUser) unsubscribeTargetUser();
+            if (!isGroup && id) {
+                unsubscribeTargetUser = onSnapshot(doc(db, "users", id), (uSnap) => {
+                    if (!uSnap.exists() || currentChatId !== id || isCurrentChatGroup) return;
+                    const uData = uSnap.data();
+                    statusDot.className = uData.online ? "online-dot" : "offline-dot";
+                    document.getElementById("chatSub").innerText = `${formatLastSeen(uData.lastSeen, Boolean(uData.online))} • ${uData.statusMsg || 'Available'}`;
+                });
+            }
         };
+
+        function listenToRoomTyping(roomId) {
+            if (unsubscribeTyping) unsubscribeTyping();
+            const banner = document.getElementById("typingIndicator");
+            if (banner) banner.style.display = "none";
+
+            unsubscribeTyping = onSnapshot(collection(db, "typing"), (snap) => {
+                if (!auth.currentUser || !banner) return;
+                let activeTypers = [];
+                snap.forEach((d) => {
+                    const tData = d.data();
+                    if (tData.roomId === roomId && tData.isTyping && !d.id.endsWith("_" + auth.currentUser.uid)) {
+                        activeTypers.push(tData.user || "User");
+                    }
+                });
+                if (activeTypers.length > 0) {
+                    banner.innerText = `✍️ ${activeTypers.join(", ")} is typing...`;
+                    banner.style.display = "block";
+                } else {
+                    banner.style.display = "none";
+                }
+            });
+        }
 
         window.backToSidebar = () => {
             document.getElementById("sidebarView").classList.remove("hidden-mobile");
@@ -2533,9 +2734,7 @@
             const groupBox = document.getElementById("groupMembersInfoBox");
             if (isCurrentChatGroup) {
                 groupBox.style.display = "block";
-                document.getElementById("groupMembersListText").innerText = currentGroupMemberNames.length
-                    ? currentGroupMemberNames.join(" • ")
-                    : "Members synced in group";
+                document.getElementById("groupMembersListText").innerText = currentGroupMemberNames.length ? currentGroupMemberNames.join(" • ") : "Members synced in group";
                 document.getElementById("modalRemoveBtn").style.display = "none";
                 document.getElementById("modalBlockBtn").style.display = "none";
             } else {
@@ -2573,10 +2772,14 @@
         }
 
         window.handleTyping = async () => {
+            if (!currentChatId || !auth.currentUser) return;
             let roomId = isCurrentChatGroup ? currentChatId : [auth.currentUser.uid, currentChatId].sort().join('_');
-            await setDoc(doc(db, "typing", roomId + "_" + auth.currentUser.uid), { isTyping: true, user: document.getElementById("displayName").innerText, roomId }, { merge: true });
+            const typingDocRef = doc(db, "typing", roomId + "_" + auth.currentUser.uid);
+            await setDoc(typingDocRef, { isTyping: true, user: document.getElementById("displayName").innerText, roomId }, { merge: true }).catch(() => {});
             if(typingTimeout) clearTimeout(typingTimeout);
-            typingTimeout = setTimeout(async () => { await setDoc(doc(db, "typing", roomId + "_" + auth.currentUser.uid), { isTyping: false, roomId }, { merge: true }); }, 2000);
+            typingTimeout = setTimeout(async () => {
+                await setDoc(typingDocRef, { isTyping: false, roomId }, { merge: true }).catch(() => {});
+            }, 1800);
         };
 
         window.sendMessage = async (mediaUrl="", mediaType="text", customText="") => {
@@ -2591,7 +2794,7 @@
                 text, mediaUrl, mediaType, senderId: auth.currentUser.uid,
                 senderName: document.getElementById("displayName").innerText,
                 chatRoom: roomId, status: 'sent', replyTo: replyPayload, reactions: {},
-                createdAt: serverTimestamp()
+                edited: false, createdAt: serverTimestamp()
             });
 
             if(text.trim().startsWith("@AI")) { await handleAIResponse(text, roomId); }
@@ -2599,15 +2802,24 @@
             currentNexoraPoints += 5;
             const updateObj = { nexoraPoints: currentNexoraPoints };
             if (!hasNexoraVipBadge && currentNexoraPoints >= 50) {
-                hasNexoraVipBadge = true;
-                updateObj.hasBadge = true;
-                refreshMyBadgeUI();
+                hasNexoraVipBadge = true; updateObj.hasBadge = true; refreshMyBadgeUI();
             }
             await updateDoc(doc(db, "users", auth.currentUser.uid), updateObj);
             document.getElementById("displayNexoraPoints").innerText = `⭐ Points: ${currentNexoraPoints} (Open Store)`;
 
-            input.value = ""; 
+            input.value = "";
+            if (auth.currentUser) {
+                await setDoc(doc(db, "typing", roomId + "_" + auth.currentUser.uid), { isTyping: false, roomId }, { merge: true }).catch(() => {});
+            }
             if(typeof cancelReply === 'function') cancelReply();
+        };
+
+        window.editMessage = async (msgId, oldText) => {
+            if (!auth.currentUser) return;
+            const updated = prompt("Edit your message:", oldText || "");
+            if (updated !== null && updated.trim() !== "") {
+                await updateDoc(doc(db, "messages", msgId), { text: updated.trim(), edited: true });
+            }
         };
 
         window.setReplyMessage = (msgId, text, senderName) => {
@@ -2654,11 +2866,11 @@
                                 <div class="story-mention-card">
                                     <img src="${d.mediaUrl}" alt="Mentioned Story">
                                     <button class="add-to-story-btn" onclick="event.stopPropagation(); addMentionedStoryToMyStory('${d.mediaUrl}', '${d.storyFromName || d.senderName}')">➕ Add to Story (24h)</button>
-                                </div>
-                            `;
+                                </div>`;
                         } else if(d.mediaUrl) {
                             if(d.mediaType === "sticker") mediaHTML = `<div style="font-size:36px;">${d.mediaUrl}</div>`;
                             else if(d.mediaType === "audio") mediaHTML = `<div class="voice-msg-player"><button class="voice-play-btn" onclick="playVoiceNote('aud_${d.id}','${d.mediaUrl}')">▶</button><span>Voice Note</span></div>`;
+                            else if(d.mediaType === "video") mediaHTML = `<video src="${d.mediaUrl}" class="media-preview" controls playsinline></video>`;
                             else if(d.mediaType === "file") mediaHTML = `<button class="download-btn" onclick="downloadMedia('${d.mediaUrl}', 'nexora_file')">📥 Download File</button>`;
                             else mediaHTML = `<img src="${d.mediaUrl}" class="media-preview">`;
                         }
@@ -2675,12 +2887,13 @@
                         }
 
                         let timeString = d.createdAt?.toDate ? d.createdAt.toDate().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : "Just now";
+                        const safeTextAttr = encodeURIComponent(d.text || "");
 
                         const msg = document.createElement("div");
                         msg.className = isMine ? "message sent" : "message";
                         
                         let lastTap = 0;
-                        msg.onclick = (e) => {
+                        msg.onclick = () => {
                             let now = new Date().getTime();
                             if(now - lastTap < 300) {
                                 saveMessageLocally(d.text || "Media Attachment");
@@ -2709,12 +2922,13 @@
                                     <button class="action-icon-btn" onclick="event.stopPropagation(); pinMessage('${d.id}', '${(d.text||'Attachment').replace(/'/g, "\\'")}')" title="Pin">📌</button>
                                     <button class="action-icon-btn" onclick="event.stopPropagation(); openForwardModal('${(d.text||'Attachment').replace(/'/g, "\\'")}')" title="Forward">📤</button>
                                     <button class="action-icon-btn" onclick="event.stopPropagation(); translateMessage('${d.id}', '${(d.text||'').replace(/'/g, "\\'")}')" title="Translate">🌐</button>
+                                    ${isMine ? `<button class="action-icon-btn edit-msg-btn" onclick="event.stopPropagation(); editMessage('${d.id}', decodeURIComponent('${safeTextAttr}'))">Edit</button>` : ''}
                                     ${isMine ? `<button class="action-icon-btn delete-btn" onclick="event.stopPropagation(); deleteMessage('${d.id}')">Delete</button>` : ''}
                                 </div>
                             </div>
                             <div id="trans_${d.id}" style="font-size:10.5px; color:#38bdf8; display:none; background:rgba(0,0,0,0.3); padding:4px; border-radius:4px; margin-bottom:4px;"></div>
                             ${replyBannerHTML}
-                            <div>${d.text||''}</div>
+                            <div>${d.text||''}${d.edited ? ' <em style="font-size:10px; opacity:0.75;">(edited)</em>' : ''}</div>
                             ${mediaHTML}
                             ${reactionsHTML}
                             <div class="msg-footer">
