@@ -432,20 +432,20 @@
                             <span style="font-size:16px;">⚙️</span>
                         </div>
 
-                        <!-- STORIES TRAY (24H EXPIRY • UNLIMITED VIEWS) -->
+                        <!-- STORIES TRAY (24H EXPIRY • UNLIMITED OPEN) -->
                         <div class="stories-tray" id="storiesTrayContainer">
-                            <div class="story-ring" onclick="triggerAddStory()" title="Add Story (24h Expiry • Unlimited Views)">
+                            <div class="story-ring" onclick="triggerAddStory()" title="Add Story (24h Expiry • Unlimited Open)">
                                 <div class="story-thumb" id="myStoryThumb">➕</div>
                                 <div class="add-story-btn-mini">+</div>
                             </div>
                             <div id="activeStoriesList" style="display:flex; gap:8px;"></div>
                         </div>
 
-                        <!-- NOTES TRAY (24H EXPIRY • UNLIMITED VIEWS) -->
+                        <!-- NOTES TRAY (24H EXPIRY • UNLIMITED OPEN) -->
                         <div class="notes-tray" id="notesTrayContainer">
                             <div class="note-bubble-card" onclick="triggerAddNote()">
                                 <div class="note-bubble-text">＋ Add Note</div>
-                                <div class="note-bubble-user">24h Expiry • ∞ Views</div>
+                                <div class="note-bubble-user">24h Expiry • ∞ Open</div>
                             </div>
                             <div id="activeNotesList" style="display:flex; gap:8px; align-items:center;"></div>
                         </div>
@@ -551,7 +551,7 @@
     <div class="modal-overlay" id="viewersListModal">
         <div class="modal-content">
             <h3 id="viewersModalTitle" style="margin-bottom:8px; color:#f8fafc; font-size: 16px; font-weight: 800;">👁️ Viewers</h3>
-            <p id="viewersModalCount" style="font-size:12px; font-weight:700; color:#38bdf8; margin-bottom:10px;">0 users viewed • Unlimited views active</p>
+            <p id="viewersModalCount" style="font-size:12px; font-weight:700; color:#38bdf8; margin-bottom:10px;">0 users viewed • Unlimited open active</p>
             <div id="viewersModalList" style="max-height:180px; overflow-y:auto; text-align:left; background:rgba(2,6,23,0.55); border:1px solid var(--border-color); border-radius:12px; padding:8px; font-size:12px;"></div>
             <button onclick="closeViewersListModal()" style="width:100%; padding:8px; background:var(--accent-color); color:white; border:none; border-radius:10px; font-weight:700; cursor:pointer; margin-top:12px; font-size:12px;">Close</button>
         </div>
@@ -613,13 +613,13 @@
         </div>
     </div>
 
-    <!-- NOTE VIEWER MODAL (24H EXPIRY • UNLIMITED VIEWS) -->
+    <!-- NOTE VIEWER MODAL (24H EXPIRY • UNLIMITED OPEN) -->
     <div class="story-viewer-overlay" id="noteViewerModal">
         <div class="story-container" style="background:#0f172a; padding:16px; justify-content: space-between;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                 <div>
                     <span id="noteViewerUser" style="font-weight:800; color:#a5b4fc; font-size:14px; display:block;">User's Note</span>
-                    <small id="noteViewerViewsInfo" style="font-size:10.5px; color:#38bdf8; font-weight:700;">👁️ 0 views • ∞ Unlimited • 24h</small>
+                    <small id="noteViewerViewsInfo" style="font-size:10.5px; color:#38bdf8; font-weight:700;">👁️ 0 opens • ∞ Unlimited open</small>
                 </div>
                 <button onclick="closeNoteViewer()" style="background:none; border:none; color:white; font-size:16px; font-weight:700; cursor:pointer;">✕</button>
             </div>
@@ -649,19 +649,19 @@
         </div>
     </div>
 
-    <!-- ADD / EDIT NOTE MODAL (24H EXPIRY • UNLIMITED VIEWS) -->
+    <!-- ADD / EDIT NOTE MODAL (24H EXPIRY • UNLIMITED OPEN) -->
     <div class="modal-overlay" id="addNoteModal">
         <div class="modal-content">
-            <h3 id="noteModalTitle" style="margin-bottom:8px; color:#f8fafc; font-size: 16px; font-weight: 800;">💬 Leave a Note (24h • ∞ Views)</h3>
+            <h3 id="noteModalTitle" style="margin-bottom:8px; color:#f8fafc; font-size: 16px; font-weight: 800;">💬 Leave a Note (24h • ∞ Open)</h3>
             <div class="input-group">
                 <label>What's on your mind? (Comment)</label>
                 <textarea id="noteCommentText" rows="2" placeholder="Type your note comment..."></textarea>
             </div>
             <div class="input-group">
-                <label>🌐 / 🔒 Visibility (Expires in 24h • ∞ Views)</label>
+                <label>🌐 / 🔒 Visibility (Expires in 24h • ∞ Open)</label>
                 <select id="notePrivacySelect" style="background:#020617; color:white; padding:8px; border-radius:8px; font-size:11px; font-weight:600;">
-                    <option value="public">🌐 Public — All Users Can View Unlimited Times (24h)</option>
-                    <option value="private">🔒 Private — Friends Only Unlimited Views (24h)</option>
+                    <option value="public">🌐 Public — All Users Can Open Unlimited Times (24h)</option>
+                    <option value="private">🔒 Private — Friends Only Unlimited Open (24h)</option>
                 </select>
             </div>
             <div class="input-group">
@@ -674,7 +674,7 @@
                     <option value="epic">🎬 Cinematic Rise (Auto-Loop)</option>
                 </select>
                 <input type="text" id="noteIsaiifyUrlInput" placeholder="Song Title or Audio URL..." style="margin-bottom:4px; font-size:11px;">
-                <input type="text" id="noteSongTitleInput" placeholder="Song name (e.g., Rathinamo / Lo-Fi Vibe)..." style="margin-bottom:6px; font-size:11px;">
+                <input type="text" id="noteSongTitleInput" placeholder="Song name (optional)..." style="margin-bottom:6px; font-size:11px;">
                 <input type="file" id="noteAudioFileInput" accept="audio/*" style="font-size:11px; padding:4px;" onchange="prepareAudioTrimmer(event, 'note')">
                 <div class="trim-box" id="noteTrimBox" style="display:none;">
                     <strong>✂️ Trim Song (Seconds):</strong>
@@ -688,12 +688,12 @@
                     <div id="noteTrimStatus" style="color:#38bdf8; margin-top:4px; font-size:10px;"></div>
                 </div>
             </div>
-            <button onclick="publishNewNote()" style="width:100%; padding:10px; background:var(--primary-gradient); color:white; border:none; border-radius:10px; font-weight:800; cursor:pointer; margin-top:12px; font-size:12px;">Publish Note (24h • ∞ Views)</button>
+            <button onclick="publishNewNote()" style="width:100%; padding:10px; background:var(--primary-gradient); color:white; border:none; border-radius:10px; font-weight:800; cursor:pointer; margin-top:12px; font-size:12px;">Publish Note (24h • ∞ Open)</button>
             <button onclick="closeAddNoteModal()" style="width:100%; padding:6px; background:transparent; color:#94a3b8; font-weight:700; border:none; cursor:pointer; font-size:11px; margin-top:4px;">Cancel</button>
         </div>
     </div>
 
-    <!-- STORY VIEWER MODAL (24H EXPIRY • UNLIMITED VIEWS) -->
+    <!-- STORY VIEWER MODAL (24H EXPIRY • UNLIMITED OPEN) -->
     <div class="story-viewer-overlay" id="storyViewerModal">
         <div class="story-container">
             <div class="story-header-bar">
@@ -719,17 +719,17 @@
                     <button id="deleteStoryBtn" onclick="deleteCurrentStory()" style="display:none; background:#ef4444; border:none; padding:6px 10px; border-radius:8px; color:white; font-size:11px; font-weight:800; cursor:pointer;">🗑️ Delete</button>
                 </div>
                 <div id="storySeenAndLikesInfo" onclick="openCurrentStoryViewers()" style="font-size:10px; font-weight:700; color:#e2e8f0; text-align:right; cursor:pointer; text-decoration:underline;">
-                    <div>👁️ Views: <span id="storyViewersCount">0</span> (<span id="storyUniqueViewersCount">0</span> unique)</div>
-                    <div>❤️ Likes: <span id="storyLikesCount">0</span> • ∞ Unlimited</div>
+                    <div>👁️ Opens: <span id="storyViewersCount">0</span> (<span id="storyUniqueViewersCount">0</span> unique)</div>
+                    <div>❤️ Likes: <span id="storyLikesCount">0</span> • ∞ Open</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ADD / EDIT STORY MODAL (24H EXPIRY • UNLIMITED VIEWS) -->
+    <!-- ADD / EDIT STORY MODAL (24H EXPIRY • UNLIMITED OPEN) -->
     <div class="modal-overlay" id="addStoryModal">
         <div class="modal-content">
-            <h3 id="storyModalTitle" style="margin-bottom:8px; color:#f8fafc; font-size: 16px; font-weight: 800;">📸 Add Story (24h • ∞ Views)</h3>
+            <h3 id="storyModalTitle" style="margin-bottom:8px; color:#f8fafc; font-size: 16px; font-weight: 800;">📸 Add Story (24h • ∞ Open)</h3>
             <div class="input-group">
                 <label id="storyImgLabel">Select Image / Media (&lt; 700 KB)</label>
                 <input type="file" id="storyMediaFileInput" accept="image/*" style="font-size:11px; padding:6px;">
@@ -741,10 +741,10 @@
                 </select>
             </div>
             <div class="input-group">
-                <label>🌐 / 🔒 Visibility (Expires in 24h • ∞ Views)</label>
+                <label>🌐 / 🔒 Visibility (Expires in 24h • ∞ Open)</label>
                 <select id="storyPrivacySelect" style="background:#020617; color:white; padding:8px; border-radius:8px; font-size:11px; font-weight:600;">
-                    <option value="public">🌐 Public — All Users Can View Unlimited Times (24h)</option>
-                    <option value="private">🔒 Private — Friends Only Unlimited Views (24h)</option>
+                    <option value="public">🌐 Public — All Users Can Open Unlimited Times (24h)</option>
+                    <option value="private">🔒 Private — Friends Only Unlimited Open (24h)</option>
                 </select>
             </div>
             <div class="input-group">
@@ -771,7 +771,7 @@
                     <div id="storyTrimStatus" style="color:#38bdf8; margin-top:4px; font-size:10px;"></div>
                 </div>
             </div>
-            <button onclick="publishNewStory()" style="width:100%; padding:10px; background:var(--primary-gradient); color:white; border:none; border-radius:10px; font-weight:800; cursor:pointer; margin-top:12px; font-size:12px;">Publish Story (24h • ∞ Views)</button>
+            <button onclick="publishNewStory()" style="width:100%; padding:10px; background:var(--primary-gradient); color:white; border:none; border-radius:10px; font-weight:800; cursor:pointer; margin-top:12px; font-size:12px;">Publish Story (24h • ∞ Open)</button>
             <button onclick="closeAddStoryModal()" style="width:100%; padding:6px; background:transparent; color:#94a3b8; font-weight:700; border:none; cursor:pointer; font-size:11px; margin-top:4px;">Cancel</button>
         </div>
     </div>
@@ -1248,7 +1248,7 @@
         window.openViewersModal = (title, viewerIds = [], nameMap = {}) => {
             const uniqueIds = Array.from(new Set(viewerIds || []));
             document.getElementById("viewersModalTitle").innerText = title || "👁️ Viewers";
-            document.getElementById("viewersModalCount").innerText = `${uniqueIds.length} unique ${uniqueIds.length === 1 ? "user" : "users"} • Unlimited replays active`;
+            document.getElementById("viewersModalCount").innerText = `${uniqueIds.length} unique ${uniqueIds.length === 1 ? "user" : "users"} • Unlimited open active`;
             const listEl = document.getElementById("viewersModalList");
             if (!uniqueIds.length) {
                 listEl.innerHTML = `<div style="color:var(--muted-text); padding:8px; text-align:center;">No viewers yet.</div>`;
@@ -1913,7 +1913,7 @@
             return false;
         }
 
-        // ================= NOTES (24H EXPIRY • UNLIMITED VIEWS) =================
+        // ================= NOTES (24H EXPIRY • UNLIMITED OPEN) =================
         window.triggerAddNote = (editId = null) => {
             if (!auth.currentUser) return alert("Please login first!");
             editingNoteId = editId || null; trimmedAudioData.note = "";
@@ -1922,7 +1922,7 @@
             document.getElementById("notePresetSongSelect").value = "";
             if (editingNoteId && noteCacheMap.has(editingNoteId)) {
                 const n = noteCacheMap.get(editingNoteId);
-                document.getElementById("noteModalTitle").innerText = "✏️ Edit Note (24h • ∞ Views)";
+                document.getElementById("noteModalTitle").innerText = "✏️ Edit Note (24h • ∞ Open)";
                 document.getElementById("noteCommentText").value = n.comment || "";
                 document.getElementById("notePrivacySelect").value = normalizePrivacyValue(n.privacy);
                 document.getElementById("noteIsaiifyUrlInput").value = n.songUrl || "";
@@ -1931,7 +1931,7 @@
                 document.getElementById("noteTrimEnd").value = n.songTrimEnd || 15;
             } else {
                 editingNoteId = null;
-                document.getElementById("noteModalTitle").innerText = "💬 Leave a Note (24h • ∞ Views)";
+                document.getElementById("noteModalTitle").innerText = "💬 Leave a Note (24h • ∞ Open)";
                 document.getElementById("noteCommentText").value = "";
                 document.getElementById("notePrivacySelect").value = "public";
                 document.getElementById("noteIsaiifyUrlInput").value = "";
@@ -2001,7 +2001,7 @@
             closeAddNoteModal();
             alert(isEditingExisting
                 ? "✏️ Note updated!"
-                : `✅ ${normalizedPrivacy === "public" ? "Public" : "Private"} Note published (24h expiry • ∞ views)!`);
+                : `✅ ${normalizedPrivacy === "public" ? "Public" : "Private"} Note published (24h expiry • ∞ open)!`);
         }
 
         async function renderNotesTray() {
@@ -2046,14 +2046,23 @@
         }
 
         window.openNoteViewer = async (noteId) => {
+            if (!noteId) return;
             let n = noteCacheMap.get(noteId);
-            if (!n && noteId) {
-                const snap = await getDoc(doc(db, "notes", noteId));
-                if (snap.exists()) {
-                    const raw = snap.data();
-                    const createdAtMs = extractCreatedAtMs(raw);
-                    n = { ...raw, createdAtMs, expiresAtMs: typeof raw.expiresAtMs === "number" ? raw.expiresAtMs : (createdAtMs + TWENTY_FOUR_HOURS_MS) };
-                    noteCacheMap.set(noteId, n);
+            if (!n) {
+                try {
+                    const snap = await getDoc(doc(db, "notes", noteId));
+                    if (snap.exists()) {
+                        const raw = snap.data();
+                        const createdAtMs = extractCreatedAtMs(raw);
+                        n = {
+                            ...raw,
+                            createdAtMs,
+                            expiresAtMs: typeof raw.expiresAtMs === "number" ? raw.expiresAtMs : (createdAtMs + TWENTY_FOUR_HOURS_MS)
+                        };
+                        noteCacheMap.set(noteId, n);
+                    }
+                } catch (err) {
+                    return alert("❌ Error loading note: " + err.message);
                 }
             }
             if (!n) return alert("This note is no longer available.");
@@ -2066,17 +2075,16 @@
             currentViewingNoteId = noteId;
             currentNoteOwnerId = n.userId || "";
 
-            // Unlimited views: increments every single time opened with zero cap
+            // Unlimited open: every open increments viewCount by +1 with no limit
             const nextViews = (typeof n.viewCount === "number" ? n.viewCount : 0) + 1;
             n = { ...n, viewCount: nextViews, unlimitedViews: true };
             noteCacheMap.set(noteId, n);
-            updateDoc(doc(db, "notes", noteId), { viewCount: nextViews, unlimitedViews: true }).catch(() => {});
 
             const likes = Array.isArray(n.likes) ? n.likes : [];
             const modeLabel = normalizePrivacyValue(n.privacy) === "private" ? "🔒 Private" : "🌐 Public";
             const remLabel = getRemainingHoursLabel(n);
             document.getElementById("noteViewerUser").innerText = `${n.userName || "NEXORA User"}'s Note (${modeLabel} • ${remLabel})`;
-            document.getElementById("noteViewerViewsInfo").innerText = `👁️ ${nextViews} ${nextViews === 1 ? "view" : "views"} • ∞ Unlimited views`;
+            document.getElementById("noteViewerViewsInfo").innerText = `👁️ ${nextViews} ${nextViews === 1 ? "open" : "opens"} • ∞ Unlimited open`;
             document.getElementById("noteViewerText").innerText = n.comment || "";
             document.getElementById("noteLikesCount").innerText = String(likes.length);
             const isLiked = Boolean(auth.currentUser && likes.includes(auth.currentUser.uid));
@@ -2089,6 +2097,12 @@
 
             startAutoSongForViewer("note", n.songUrl || "", n.songTitle || "Auto Song", n.songTrimStart || 0, n.songTrimEnd || 0);
             document.getElementById("noteViewerModal").style.display = "flex";
+
+            if (auth.currentUser) {
+                updateDoc(doc(db, "notes", noteId), { viewCount: nextViews, unlimitedViews: true }).catch((err) => {
+                    console.warn("Note open count sync:", err.message);
+                });
+            }
         };
 
         window.closeNoteViewer = () => {
@@ -2138,7 +2152,7 @@
             }
         };
 
-        // ================= STORIES (24H EXPIRY • UNLIMITED VIEWS) =================
+        // ================= STORIES (24H EXPIRY • UNLIMITED OPEN) =================
         function populateStoryMentionDropdown() {
             const sel = document.getElementById("storyMentionUserSelect");
             if(!sel) return;
@@ -2153,7 +2167,7 @@
             document.getElementById("storyPresetSongSelect").value = "";
             if (editingStoryId && storyCacheMap.has(editingStoryId)) {
                 const s = storyCacheMap.get(editingStoryId);
-                document.getElementById("storyModalTitle").innerText = "✏️ Edit Story (24h • ∞ Views)";
+                document.getElementById("storyModalTitle").innerText = "✏️ Edit Story (24h • ∞ Open)";
                 document.getElementById("storyImgLabel").innerText = "Replace Image (Optional, < 700 KB)";
                 document.getElementById("storyMentionUserSelect").value = s.mentionedUserId || "";
                 document.getElementById("storyPrivacySelect").value = normalizePrivacyValue(s.privacy);
@@ -2163,7 +2177,7 @@
                 document.getElementById("storyTrimEnd").value = s.songTrimEnd || 15;
             } else {
                 editingStoryId = null;
-                document.getElementById("storyModalTitle").innerText = "📸 Add Story (24h • ∞ Views)";
+                document.getElementById("storyModalTitle").innerText = "📸 Add Story (24h • ∞ Open)";
                 document.getElementById("storyImgLabel").innerText = "Select Image / Media (< 700 KB)";
                 document.getElementById("storyMentionUserSelect").value = "";
                 document.getElementById("storyPrivacySelect").value = "public";
@@ -2239,7 +2253,7 @@
                 const roomId = [auth.currentUser.uid, mentionedUserId].sort().join('_');
                 await addDoc(collection(db, "messages"), { text: `📣 ${myName} mentioned you in their story!`, mediaUrl, mediaType: "story_mention", storyFromName: myName, senderId: auth.currentUser.uid, senderName: myName, chatRoom: roomId, status: 'sent', reactions: {}, createdAt: serverTimestamp() });
             }
-            closeAddStoryModal(); alert(`${normalizedPrivacy === "public" ? "🌐 Public" : "🔒 Private"} story published (24h expiry • ∞ views)!`);
+            closeAddStoryModal(); alert(`${normalizedPrivacy === "public" ? "🌐 Public" : "🔒 Private"} story published (24h expiry • ∞ open)!`);
         }
 
         window.addMentionedStoryToMyStory = async (storyMediaUrl, fromName) => {
@@ -2277,7 +2291,7 @@
                     const viewsTotal = Math.max(Array.isArray(s.viewers) ? s.viewers.length : 0, typeof s.totalViews === "number" ? s.totalViews : 0);
                     const modeTag = privacyMode === "private" ? "Private" : "Public";
                     const remTag = getRemainingHoursLabel(s, nowMs);
-                    storiesHtml += `<div class="story-ring ${hasSeen ? 'seen' : ''}" onclick="openStoryViewer('${sId}')" title="${s.userName || 'Story'} (${modeTag} • ${remTag}) • ${viewsTotal} views • ∞ Unlimited"><div class="story-thumb">${av.startsWith('data:') ? `<img src="${av}" alt="Avatar">` : av}</div></div>`;
+                    storiesHtml += `<div class="story-ring ${hasSeen ? 'seen' : ''}" onclick="openStoryViewer('${sId}')" title="${s.userName || 'Story'} (${modeTag} • ${remTag}) • ${viewsTotal} opens • ∞ Open"><div class="story-thumb">${av.startsWith('data:') ? `<img src="${av}" alt="Avatar">` : av}</div></div>`;
                 }
             }
             if (!hasActiveMyStory && myThumb) myThumb.innerHTML = "➕";
@@ -2304,14 +2318,23 @@
         }
 
         window.openStoryViewer = async (storyId) => {
+            if (!storyId) return;
             let s = storyCacheMap.get(storyId);
             if (!s) {
-                const snap = await getDoc(doc(db, "stories", storyId));
-                if (!snap.exists()) return alert("Story not found.");
-                const raw = snap.data();
-                const createdAtMs = extractCreatedAtMs(raw);
-                s = { ...raw, createdAtMs, expiresAtMs: typeof raw.expiresAtMs === "number" ? raw.expiresAtMs : (createdAtMs + TWENTY_FOUR_HOURS_MS) };
-                storyCacheMap.set(storyId, s);
+                try {
+                    const snap = await getDoc(doc(db, "stories", storyId));
+                    if (!snap.exists()) return alert("Story not found.");
+                    const raw = snap.data();
+                    const createdAtMs = extractCreatedAtMs(raw);
+                    s = {
+                        ...raw,
+                        createdAtMs,
+                        expiresAtMs: typeof raw.expiresAtMs === "number" ? raw.expiresAtMs : (createdAtMs + TWENTY_FOUR_HOURS_MS)
+                    };
+                    storyCacheMap.set(storyId, s);
+                } catch (err) {
+                    return alert("❌ Error loading story: " + err.message);
+                }
             }
             if (isItemExpired24h(s)) {
                 await renderStoriesTray();
@@ -2325,7 +2348,7 @@
             const viewers = Array.isArray(s.viewers) ? [...s.viewers] : [];
             const likes = Array.isArray(s.likes) ? [...s.likes] : [];
             const viewerNames = { ...(s.viewerNames || {}) };
-            // Unlimited views: increments every single time opened with zero cap
+            // Unlimited open: every open increments totalViews by +1 with no limit
             const nextTotalViews = Math.max(viewers.length, typeof s.totalViews === "number" ? s.totalViews : 0) + 1;
 
             if (auth.currentUser && !viewers.includes(auth.currentUser.uid)) {
@@ -2359,7 +2382,9 @@
             document.getElementById("storyViewerModal").style.display = "flex";
 
             if (auth.currentUser) {
-                await updateDoc(doc(db, "stories", storyId), { viewers, viewerNames, totalViews: nextTotalViews, unlimitedViews: true }).catch(() => {});
+                updateDoc(doc(db, "stories", storyId), { viewers, viewerNames, totalViews: nextTotalViews, unlimitedViews: true }).catch((err) => {
+                    console.warn("Story open count sync:", err.message);
+                });
             }
         };
 
