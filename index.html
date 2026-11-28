@@ -432,20 +432,20 @@
                             <span style="font-size:16px;">⚙️</span>
                         </div>
 
-                        <!-- STORIES TRAY -->
+                        <!-- STORIES TRAY (24H EXPIRY • UNLIMITED VIEWS) -->
                         <div class="stories-tray" id="storiesTrayContainer">
-                            <div class="story-ring" onclick="triggerAddStory()" title="Add Story (Public / Private • Unlimited Views)">
+                            <div class="story-ring" onclick="triggerAddStory()" title="Add Story (24h Expiry • Unlimited Views)">
                                 <div class="story-thumb" id="myStoryThumb">➕</div>
                                 <div class="add-story-btn-mini">+</div>
                             </div>
                             <div id="activeStoriesList" style="display:flex; gap:8px;"></div>
                         </div>
 
-                        <!-- NOTES TRAY -->
+                        <!-- NOTES TRAY (24H EXPIRY • UNLIMITED VIEWS) -->
                         <div class="notes-tray" id="notesTrayContainer">
                             <div class="note-bubble-card" onclick="triggerAddNote()">
                                 <div class="note-bubble-text">＋ Add Note</div>
-                                <div class="note-bubble-user">Public/Private • ∞</div>
+                                <div class="note-bubble-user">24h Expiry • ∞ Views</div>
                             </div>
                             <div id="activeNotesList" style="display:flex; gap:8px; align-items:center;"></div>
                         </div>
@@ -613,13 +613,13 @@
         </div>
     </div>
 
-    <!-- NOTE VIEWER MODAL (PUBLIC / PRIVATE • UNLIMITED VIEWS) -->
+    <!-- NOTE VIEWER MODAL (24H EXPIRY • UNLIMITED VIEWS) -->
     <div class="story-viewer-overlay" id="noteViewerModal">
         <div class="story-container" style="background:#0f172a; padding:16px; justify-content: space-between;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                 <div>
                     <span id="noteViewerUser" style="font-weight:800; color:#a5b4fc; font-size:14px; display:block;">User's Note</span>
-                    <small id="noteViewerViewsInfo" style="font-size:10.5px; color:#38bdf8; font-weight:700;">👁️ 0 views • ∞ Unlimited views</small>
+                    <small id="noteViewerViewsInfo" style="font-size:10.5px; color:#38bdf8; font-weight:700;">👁️ 0 views • ∞ Unlimited • 24h</small>
                 </div>
                 <button onclick="closeNoteViewer()" style="background:none; border:none; color:white; font-size:16px; font-weight:700; cursor:pointer;">✕</button>
             </div>
@@ -649,19 +649,19 @@
         </div>
     </div>
 
-    <!-- ADD / EDIT NOTE MODAL (PUBLIC OR PRIVATE • UNLIMITED VIEWS) -->
+    <!-- ADD / EDIT NOTE MODAL (24H EXPIRY • UNLIMITED VIEWS) -->
     <div class="modal-overlay" id="addNoteModal">
         <div class="modal-content">
-            <h3 id="noteModalTitle" style="margin-bottom:8px; color:#f8fafc; font-size: 16px; font-weight: 800;">💬 Leave a Note (Public / Private • ∞ Views)</h3>
+            <h3 id="noteModalTitle" style="margin-bottom:8px; color:#f8fafc; font-size: 16px; font-weight: 800;">💬 Leave a Note (24h • ∞ Views)</h3>
             <div class="input-group">
                 <label>What's on your mind? (Comment)</label>
                 <textarea id="noteCommentText" rows="2" placeholder="Type your note comment..."></textarea>
             </div>
             <div class="input-group">
-                <label>🌐 / 🔒 Visibility &amp; Unlimited Views Mode</label>
+                <label>🌐 / 🔒 Visibility (Expires in 24h • ∞ Views)</label>
                 <select id="notePrivacySelect" style="background:#020617; color:white; padding:8px; border-radius:8px; font-size:11px; font-weight:600;">
-                    <option value="public">🌐 Public — All Users Can View Unlimited Times</option>
-                    <option value="private">🔒 Private — Friends Only Unlimited Views</option>
+                    <option value="public">🌐 Public — All Users Can View Unlimited Times (24h)</option>
+                    <option value="private">🔒 Private — Friends Only Unlimited Views (24h)</option>
                 </select>
             </div>
             <div class="input-group">
@@ -688,12 +688,12 @@
                     <div id="noteTrimStatus" style="color:#38bdf8; margin-top:4px; font-size:10px;"></div>
                 </div>
             </div>
-            <button onclick="publishNewNote()" style="width:100%; padding:10px; background:var(--primary-gradient); color:white; border:none; border-radius:10px; font-weight:800; cursor:pointer; margin-top:12px; font-size:12px;">Publish Note • Unlimited Views</button>
+            <button onclick="publishNewNote()" style="width:100%; padding:10px; background:var(--primary-gradient); color:white; border:none; border-radius:10px; font-weight:800; cursor:pointer; margin-top:12px; font-size:12px;">Publish Note (24h • ∞ Views)</button>
             <button onclick="closeAddNoteModal()" style="width:100%; padding:6px; background:transparent; color:#94a3b8; font-weight:700; border:none; cursor:pointer; font-size:11px; margin-top:4px;">Cancel</button>
         </div>
     </div>
 
-    <!-- STORY VIEWER MODAL (PUBLIC / PRIVATE • UNLIMITED VIEWS) -->
+    <!-- STORY VIEWER MODAL (24H EXPIRY • UNLIMITED VIEWS) -->
     <div class="story-viewer-overlay" id="storyViewerModal">
         <div class="story-container">
             <div class="story-header-bar">
@@ -726,10 +726,10 @@
         </div>
     </div>
 
-    <!-- ADD / EDIT STORY MODAL (PUBLIC OR PRIVATE • UNLIMITED VIEWS) -->
+    <!-- ADD / EDIT STORY MODAL (24H EXPIRY • UNLIMITED VIEWS) -->
     <div class="modal-overlay" id="addStoryModal">
         <div class="modal-content">
-            <h3 id="storyModalTitle" style="margin-bottom:8px; color:#f8fafc; font-size: 16px; font-weight: 800;">📸 Add Story (Public / Private • ∞ Views)</h3>
+            <h3 id="storyModalTitle" style="margin-bottom:8px; color:#f8fafc; font-size: 16px; font-weight: 800;">📸 Add Story (24h • ∞ Views)</h3>
             <div class="input-group">
                 <label id="storyImgLabel">Select Image / Media (&lt; 700 KB)</label>
                 <input type="file" id="storyMediaFileInput" accept="image/*" style="font-size:11px; padding:6px;">
@@ -741,10 +741,10 @@
                 </select>
             </div>
             <div class="input-group">
-                <label>🌐 / 🔒 Visibility &amp; Unlimited Views Mode</label>
+                <label>🌐 / 🔒 Visibility (Expires in 24h • ∞ Views)</label>
                 <select id="storyPrivacySelect" style="background:#020617; color:white; padding:8px; border-radius:8px; font-size:11px; font-weight:600;">
-                    <option value="public">🌐 Public — All Users Can View Unlimited Times</option>
-                    <option value="private">🔒 Private — Friends Only Unlimited Views</option>
+                    <option value="public">🌐 Public — All Users Can View Unlimited Times (24h)</option>
+                    <option value="private">🔒 Private — Friends Only Unlimited Views (24h)</option>
                 </select>
             </div>
             <div class="input-group">
@@ -771,7 +771,7 @@
                     <div id="storyTrimStatus" style="color:#38bdf8; margin-top:4px; font-size:10px;"></div>
                 </div>
             </div>
-            <button onclick="publishNewStory()" style="width:100%; padding:10px; background:var(--primary-gradient); color:white; border:none; border-radius:10px; font-weight:800; cursor:pointer; margin-top:12px; font-size:12px;">Publish Story • Unlimited Views</button>
+            <button onclick="publishNewStory()" style="width:100%; padding:10px; background:var(--primary-gradient); color:white; border:none; border-radius:10px; font-weight:800; cursor:pointer; margin-top:12px; font-size:12px;">Publish Story (24h • ∞ Views)</button>
             <button onclick="closeAddStoryModal()" style="width:100%; padding:6px; background:transparent; color:#94a3b8; font-weight:700; border:none; cursor:pointer; font-size:11px; margin-top:4px;">Cancel</button>
         </div>
     </div>
@@ -973,6 +973,43 @@
         const MAX_FIRESTORE_MEDIA_BYTES = 700 * 1024;
         const ACTIVE_WINDOW_MS = 2 * 60 * 1000;
 
+        // ================= 24-HOUR EXPIRY HELPERS =================
+        function extractCreatedAtMs(item) {
+            if (!item) return Date.now();
+            if (typeof item.createdAtMs === "number" && !Number.isNaN(item.createdAtMs) && item.createdAtMs > 0) {
+                return item.createdAtMs;
+            }
+            if (item.createdAt) {
+                if (typeof item.createdAt.toMillis === "function") return item.createdAt.toMillis();
+                if (typeof item.createdAt === "number") return item.createdAt;
+                const parsed = Date.parse(item.createdAt);
+                if (!Number.isNaN(parsed)) return parsed;
+            }
+            return Date.now();
+        }
+
+        function isItemExpired24h(item, nowMs = Date.now()) {
+            if (!item) return true;
+            if (typeof item.expiresAtMs === "number" && !Number.isNaN(item.expiresAtMs)) {
+                return nowMs >= item.expiresAtMs;
+            }
+            const createdMs = extractCreatedAtMs(item);
+            return (nowMs - createdMs) >= TWENTY_FOUR_HOURS_MS;
+        }
+
+        function getRemainingHoursLabel(item, nowMs = Date.now()) {
+            const expiryMs = (typeof item.expiresAtMs === "number" && !Number.isNaN(item.expiresAtMs))
+                ? item.expiresAtMs
+                : (extractCreatedAtMs(item) + TWENTY_FOUR_HOURS_MS);
+            const remMs = Math.max(0, expiryMs - nowMs);
+            const remHrs = Math.ceil(remMs / (60 * 60 * 1000));
+            if (remHrs <= 1) {
+                const remMins = Math.max(1, Math.ceil(remMs / (60 * 1000)));
+                return `${remMins}m left`;
+            }
+            return `${remHrs}h left`;
+        }
+
         function readFileAsDataUrlSafe(file, label) {
             return new Promise((resolve, reject) => {
                 if (!file) return resolve("");
@@ -1016,6 +1053,7 @@
         let unsubscribeMessages = null, unsubscribeUsers = null, unsubscribeGroups = null, unsubscribeChatMeta = null, unsubscribeRequests = null, unsubscribeStories = null, unsubscribeNotes = null, unsubscribeReels = null, unsubscribeStoryMentions = null, unsubscribeTyping = null, unsubscribeTargetUser = null;
         let typingTimeout = null;
         let presenceHeartbeatInterval = null;
+        let expiryTickerInterval = null;
         let selectedAvatarEmoji = "👨‍💻";
         let hasNexoraVipBadge = false;
         let myBlockedUsers = [];
@@ -1722,7 +1760,7 @@
             let reels = []; reelCacheMap.clear();
             snapshot.forEach((d) => {
                 const data = d.data();
-                const createdAtMillis = data.createdAt?.toMillis ? data.createdAt.toMillis() : Date.now();
+                const createdAtMillis = extractCreatedAtMs(data);
                 const item = { id: d.id, ...data, createdAtMillis };
                 reelCacheMap.set(d.id, item); reels.push(item);
             });
@@ -1875,7 +1913,7 @@
             return false;
         }
 
-        // ================= NOTES (PUBLIC / PRIVATE • UNLIMITED VIEWS) =================
+        // ================= NOTES (24H EXPIRY • UNLIMITED VIEWS) =================
         window.triggerAddNote = (editId = null) => {
             if (!auth.currentUser) return alert("Please login first!");
             editingNoteId = editId || null; trimmedAudioData.note = "";
@@ -1884,7 +1922,7 @@
             document.getElementById("notePresetSongSelect").value = "";
             if (editingNoteId && noteCacheMap.has(editingNoteId)) {
                 const n = noteCacheMap.get(editingNoteId);
-                document.getElementById("noteModalTitle").innerText = "✏️ Edit Note (Public / Private • ∞ Views)";
+                document.getElementById("noteModalTitle").innerText = "✏️ Edit Note (24h • ∞ Views)";
                 document.getElementById("noteCommentText").value = n.comment || "";
                 document.getElementById("notePrivacySelect").value = normalizePrivacyValue(n.privacy);
                 document.getElementById("noteIsaiifyUrlInput").value = n.songUrl || "";
@@ -1893,7 +1931,7 @@
                 document.getElementById("noteTrimEnd").value = n.songTrimEnd || 15;
             } else {
                 editingNoteId = null;
-                document.getElementById("noteModalTitle").innerText = "💬 Leave a Note (Public / Private • ∞ Views)";
+                document.getElementById("noteModalTitle").innerText = "💬 Leave a Note (24h • ∞ Views)";
                 document.getElementById("noteCommentText").value = "";
                 document.getElementById("notePrivacySelect").value = "public";
                 document.getElementById("noteIsaiifyUrlInput").value = "";
@@ -1929,57 +1967,106 @@
 
         async function saveNoteToDb(comment, privacy, songMeta) {
             if (!auth.currentUser) return;
-            const uid = editingNoteId || auth.currentUser.uid;
+            const nowMs = Date.now();
+            const isEditingExisting = Boolean(editingNoteId && noteCacheMap.has(editingNoteId));
+            const docId = isEditingExisting ? editingNoteId : auth.currentUser.uid;
             const myName = document.getElementById("displayName")?.innerText || "NEXORA User";
-            const existing = noteCacheMap.get(uid);
+            const existing = isEditingExisting ? noteCacheMap.get(docId) : null;
+
+            const createdAtMs = existing ? extractCreatedAtMs(existing) : nowMs;
+            const expiresAtMs = existing?.expiresAtMs || (createdAtMs + TWENTY_FOUR_HOURS_MS);
             const normalizedPrivacy = normalizePrivacyValue(privacy);
+
             const notePayload = {
-                userId: existing?.userId || auth.currentUser.uid, userName: existing?.userName || myName,
-                comment: String(comment), privacy: normalizedPrivacy,
-                songUrl: songMeta.songUrl || "", songTitle: songMeta.songTitle || "",
-                songTrimStart: songMeta.songTrimStart || 0, songTrimEnd: songMeta.songTrimEnd || 0,
-                unlimitedViews: true, viewCount: typeof existing?.viewCount === "number" ? existing.viewCount : 0,
-                likes: existing?.likes || [], comments: existing?.comments || [],
-                edited: Boolean(editingNoteId), createdAt: existing?.createdAt || serverTimestamp()
+                userId: existing?.userId || auth.currentUser.uid,
+                userName: existing?.userName || myName,
+                comment: String(comment),
+                privacy: normalizedPrivacy,
+                songUrl: songMeta.songUrl || "",
+                songTitle: songMeta.songTitle || "",
+                songTrimStart: songMeta.songTrimStart || 0,
+                songTrimEnd: songMeta.songTrimEnd || 0,
+                unlimitedViews: true,
+                viewCount: typeof existing?.viewCount === "number" ? existing.viewCount : 0,
+                likes: existing?.likes || [],
+                comments: existing?.comments || [],
+                createdAtMs,
+                expiresAtMs,
+                createdAt: existing?.createdAt || serverTimestamp()
             };
-            noteCacheMap.set(uid, { ...notePayload, createdAtMillis: Date.now() });
-            await setDoc(doc(db, "notes", uid), notePayload, { merge: true });
+
+            noteCacheMap.set(docId, { ...notePayload, id: docId });
+            await setDoc(doc(db, "notes", docId), notePayload, { merge: true });
+            await renderNotesTray();
             closeAddNoteModal();
-            alert(notePayload.edited ? "✏️ Note updated!" : `✅ ${normalizedPrivacy === "public" ? "Public" : "Private"} Note published with unlimited views!`);
+            alert(isEditingExisting
+                ? "✏️ Note updated!"
+                : `✅ ${normalizedPrivacy === "public" ? "Public" : "Private"} Note published (24h expiry • ∞ views)!`);
+        }
+
+        async function renderNotesTray() {
+            const list = document.getElementById("activeNotesList");
+            if (!list || !auth.currentUser) return;
+            let notesHtml = "";
+            const nowMs = Date.now();
+
+            for (const [nId, n] of noteCacheMap.entries()) {
+                if (!n || !n.comment) continue;
+                if (isItemExpired24h(n, nowMs)) continue;
+                const privacyMode = normalizePrivacyValue(n.privacy);
+                if (await checkCanView(n.userId, privacyMode)) {
+                    const lockIcon = privacyMode === "private" ? "🔒 " : "🌐 ";
+                    const songIcon = n.songUrl ? "🎵 " : "";
+                    const remTag = getRemainingHoursLabel(n, nowMs);
+                    const label = (n.userId === auth.currentUser.uid) ? `Your Note (${remTag})` : `${n.userName || "User"} • ${remTag}`;
+                    const safeText = String(n.comment).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                    notesHtml += `<div class="note-bubble-card" onclick="openNoteViewer('${nId}')"><div class="note-bubble-text">${lockIcon}${songIcon}${safeText}</div><div class="note-bubble-user">${label} • ∞</div></div>`;
+                }
+            }
+            list.innerHTML = notesHtml;
         }
 
         function listenToNotes() {
             if (unsubscribeNotes) unsubscribeNotes();
             unsubscribeNotes = onSnapshot(collection(db, "notes"), async (snapshot) => {
-                const list = document.getElementById("activeNotesList");
-                if (!list || !auth.currentUser) return;
-                let notesHtml = ""; const now = Date.now(); noteCacheMap.clear();
-                for (const docSnap of snapshot.docs) {
-                    const n = docSnap.data(); const nId = docSnap.id;
-                    if (!n || !n.comment) continue;
-                    if (now - (n.createdAt?.toMillis ? n.createdAt.toMillis() : now) > TWENTY_FOUR_HOURS_MS) continue;
-                    noteCacheMap.set(nId, n);
-                    const privacyMode = normalizePrivacyValue(n.privacy);
-                    if (await checkCanView(n.userId, privacyMode)) {
-                        const lockIcon = privacyMode === "private" ? "🔒 " : "🌐 ";
-                        const songIcon = n.songUrl ? "🎵 " : "";
-                        const label = (n.userId === auth.currentUser.uid) ? `Your Note (${privacyMode})` : `${n.userName || "User"}`;
-                        const safeText = String(n.comment).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-                        notesHtml += `<div class="note-bubble-card" onclick="openNoteViewer('${nId}')"><div class="note-bubble-text">${lockIcon}${songIcon}${safeText}</div><div class="note-bubble-user">${label} • ∞</div></div>`;
+                noteCacheMap.clear();
+                snapshot.forEach((docSnap) => {
+                    const n = docSnap.data();
+                    if (n && n.comment) {
+                        const createdAtMs = extractCreatedAtMs(n);
+                        noteCacheMap.set(docSnap.id, {
+                            ...n,
+                            createdAtMs,
+                            expiresAtMs: typeof n.expiresAtMs === "number" ? n.expiresAtMs : (createdAtMs + TWENTY_FOUR_HOURS_MS)
+                        });
                     }
-                }
-                list.innerHTML = notesHtml;
+                });
+                await renderNotesTray();
             });
         }
 
         window.openNoteViewer = async (noteId) => {
             let n = noteCacheMap.get(noteId);
-            if (!n && noteId) { const snap = await getDoc(doc(db, "notes", noteId)); if (snap.exists()) { n = snap.data(); noteCacheMap.set(noteId, n); } }
-            if (!n) return alert("This note has expired or is no longer available.");
+            if (!n && noteId) {
+                const snap = await getDoc(doc(db, "notes", noteId));
+                if (snap.exists()) {
+                    const raw = snap.data();
+                    const createdAtMs = extractCreatedAtMs(raw);
+                    n = { ...raw, createdAtMs, expiresAtMs: typeof raw.expiresAtMs === "number" ? raw.expiresAtMs : (createdAtMs + TWENTY_FOUR_HOURS_MS) };
+                    noteCacheMap.set(noteId, n);
+                }
+            }
+            if (!n) return alert("This note is no longer available.");
+            if (isItemExpired24h(n)) {
+                await renderNotesTray();
+                return alert("⏰ This note has expired after 24 hours.");
+            }
             if (!(await checkCanView(n.userId, n.privacy || "public"))) return alert("🔒 This note is private.");
-            currentViewingNoteId = noteId; currentNoteOwnerId = n.userId || "";
 
-            // Unlimited views: increments every time opened with zero cap
+            currentViewingNoteId = noteId;
+            currentNoteOwnerId = n.userId || "";
+
+            // Unlimited views: increments every single time opened with zero cap
             const nextViews = (typeof n.viewCount === "number" ? n.viewCount : 0) + 1;
             n = { ...n, viewCount: nextViews, unlimitedViews: true };
             noteCacheMap.set(noteId, n);
@@ -1987,7 +2074,8 @@
 
             const likes = Array.isArray(n.likes) ? n.likes : [];
             const modeLabel = normalizePrivacyValue(n.privacy) === "private" ? "🔒 Private" : "🌐 Public";
-            document.getElementById("noteViewerUser").innerText = `${n.userName || "NEXORA User"}'s Note (${modeLabel})${n.edited ? ' • edited' : ''}`;
+            const remLabel = getRemainingHoursLabel(n);
+            document.getElementById("noteViewerUser").innerText = `${n.userName || "NEXORA User"}'s Note (${modeLabel} • ${remLabel})`;
             document.getElementById("noteViewerViewsInfo").innerText = `👁️ ${nextViews} ${nextViews === 1 ? "view" : "views"} • ∞ Unlimited views`;
             document.getElementById("noteViewerText").innerText = n.comment || "";
             document.getElementById("noteLikesCount").innerText = String(likes.length);
@@ -2011,7 +2099,13 @@
 
         window.deleteCurrentNote = async () => {
             if(!currentViewingNoteId || !auth.currentUser || currentNoteOwnerId !== auth.currentUser.uid) return;
-            if(confirm("Delete note?")) { await deleteDoc(doc(db, "notes", currentViewingNoteId)); closeNoteViewer(); alert("Note deleted!"); }
+            if(confirm("Delete note?")) {
+                await deleteDoc(doc(db, "notes", currentViewingNoteId));
+                noteCacheMap.delete(currentViewingNoteId);
+                await renderNotesTray();
+                closeNoteViewer();
+                alert("Note deleted!");
+            }
         };
 
         window.toggleNoteLike = async () => {
@@ -2020,7 +2114,9 @@
             if(snap.exists()) {
                 let data = snap.data(); let likes = [...(Array.isArray(data.likes) ? data.likes : [])];
                 if(likes.includes(auth.currentUser.uid)) likes = likes.filter(id => id !== auth.currentUser.uid); else likes.push(auth.currentUser.uid);
-                await updateDoc(noteRef, { likes }); data.likes = likes; noteCacheMap.set(currentViewingNoteId, data);
+                await updateDoc(noteRef, { likes });
+                const cached = noteCacheMap.get(currentViewingNoteId) || {};
+                noteCacheMap.set(currentViewingNoteId, { ...cached, ...data, likes });
                 document.getElementById("noteLikesCount").innerText = String(likes.length);
             }
         };
@@ -2042,7 +2138,7 @@
             }
         };
 
-        // ================= STORIES (PUBLIC / PRIVATE • UNLIMITED VIEWS) =================
+        // ================= STORIES (24H EXPIRY • UNLIMITED VIEWS) =================
         function populateStoryMentionDropdown() {
             const sel = document.getElementById("storyMentionUserSelect");
             if(!sel) return;
@@ -2057,7 +2153,7 @@
             document.getElementById("storyPresetSongSelect").value = "";
             if (editingStoryId && storyCacheMap.has(editingStoryId)) {
                 const s = storyCacheMap.get(editingStoryId);
-                document.getElementById("storyModalTitle").innerText = "✏️ Edit Story (Public / Private • ∞ Views)";
+                document.getElementById("storyModalTitle").innerText = "✏️ Edit Story (24h • ∞ Views)";
                 document.getElementById("storyImgLabel").innerText = "Replace Image (Optional, < 700 KB)";
                 document.getElementById("storyMentionUserSelect").value = s.mentionedUserId || "";
                 document.getElementById("storyPrivacySelect").value = normalizePrivacyValue(s.privacy);
@@ -2067,7 +2163,7 @@
                 document.getElementById("storyTrimEnd").value = s.songTrimEnd || 15;
             } else {
                 editingStoryId = null;
-                document.getElementById("storyModalTitle").innerText = "📸 Add Story (Public / Private • ∞ Views)";
+                document.getElementById("storyModalTitle").innerText = "📸 Add Story (24h • ∞ Views)";
                 document.getElementById("storyImgLabel").innerText = "Select Image / Media (< 700 KB)";
                 document.getElementById("storyMentionUserSelect").value = "";
                 document.getElementById("storyPrivacySelect").value = "public";
@@ -2113,65 +2209,123 @@
                     mediaUrl, privacy: normalizedPrivacy,
                     songUrl: songMeta.songUrl || "", songTitle: songMeta.songTitle || "",
                     songTrimStart: songMeta.songTrimStart || 0, songTrimEnd: songMeta.songTrimEnd || 0,
-                    mentionedUserId: mentionedUserId || "", mentionedUserName: mentionedUserName || "", edited: true
+                    mentionedUserId: mentionedUserId || "", mentionedUserName: mentionedUserName || ""
                 });
+                storyCacheMap.set(editingStoryId, {
+                    ...existing, mediaUrl, privacy: normalizedPrivacy,
+                    songUrl: songMeta.songUrl || "", songTitle: songMeta.songTitle || "",
+                    songTrimStart: songMeta.songTrimStart || 0, songTrimEnd: songMeta.songTrimEnd || 0,
+                    mentionedUserId: mentionedUserId || "", mentionedUserName: mentionedUserName || ""
+                });
+                await renderStoriesTray();
                 closeAddStoryModal(); alert("✏️ Story updated!"); return;
             }
-            const storyDoc = await addDoc(collection(db, "stories"), {
+            const nowMs = Date.now();
+            const expiresAtMs = nowMs + TWENTY_FOUR_HOURS_MS;
+            const newStoryPayload = {
                 userId: auth.currentUser.uid, userName: myName, userAvatar: safeAvatar, mediaUrl, privacy: normalizedPrivacy,
                 songUrl: songMeta.songUrl || "", songTitle: songMeta.songTitle || "",
                 songTrimStart: songMeta.songTrimStart || 0, songTrimEnd: songMeta.songTrimEnd || 0,
                 mentionedUserId: mentionedUserId || "", mentionedUserName: mentionedUserName || "",
-                unlimitedViews: true, totalViews: 0, viewers: [], viewerNames: {}, likes: [], createdAt: serverTimestamp()
-            });
+                unlimitedViews: true, totalViews: 0, viewers: [], viewerNames: {}, likes: [],
+                createdAtMs: nowMs, expiresAtMs, createdAt: serverTimestamp()
+            };
+            const storyDoc = await addDoc(collection(db, "stories"), newStoryPayload);
+            storyCacheMap.set(storyDoc.id, { ...newStoryPayload, id: storyDoc.id });
+            await renderStoriesTray();
+
             if (mentionedUserId && mentionedUserId !== auth.currentUser.uid) {
                 await addDoc(collection(db, "story_mentions"), { toUserId: mentionedUserId, fromUserId: auth.currentUser.uid, fromUserName: myName, storyId: storyDoc.id, storyMediaUrl: mediaUrl, read: false, createdAt: serverTimestamp() });
                 const roomId = [auth.currentUser.uid, mentionedUserId].sort().join('_');
                 await addDoc(collection(db, "messages"), { text: `📣 ${myName} mentioned you in their story!`, mediaUrl, mediaType: "story_mention", storyFromName: myName, senderId: auth.currentUser.uid, senderName: myName, chatRoom: roomId, status: 'sent', reactions: {}, createdAt: serverTimestamp() });
             }
-            closeAddStoryModal(); alert(`${normalizedPrivacy === "public" ? "🌐 Public" : "🔒 Private"} story published with unlimited views!`);
+            closeAddStoryModal(); alert(`${normalizedPrivacy === "public" ? "🌐 Public" : "🔒 Private"} story published (24h expiry • ∞ views)!`);
         }
 
         window.addMentionedStoryToMyStory = async (storyMediaUrl, fromName) => {
             if(!auth.currentUser || !storyMediaUrl) return;
-            await addDoc(collection(db, "stories"), { userId: auth.currentUser.uid, userName: document.getElementById("displayName").innerText, userAvatar: selectedAvatarEmoji, mediaUrl: storyMediaUrl, privacy: "public", songUrl: "", songTitle: "", repostedFrom: fromName || "", unlimitedViews: true, totalViews: 0, viewers: [], viewerNames: {}, likes: [], createdAt: serverTimestamp() });
+            const nowMs = Date.now();
+            await addDoc(collection(db, "stories"), {
+                userId: auth.currentUser.uid, userName: document.getElementById("displayName").innerText,
+                userAvatar: selectedAvatarEmoji, mediaUrl: storyMediaUrl, privacy: "public",
+                songUrl: "", songTitle: "", repostedFrom: fromName || "",
+                unlimitedViews: true, totalViews: 0, viewers: [], viewerNames: {}, likes: [],
+                createdAtMs: nowMs, expiresAtMs: nowMs + TWENTY_FOUR_HOURS_MS, createdAt: serverTimestamp()
+            });
             alert("🎉 Added to your 24-hour Story!");
         };
+
+        async function renderStoriesTray() {
+            const list = document.getElementById("activeStoriesList");
+            const myThumb = document.getElementById("myStoryThumb");
+            if (!list || !auth.currentUser) return;
+            let storiesHtml = "", hasActiveMyStory = false;
+            const nowMs = Date.now();
+
+            for (const [sId, s] of storyCacheMap.entries()) {
+                if (!s || !s.mediaUrl) continue;
+                if (isItemExpired24h(s, nowMs)) continue;
+
+                if (s.userId === auth.currentUser.uid) {
+                    hasActiveMyStory = true;
+                    if (myThumb) myThumb.innerHTML = `<img src="${s.mediaUrl}" alt="My Story">`;
+                }
+                const privacyMode = normalizePrivacyValue(s.privacy);
+                if (await checkCanView(s.userId, privacyMode)) {
+                    const hasSeen = Array.isArray(s.viewers) && s.viewers.includes(auth.currentUser.uid);
+                    const av = s.userAvatar || "👤";
+                    const viewsTotal = Math.max(Array.isArray(s.viewers) ? s.viewers.length : 0, typeof s.totalViews === "number" ? s.totalViews : 0);
+                    const modeTag = privacyMode === "private" ? "Private" : "Public";
+                    const remTag = getRemainingHoursLabel(s, nowMs);
+                    storiesHtml += `<div class="story-ring ${hasSeen ? 'seen' : ''}" onclick="openStoryViewer('${sId}')" title="${s.userName || 'Story'} (${modeTag} • ${remTag}) • ${viewsTotal} views • ∞ Unlimited"><div class="story-thumb">${av.startsWith('data:') ? `<img src="${av}" alt="Avatar">` : av}</div></div>`;
+                }
+            }
+            if (!hasActiveMyStory && myThumb) myThumb.innerHTML = "➕";
+            list.innerHTML = storiesHtml;
+        }
 
         function listenToStories() {
             if(unsubscribeStories) unsubscribeStories();
             unsubscribeStories = onSnapshot(collection(db, "stories"), async (snapshot) => {
-                const list = document.getElementById("activeStoriesList");
-                if (!list) return;
-                let storiesHtml = "", hasMyStory = false; const now = Date.now(); storyCacheMap.clear();
-                for(let docSnap of snapshot.docs) {
-                    let s = docSnap.data(); let sId = docSnap.id; storyCacheMap.set(sId, s);
-                    if(now - (s.createdAt?.toMillis ? s.createdAt.toMillis() : now) > TWENTY_FOUR_HOURS_MS) continue;
-                    if(auth.currentUser && s.userId === auth.currentUser.uid) { hasMyStory = true; document.getElementById("myStoryThumb").innerHTML = `<img src="${s.mediaUrl}" alt="My Story">`; }
-                    const privacyMode = normalizePrivacyValue(s.privacy);
-                    if(await checkCanView(s.userId, privacyMode) && auth.currentUser) {
-                        let hasSeen = Array.isArray(s.viewers) && s.viewers.includes(auth.currentUser.uid);
-                        const av = s.userAvatar || "👤";
-                        const viewsTotal = Math.max(Array.isArray(s.viewers) ? s.viewers.length : 0, typeof s.totalViews === "number" ? s.totalViews : 0);
-                        const modeTag = privacyMode === "private" ? "Private" : "Public";
-                        storiesHtml += `<div class="story-ring ${hasSeen ? 'seen' : ''}" onclick="openStoryViewer('${sId}')" title="${s.userName || 'Story'} (${modeTag}) • ${viewsTotal} views • ∞ Unlimited"><div class="story-thumb">${av.startsWith('data:') ? `<img src="${av}" alt="Avatar">` : av}</div></div>`;
+                storyCacheMap.clear();
+                snapshot.forEach((docSnap) => {
+                    const s = docSnap.data();
+                    if (s && s.mediaUrl) {
+                        const createdAtMs = extractCreatedAtMs(s);
+                        storyCacheMap.set(docSnap.id, {
+                            ...s,
+                            createdAtMs,
+                            expiresAtMs: typeof s.expiresAtMs === "number" ? s.expiresAtMs : (createdAtMs + TWENTY_FOUR_HOURS_MS)
+                        });
                     }
-                }
-                if(!hasMyStory) document.getElementById("myStoryThumb").innerHTML = "➕";
-                list.innerHTML = storiesHtml;
+                });
+                await renderStoriesTray();
             });
         }
 
         window.openStoryViewer = async (storyId) => {
             let s = storyCacheMap.get(storyId);
-            if (!s) { const snap = await getDoc(doc(db, "stories", storyId)); if (!snap.exists()) return alert("Story not found."); s = snap.data(); storyCacheMap.set(storyId, s); }
+            if (!s) {
+                const snap = await getDoc(doc(db, "stories", storyId));
+                if (!snap.exists()) return alert("Story not found.");
+                const raw = snap.data();
+                const createdAtMs = extractCreatedAtMs(raw);
+                s = { ...raw, createdAtMs, expiresAtMs: typeof raw.expiresAtMs === "number" ? raw.expiresAtMs : (createdAtMs + TWENTY_FOUR_HOURS_MS) };
+                storyCacheMap.set(storyId, s);
+            }
+            if (isItemExpired24h(s)) {
+                await renderStoriesTray();
+                return alert("⏰ This story has expired after 24 hours.");
+            }
             if (!(await checkCanView(s.userId, s.privacy || "public"))) return alert("🔒 This story is private.");
-            currentViewingStoryId = storyId; currentStoryOwnerId = s.userId;
+
+            currentViewingStoryId = storyId;
+            currentStoryOwnerId = s.userId;
 
             const viewers = Array.isArray(s.viewers) ? [...s.viewers] : [];
             const likes = Array.isArray(s.likes) ? [...s.likes] : [];
             const viewerNames = { ...(s.viewerNames || {}) };
-            // Unlimited views: increments every time opened with no cap
+            // Unlimited views: increments every single time opened with zero cap
             const nextTotalViews = Math.max(viewers.length, typeof s.totalViews === "number" ? s.totalViews : 0) + 1;
 
             if (auth.currentUser && !viewers.includes(auth.currentUser.uid)) {
@@ -2185,7 +2339,8 @@
             storyCacheMap.set(storyId, s);
 
             const modeLabel = normalizePrivacyValue(s.privacy) === "private" ? "🔒 Private" : "🌐 Public";
-            document.getElementById("viewerUserName").innerText = `${s.userName || "NEXORA User"} (${modeLabel})${s.edited ? ' • edited' : ''}`;
+            const remLabel = getRemainingHoursLabel(s);
+            document.getElementById("viewerUserName").innerText = `${s.userName || "NEXORA User"} (${modeLabel} • ${remLabel})`;
             document.getElementById("viewerUserMentionTag").innerText = s.mentionedUserName ? `📣 Mentioned @${s.mentionedUserName}` : "";
             const av = s.userAvatar || "👤";
             document.getElementById("viewerUserAvatar").innerHTML = av.startsWith('data:') ? `<img src="${av}" alt="Avatar">` : av;
@@ -2216,7 +2371,13 @@
 
         window.deleteCurrentStory = async () => {
             if(!currentViewingStoryId || currentStoryOwnerId !== auth.currentUser.uid) return;
-            if(confirm("Delete story?")) { await deleteDoc(doc(db, "stories", currentViewingStoryId)); closeStoryViewer(); alert("Story deleted!"); }
+            if(confirm("Delete story?")) {
+                await deleteDoc(doc(db, "stories", currentViewingStoryId));
+                storyCacheMap.delete(currentViewingStoryId);
+                await renderStoriesTray();
+                closeStoryViewer();
+                alert("Story deleted!");
+            }
         };
 
         window.toggleStoryLike = async () => {
@@ -2225,7 +2386,9 @@
             if(snap.exists()) {
                 let data = snap.data(); let likes = [...(data.likes || [])];
                 if(likes.includes(auth.currentUser.uid)) likes = likes.filter(id => id !== auth.currentUser.uid); else likes.push(auth.currentUser.uid);
-                await updateDoc(storyRef, { likes }); data.likes = likes; storyCacheMap.set(currentViewingStoryId, data);
+                await updateDoc(storyRef, { likes });
+                const cached = storyCacheMap.get(currentViewingStoryId) || {};
+                storyCacheMap.set(currentViewingStoryId, { ...cached, ...data, likes });
                 document.getElementById("storyLikesCount").innerText = likes.length;
             }
         };
@@ -2555,6 +2718,15 @@
             });
         }
 
+        function startExpiryWatcher() {
+            if (expiryTickerInterval) clearInterval(expiryTickerInterval);
+            expiryTickerInterval = setInterval(async () => {
+                if (!auth.currentUser) return;
+                await renderStoriesTray();
+                await renderNotesTray();
+            }, 30000);
+        }
+
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 document.getElementById("splashScreen").style.display = "flex";
@@ -2579,6 +2751,7 @@
 
                 await setDoc(doc(db, "users", user.uid), { online: true, lastSeen: Date.now(), hasBadge: hasNexoraVipBadge }, { merge: true });
                 startPresenceHeartbeat(user.uid);
+                startExpiryWatcher();
                 window.addEventListener("beforeunload", () => {
                     updateDoc(doc(db, "users", user.uid), { online: false, lastSeen: Date.now() }).catch(() => {});
                 });
@@ -2590,7 +2763,8 @@
                 listenToReels();
             } else {
                 if (presenceHeartbeatInterval) clearInterval(presenceHeartbeatInterval);
-                if(auth.currentUser) await setDoc(doc(db, "users", auth.currentUser.uid), { online: false, lastSeen: Date.now() }, { merge: true });
+                if (expiryTickerInterval) clearInterval(expiryTickerInterval);
+                if(auth.currentUser) await setDoc(doc(db, "users", auth.currentUser.uid), { online: false, lastSeen: Date.now() }, { merge: true }).catch(() => {});
                 document.getElementById("app").style.display = "none"; document.getElementById("loginPage").style.display = "flex";
             }
         });
@@ -2899,12 +3073,12 @@
 
         function listenToMessages(roomId) {
             if(unsubscribeMessages) unsubscribeMessages();
-            unsubscribeMessages = onSnapshot(query(collection(db, "messages")), snap => {
+            unsubscribeMessages = onSnapshot(query(collection(db, "messages")), async snap => {
                 const box = document.getElementById("messages"); box.innerHTML = "";
                 let arr = []; snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
-                arr.sort((a,b) => (a.createdAt?.toMillis()||0) - (b.createdAt?.toMillis()||0));
+                arr.sort((a,b) => extractCreatedAtMs(a) - extractCreatedAtMs(b));
 
-                arr.forEach(async d => {
+                for (const d of arr) {
                     if(d.chatRoom === roomId) {
                         let isMine = d.senderId === auth.currentUser.uid;
                         const wrap = document.createElement("div"); wrap.className = isMine ? "message-wrapper sent-wrap" : "message-wrapper received-wrap";
@@ -2964,9 +3138,9 @@
                                 ${isMine ? `<span class="tick ${d.status==='read'?'blue':''}">${d.status==='read'?'✓✓':'✓'}</span>` : ''}
                             </div>`;
                         wrap.appendChild(msg); box.appendChild(wrap);
-                        if(!isMine && d.status !== 'read') await updateDoc(doc(db, "messages", d.id), { status: 'read' });
+                        if(!isMine && d.status !== 'read') await updateDoc(doc(db, "messages", d.id), { status: 'read' }).catch(() => {});
                     }
-                });
+                }
                 box.scrollTop = box.scrollHeight;
             });
         }
@@ -2977,6 +3151,7 @@
         window.changeTheme = (theme) => document.body.className = theme;
         window.logout = async () => {
             if (presenceHeartbeatInterval) clearInterval(presenceHeartbeatInterval);
+            if (expiryTickerInterval) clearInterval(expiryTickerInterval);
             endVoiceCall();
             if (auth.currentUser) await setDoc(doc(db, "users", auth.currentUser.uid), { online: false, lastSeen: Date.now() }, { merge: true }).catch(() => {});
             await signOut(auth);
