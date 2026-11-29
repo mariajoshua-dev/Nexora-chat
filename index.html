@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>NEXORA - Chat, Snap, Stories, Reels & Notes</title>
+    <link rel="icon" type="image/jpeg" href="nexora-logo.jpeg">
+    <link rel="apple-touch-icon" href="nexora-logo.jpeg">
+    <link rel="manifest" href="manifest.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -96,7 +99,8 @@
         
         .auth-page { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; background: var(--gradient-bg); position: fixed; top: 0; left: 0; z-index: 100; }
         .login-box { width: min(380px, 92%); padding: 32px 24px; border-radius: 24px; text-align: center; background: rgba(15, 23, 42, 0.82); backdrop-filter: blur(24px); border: 1px solid var(--border-color); box-shadow: 0 14px 36px rgba(0,0,0,0.55); }
-        .brand-icon { width: 56px; height: 56px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; border-radius: 18px; font-size: 26px; background: var(--primary-gradient); animation: pulseGlow 2.2s infinite alternate; } 
+        .brand-icon { width: 56px; height: 56px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; border-radius: 18px; overflow: hidden; background: var(--primary-gradient); animation: pulseGlow 2.2s infinite alternate; }
+        .app-logo { width: 100%; height: 100%; display: block; object-fit: cover; }
         @keyframes pulseGlow { 0% { transform: scale(1); box-shadow: 0 0 12px rgba(99,102,241,0.45); } 100% { transform: scale(1.05); box-shadow: 0 0 22px rgba(14,165,233,0.7); } }
         .logo { font-size: 32px; font-weight: 800; margin-bottom: 6px; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 0.8px; } 
         .subtitle { color: var(--muted-text); margin-bottom: 18px; font-size: 13px; font-weight: 600; } 
@@ -123,7 +127,7 @@
         .splash-orb-wrap { position: relative; width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
         .splash-spinner-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(148, 163, 184, 0.14); border-top-color: #6366f1; border-right-color: #0ea5e9; animation: spinRing 1s linear infinite; }
         @keyframes spinRing { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        .splash-core-icon { width: 64px; height: 64px; border-radius: 20px; background: var(--primary-gradient); display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 10px 24px rgba(99, 102, 241, 0.35); }
+        .splash-core-icon { width: 64px; height: 64px; border-radius: 20px; overflow: hidden; background: var(--primary-gradient); box-shadow: 0 10px 24px rgba(99, 102, 241, 0.35); }
         .splash-logo { font-size: 30px; font-weight: 800; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 2.5px; }
         .splash-sub { color: var(--muted-text); margin-top: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.25px; }
         .splash-progress-track { width: 100%; max-width: 190px; height: 3.5px; background: rgba(148, 163, 184, 0.14); border-radius: 999px; overflow: hidden; margin-top: 20px; }
@@ -151,10 +155,13 @@
         .nexora-points-tag { font-size: 11px; color: #fbbf24; font-weight: 700; display: block; cursor: pointer; text-decoration: underline; margin-top: 2px; }
 
         .stories-tray { display: flex; gap: 8px; padding: 7px 6px; overflow-x: auto; background: rgba(2, 6, 23, 0.45); border-radius: 12px; flex-shrink: 0; border: 1px solid var(--border-color); align-items: center; }
+        .story-item-wrap { width: 58px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; }
         .story-ring { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(45deg, #6366f1, #ec4899, #0ea5e9); padding: 2px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; position: relative; }
         .story-ring.seen { background: linear-gradient(45deg, #38bdf8, #818cf8); opacity: 0.92; }
         .story-thumb { width: 100%; height: 100%; border-radius: 50%; background: #0f172a; display: flex; align-items: center; justify-content: center; font-size: 18px; overflow: hidden; border: 2px solid #0b0f19; font-weight: 700; }
         .story-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+        .story-user-label { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; color: #cbd5e1; font-size: 9px; line-height: 1.1; font-weight: 700; }
+        .story-user-handle { color: #94a3b8; font-size: 8px; }
         .add-story-btn-mini { position: absolute; bottom: 0; right: 0; background: var(--accent-color); color: white; width: 17px; height: 17px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #0b0f19; font-weight: 800; }
 
         .notes-tray { display: flex; gap: 8px; padding: 6px; overflow-x: auto; background: rgba(2, 6, 23, 0.35); border-radius: 12px; flex-shrink: 0; border: 1px solid var(--border-color); align-items: center; }
@@ -197,7 +204,6 @@
         .reel-media { width: 100%; height: 260px; object-fit: cover; border-radius: 14px; background: #020617; margin-bottom: 10px; }
         .reel-caption { font-size: 13px; font-weight: 500; color: #f8fafc; margin-bottom: 6px; }
         .reel-meta-line { font-size: 11px; color: #cbd5e1; margin-bottom: 8px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; align-items: center; }
-        .reel-viewers-btn { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc; border-radius: 8px; padding: 2px 7px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
         .reel-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border-color); }
         .reel-action-btn { background: rgba(255,255,255,0.08); border: 1px solid var(--border-color); color: #f8fafc; padding: 6px 12px; border-radius: 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
         .reel-comments-box { margin-top: 8px; background: rgba(2, 6, 23, 0.55); border-radius: 10px; padding: 7px 9px; max-height: 115px; overflow-y: auto; font-size: 11.5px; }
@@ -272,25 +278,54 @@
         }
         .aesthetic-call-btn:hover { background: linear-gradient(135deg, #10b981, #0ea5e9); color: #ffffff; transform: scale(1.04); }
 
-        .call-screen-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at top, #1e1b4b 0%, #090d16 65%, #05070d 100%); display: none; flex-direction: column; justify-content: space-between; align-items: center; padding: 48px 24px; z-index: 6000; backdrop-filter: blur(20px); }
-        .call-top-badge { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; color: #a5b4fc; letter-spacing: 0.5px; }
-        .call-center-info { display: flex; flex-direction: column; align-items: center; text-align: center; }
-        .call-avatar-ring { width: 112px; height: 112px; border-radius: 50%; padding: 4px; background: var(--primary-gradient); box-shadow: 0 0 0 12px rgba(99, 102, 241, 0.12), 0 0 36px rgba(14, 165, 233, 0.45); margin-bottom: 18px; animation: callPulse 2s infinite ease-in-out; }
+        .call-screen-overlay { position: fixed; inset: 0; width: 100%; min-height: 100vh; min-height: 100dvh; background: radial-gradient(ellipse at 50% 42%, #172554 0%, #0b1020 48%, #05070d 100%); display: none; flex-direction: column; justify-content: space-between; align-items: center; padding: max(30px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)); z-index: 6000; overflow: hidden; isolation: isolate; }
+        .call-screen-overlay::before, .call-screen-overlay::after { content: ""; position: absolute; inset: -35%; z-index: -1; pointer-events: none; will-change: transform; }
+        .call-screen-overlay::before { background: radial-gradient(ellipse at 24% 36%, rgba(99, 102, 241, 0.52), transparent 34%), radial-gradient(ellipse at 76% 62%, rgba(14, 165, 233, 0.38), transparent 32%), radial-gradient(ellipse at 52% 82%, rgba(236, 72, 153, 0.2), transparent 30%); filter: blur(34px); animation: callAuroraDrift 16s ease-in-out infinite alternate; }
+        .call-screen-overlay::after { inset: -50%; background: conic-gradient(from 25deg at 50% 50%, transparent 0deg, rgba(56, 189, 248, 0.09) 70deg, transparent 150deg, rgba(129, 140, 248, 0.12) 230deg, transparent 320deg); filter: blur(16px); animation: callAuroraRotate 34s linear infinite; }
+        @keyframes callAuroraDrift { 0% { transform: translate3d(-4%, 2%, 0) scale(0.94); } 50% { transform: translate3d(3%, -3%, 0) scale(1.05); } 100% { transform: translate3d(-1%, 4%, 0) scale(1); } }
+        @keyframes callAuroraRotate { to { transform: rotate(360deg); } }
+        .call-screen-overlay > :not(#remoteCallAudioContainer) { position: relative; z-index: 1; }
+        #remoteCallAudioContainer { position: absolute; width: 0; height: 0; overflow: hidden; }
+        .call-top-badge { display: inline-flex; align-items: center; gap: 9px; background: rgba(15, 23, 42, 0.58); border: 1px solid rgba(191, 219, 254, 0.18); padding: 9px 16px; border-radius: 24px; font-size: 11px; font-weight: 700; color: #dbeafe; letter-spacing: 1.1px; text-transform: uppercase; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18); backdrop-filter: blur(16px); }
+        .call-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 12px rgba(52, 211, 153, 0.9); animation: callLivePulse 1.8s ease-in-out infinite; }
+        @keyframes callLivePulse { 50% { opacity: 0.45; transform: scale(0.82); } }
+        .call-center-info { display: flex; flex: 1; width: 100%; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 26px 0; }
+        .call-avatar-ring { position: relative; width: 126px; height: 126px; border-radius: 50%; padding: 4px; background: linear-gradient(145deg, #818cf8, #38bdf8 55%, #c084fc); box-shadow: 0 0 0 12px rgba(99, 102, 241, 0.12), 0 0 44px rgba(14, 165, 233, 0.38); margin-bottom: 26px; animation: callPulse 2.4s infinite ease-in-out; }
+        .call-avatar-ring::before, .call-avatar-ring::after { content: ""; position: absolute; inset: -11px; border: 1px solid rgba(165, 180, 252, 0.36); border-radius: 50%; animation: callRipple 3.2s ease-out infinite; pointer-events: none; }
+        .call-avatar-ring::after { animation-delay: 1.6s; }
+        @keyframes callRipple { 0% { transform: scale(0.88); opacity: 0.72; } 100% { transform: scale(1.38); opacity: 0; } }
         @keyframes callPulse { 0%, 100% { box-shadow: 0 0 0 8px rgba(99, 102, 241, 0.14), 0 0 28px rgba(14, 165, 233, 0.4); } 50% { box-shadow: 0 0 0 18px rgba(99, 102, 241, 0.05), 0 0 42px rgba(14, 165, 233, 0.65); } }
         .call-avatar-inner { width: 100%; height: 100%; border-radius: 50%; background: #0f172a; display: flex; align-items: center; justify-content: center; font-size: 46px; overflow: hidden; }
         .call-avatar-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-        .call-user-name { font-size: 24px; color: #f8fafc; margin-bottom: 6px; }
-        .call-status-text { font-size: 14px; color: #38bdf8; font-weight: 600; }
-        .call-device-note { font-size: 11.5px; color: #94a3b8; margin-top: 6px; font-weight: 500; }
-        .call-controls-bar { display: flex; align-items: center; gap: 24px; background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(255, 255, 255, 0.12); padding: 16px 28px; border-radius: 40px; box-shadow: 0 12px 32px rgba(0,0,0,0.6); }
-        .call-control-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-        .call-circle-btn { width: 56px; height: 56px; border-radius: 50%; border: none; font-size: 21px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.18s ease, background 0.2s ease; }
+        .call-user-name { font-size: clamp(24px, 5vw, 32px); color: #f8fafc; margin-bottom: 8px; font-weight: 800; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45); }
+        .call-status-text { min-width: 94px; background: rgba(15, 23, 42, 0.48); border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 20px; padding: 7px 15px; color: #7dd3fc; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; backdrop-filter: blur(12px); }
+        .call-device-note { font-size: 11px; color: #a5b4fc; margin-top: 10px; font-weight: 600; }
+        .call-waveform { height: 34px; display: flex; align-items: center; gap: 4px; margin: 20px 0 4px; opacity: 0.8; }
+        .call-waveform span { width: 3px; height: 8px; border-radius: 4px; background: linear-gradient(180deg, #38bdf8, #818cf8); animation: callWave 1s ease-in-out infinite alternate; }
+        .call-waveform span:nth-child(2n) { animation-delay: 0.2s; }
+        .call-waveform span:nth-child(3n) { animation-delay: 0.4s; }
+        .call-waveform span:nth-child(4n) { animation-delay: 0.6s; }
+        @keyframes callWave { to { height: 30px; opacity: 0.45; } }
+        .call-controls-bar { display: flex; width: min(100%, 390px); box-sizing: border-box; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 20px); background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(191, 219, 254, 0.16); padding: 15px clamp(12px, 4vw, 26px); border-radius: 36px; box-shadow: 0 18px 50px rgba(0,0,0,0.42); backdrop-filter: blur(22px); }
+        .call-control-item { display: flex; min-width: 54px; flex-direction: column; align-items: center; gap: 7px; }
+        .call-circle-btn { width: 58px; height: 58px; border-radius: 50%; border: none; font-size: 21px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease; }
+        .call-circle-btn:hover { transform: translateY(-2px) scale(1.06); }
         .btn-mute { background: rgba(255, 255, 255, 0.12); color: #f8fafc; border: 1px solid rgba(255,255,255,0.18); }
         .btn-mute.muted { background: #f59e0b; color: #0f172a; }
         .btn-speaker { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; border: 1px solid rgba(125, 211, 252, 0.35); }
         .btn-speaker.off { background: rgba(100, 116, 139, 0.25); color: #cbd5e1; }
+        .btn-answer { background: rgba(16, 185, 129, 0.24); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.48); }
         .btn-cut { background: #ef4444; color: #ffffff; box-shadow: 0 6px 20px rgba(239, 68, 68, 0.45); }
         .call-control-label { font-size: 11px; font-weight: 600; color: #cbd5e1; }
+        @media (max-width: 480px) {
+            .call-screen-overlay { padding-left: 18px; padding-right: 18px; }
+            .call-top-badge { font-size: 9px; letter-spacing: 0.8px; }
+            .call-controls-bar { width: min(100%, 360px); gap: 8px; padding: 12px; }
+            .call-circle-btn { width: 54px; height: 54px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .call-screen-overlay::before, .call-screen-overlay::after, .call-live-dot, .call-avatar-ring, .call-avatar-ring::before, .call-avatar-ring::after, .call-waveform span { animation: none; }
+        }
 
         .crop-stage { width: 190px; height: 190px; margin: 8px auto; border-radius: 50%; overflow: hidden; position: relative; border: 3px solid var(--accent-color); background: #020617; touch-action: none; cursor: grab; }
         .crop-stage:active { cursor: grabbing; }
@@ -318,7 +353,8 @@
         }
 
         .message { max-width: 84%; padding: 10px 13px; border-radius: 15px; background: rgba(30, 41, 59, 0.88); backdrop-filter: blur(8px); word-break: break-word; font-size: 13.5px; line-height: 1.5; font-weight: 500; position: relative; border: 1px solid var(--border-color); cursor: pointer; user-select: none; transition: transform 0.15s ease; } 
-        .sent { background: var(--primary-gradient); border: none; color: #ffffff; } 
+        .sent { background: var(--primary-gradient); border: none; color: #ffffff; }
+        .message.ai-message { border-color: rgba(56, 189, 248, 0.42); background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.9)); }
         
         .sender-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 8px; } 
         .sender { font-size: 11px; font-weight: 700; color: #cbd5e1; } 
@@ -458,15 +494,46 @@
         .f-neon { filter: brightness(120%) drop-shadow(0 0 10px #06b6d4) contrast(140%); }
         .f-grayscale { filter: grayscale(100%); }
         .f-sepia { filter: sepia(90%); }
+
+        .install-app-button {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 10000;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px 10px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            background: linear-gradient(110deg, #4f46e5, #0284c7);
+            box-shadow: 0 8px 26px rgba(2, 6, 23, 0.45);
+            color: #fff;
+            font: 700 14px "Plus Jakarta Sans", sans-serif;
+            cursor: pointer;
+        }
+        .install-app-button img { width: 30px; height: 30px; border-radius: 8px; }
+        .install-app-button:hover { filter: brightness(1.1); }
+        .install-app-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        .install-app-button[hidden] { display: none; }
+        @media (max-width: 600px) {
+            .install-app-button { right: 12px; bottom: 12px; padding: 8px 12px 8px 8px; font-size: 13px; }
+            .install-app-button img { width: 27px; height: 27px; }
+        }
     </style>
 </head>
 <body class="theme-slate">
+
+    <button class="install-app-button" id="installAppButton" type="button" aria-label="Install Nexora on this device">
+        <img src="nexora-icon-192.png" alt="">
+        <span>Install Nexora</span>
+    </button>
 
     <div id="splashScreen">
         <div class="splash-card">
             <div class="splash-orb-wrap">
                 <div class="splash-spinner-ring"></div>
-                <div class="splash-core-icon">💬</div>
+                <div class="splash-core-icon"><img class="app-logo" src="nexora-logo.jpeg" alt="NEXORA"></div>
             </div>
             <div class="splash-logo">NEXORA</div>
             <p class="splash-sub">Initializing workspace • Syncing chats, reels & notes</p>
@@ -479,7 +546,7 @@
 
     <div class="auth-page" id="loginPage">
         <div class="login-box">
-            <div class="brand-icon">💬</div>
+            <div class="brand-icon"><img class="app-logo" src="nexora-logo.jpeg" alt="NEXORA"></div>
             <div class="logo">NEXORA</div>
             <p class="subtitle">Connect. Chat. Belong.</p>
             <div class="input-group">
@@ -504,7 +571,7 @@
             <div class="mobile-view-container">
                 <div class="sidebar" id="sidebarView">
                     <div class="profile-section">
-                        <div class="profile" onclick="openAccountSettings()">
+                        <div class="profile" onclick="openMySocialProfileModal()">
                             <div class="avatar" id="userAvatarDisplay">
                                 👨‍💻
                                 <div class="online-dot"></div>
@@ -517,7 +584,7 @@
                                 <p id="displayEmailId">user@email.com</p>
                                 <span class="nexora-points-tag" id="displayNexoraPoints" onclick="event.stopPropagation(); openStoreModal()">⭐ Points: 0 (Open Store)</span>
                             </div>
-                            <span style="font-size:16px;">⚙️</span>
+                            <span style="font-size:16px; cursor:pointer;" title="Account settings" onclick="event.stopPropagation(); openAccountSettings()">⚙️</span>
                         </div>
 
                         <!-- STORIES TRAY -->
@@ -588,7 +655,7 @@
                             <button type="button" class="chat-settings-pill-btn" onclick="openChatSettingsModal()" title="Disappearing Messages, Delete Chat & Wallpapers">⚙️ Chat Settings</button>
                             <button type="button" class="aesthetic-call-btn" onclick="startVoiceCall()" title="Start Voice Call">
                                 <span>📞</span>
-                                <span>Call</span>
+                                <span id="chatCallLabel">Call</span>
                             </button>
                         </div>
                     </div>
@@ -618,7 +685,7 @@
                             📎 <input type="file" id="mediaInput" accept="image/*,video/*,application/pdf,text/plain,application/zip" style="display:none;" onclick="event.stopPropagation();" onchange="handleMediaUpload(event)">
                         </label>
                         
-                        <input type="text" id="messageText" placeholder="Type a message or @AI (+5 pts) ..." oninput="handleTyping()" onkeydown="if(event.key==='Enter') sendMessage()">
+                        <input type="text" id="messageText" placeholder="Message or @AI to ask Nexora AI ..." oninput="handleTyping()" onkeydown="if(event.key==='Enter') sendMessage()">
                         
                         <div class="voice-record-ui" id="voiceRecordUI">
                             <span style="font-size:14px;">🔴</span>
@@ -749,28 +816,33 @@
 
     <!-- CALL OVERLAY -->
     <div class="call-screen-overlay" id="voiceCallOverlay">
-        <div class="call-top-badge">🎙️ Live Mic & Speaker • NEXORA Voice</div>
+        <div class="call-top-badge"><span class="call-live-dot"></span> <span id="callTopBadgeLabel">NEXORA Voice Call</span></div>
         <div class="call-center-info">
             <div class="call-avatar-ring">
                 <div class="call-avatar-inner" id="callScreenAvatar">👤</div>
             </div>
             <div class="call-user-name" id="callScreenUserName">User Name</div>
             <div class="call-status-text" id="callScreenTimer">Connecting Mic & Speaker...</div>
+            <div class="call-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
             <div class="call-device-note" id="callAudioDeviceStatus">Mic: Active • Speaker: Enabled</div>
         </div>
-        <audio id="remoteCallAudio" autoplay playsinline></audio>
+        <div id="remoteCallAudioContainer" aria-hidden="true"></div>
         <div class="call-controls-bar">
-            <div class="call-control-item">
+            <div class="call-control-item" id="attendCallControl" style="display:none;">
+                <button class="call-circle-btn btn-answer" id="callAttendBtn" type="button" onclick="acceptVoiceCall()" title="Attend incoming call" aria-label="Attend incoming call">📞</button>
+                <span class="call-control-label">Attend</span>
+            </div>
+            <div class="call-control-item" id="callMuteControl" style="display:none;">
                 <button class="call-circle-btn btn-mute" id="callMuteBtn" onclick="toggleCallMute()" title="Mute / Unmute Mic">🎙️</button>
                 <span class="call-control-label" id="callMuteLabel">Mute</span>
             </div>
-            <div class="call-control-item">
+            <div class="call-control-item" id="callSpeakerControl" style="display:none;">
                 <button class="call-circle-btn btn-speaker" id="callSpeakerBtn" onclick="toggleCallSpeaker()" title="Speaker On / Off">🔊</button>
                 <span class="call-control-label" id="callSpeakerLabel">Speaker</span>
             </div>
             <div class="call-control-item">
-                <button class="call-circle-btn btn-cut" onclick="endVoiceCall()" title="End Call">📵</button>
-                <span class="call-control-label">Cut Call</span>
+                <button class="call-circle-btn btn-cut" id="callEndBtn" onclick="endVoiceCall()" title="End or decline call">📵</button>
+                <span class="call-control-label" id="callEndLabel">End Call</span>
             </div>
         </div>
     </div>
@@ -810,7 +882,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                 <div>
                     <span id="noteViewerUser" style="font-weight:800; color:#a5b4fc; font-size:14px; display:block;">User's Note</span>
-                    <small id="noteViewerViewsInfo" style="font-size:10.5px; color:#38bdf8; font-weight:700;">👁️ 0 opens • ∞ Unlimited open</small>
+                    <small id="noteViewerViewsInfo" style="font-size:10.5px; color:#38bdf8; font-weight:700;">👁️ Views: 0 • 🔁 Reopens: 0 • ∞ Unlimited</small>
                 </div>
                 <button onclick="closeNoteViewer()" style="background:none; border:none; color:white; font-size:16px; font-weight:700; cursor:pointer;">✕</button>
             </div>
@@ -1037,9 +1109,9 @@
         <div class="modal-content">
             <h3 style="margin-bottom:10px; color:#f8fafc; font-size: 16px; font-weight: 800;">⚙️ Account Settings</h3>
             <div style="background: rgba(30, 41, 59, 0.55); padding: 9px; border-radius: 10px; border:1px solid var(--border-color); margin-bottom: 7px; text-align: left;">
-                <label style="color:#e2e8f0; font-size:11px; display:block; margin-bottom:4px; font-weight:700;">✏️ Customize Name & Username</label>
+                <label style="color:#e2e8f0; font-size:11px; display:block; margin-bottom:4px; font-weight:700;">✏️ Customize Display Name & Username</label>
                 <input type="text" id="customNameInput" placeholder="Display name..." style="padding: 6px 8px; font-size: 11px; margin-bottom: 5px;">
-                <input type="text" id="customUsernameInput" placeholder="@username (optional)..." style="padding: 6px 8px; font-size: 11px; margin-bottom: 5px;">
+                <input type="text" id="customUsernameInput" maxlength="30" placeholder="@username (optional)..." style="padding: 6px 8px; font-size: 11px; margin-bottom: 5px;">
                 <button onclick="saveCustomName()" style="width:100%; padding:5px; background:var(--accent-color); border:none; border-radius:7px; color:white; cursor:pointer; font-size:11px; font-weight:700;">Save Profile</button>
             </div>
 
@@ -1139,6 +1211,11 @@
                 <strong style="color:#a5b4fc; display:block; margin-bottom:4px;">👥 Group Members:</strong>
                 <div id="groupMembersListText">Loading members...</div>
             </div>
+            <div id="renameGroupBox" style="display:none; background:rgba(30, 41, 59, 0.55); padding:9px; border-radius:10px; border:1px solid var(--border-color); margin-bottom:8px; text-align:left;">
+                <label for="renameGroupNameInput" style="color:#e2e8f0; font-size:11px; display:block; margin-bottom:4px; font-weight:700;">✏️ Group name</label>
+                <input type="text" id="renameGroupNameInput" maxlength="60" placeholder="Enter group name..." style="padding:7px 8px; font-size:11px; margin-bottom:6px;">
+                <button type="button" onclick="renameCurrentGroup()" style="width:100%; padding:7px; background:var(--accent-color); border:none; border-radius:7px; color:white; cursor:pointer; font-size:11px; font-weight:700;">Save Group Name</button>
+            </div>
 
             <div style="background: rgba(30, 41, 59, 0.55); padding: 9px; border-radius: 10px; border:1px solid var(--border-color); margin-bottom: 8px; text-align: left;">
                 <label style="color:#e2e8f0; font-size:11px; display:block; margin-bottom:4px; font-weight:700;">🎨 Synced Chat Theme</label>
@@ -1160,7 +1237,8 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
-        import { getFirestore, collection, addDoc, query, onSnapshot, serverTimestamp, doc, setDoc, getDoc, deleteDoc, updateDoc, getDocs, arrayRemove, arrayUnion } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, query, where, onSnapshot, serverTimestamp, doc, setDoc, getDoc, deleteDoc, updateDoc, getDocs, arrayRemove, arrayUnion, runTransaction } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+        import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-functions.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyD_SWsXIgcBUkWRmL8wYQzQZFwv0WmQe3Y",
@@ -1174,6 +1252,8 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
+        const functions = getFunctions(app, "us-central1");
+        const callNexoraAI = httpsCallable(functions, "nexoraAI");
 
         const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
         const MAX_FIRESTORE_MEDIA_BYTES = 700 * 1024;
@@ -1204,6 +1284,18 @@
             const remHrs = Math.ceil(remMs / (60 * 60 * 1000));
             if (remHrs <= 1) return `${Math.max(1, Math.ceil(remMs / (60 * 1000)))}m left`;
             return `${remHrs}h left`;
+        }
+
+        function escapeHtml(value) {
+            return String(value || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        }
+
+        function inlineJsArg(value) {
+            return escapeHtml(JSON.stringify(String(value == null ? "" : value)));
+        }
+
+        function logSnapshotError(collectionName, error) {
+            console.error(`Firestore ${collectionName} listener failed:`, error);
         }
 
         function readFileAsDataUrlSafe(file, label) {
@@ -1344,30 +1436,53 @@
 
         // ================= USER ID SOCIAL PROFILE (FOLLOWERS, FOLLOWING, COUNT + USERNAME + REQUEST) =================
         let activeSocialTab = "followers";
+        let socialProfileTargetUid = "";
 
         window.openUserSocialProfileModal = () => {
             if (!currentChatId || isCurrentChatGroup) {
                 openSelectedUserProfile();
                 return;
             }
-            const targetUser = usersByIdMap.get(currentChatId) || {};
-            const displayName = targetUser.name || currentChatName || "NEXORA User";
+            showSocialProfile(currentChatId, usersByIdMap.get(currentChatId) || {}, currentChatName, currentChatAvatar);
+        };
+
+        window.openMySocialProfileModal = () => {
+            if (!auth.currentUser) return;
+            const user = usersByIdMap.get(auth.currentUser.uid) || {};
+            showSocialProfile(auth.currentUser.uid, user, document.getElementById("displayName")?.innerText || "NEXORA User", selectedAvatarEmoji);
+        };
+
+        function showSocialProfile(targetUid, targetUser, fallbackName, fallbackAvatar) {
+            socialProfileTargetUid = targetUid;
+            const displayName = targetUser.name || fallbackName || "NEXORA User";
             const handle = targetUser.username
                 ? (targetUser.username.startsWith("@") ? targetUser.username : `@${targetUser.username}`)
                 : `@${displayName.toLowerCase().replace(/[^a-z0-9]/g, "") || "nexora_user"}`;
 
             const avEl = document.getElementById("socialModalAvatar");
-            const avSrc = targetUser.avatar || currentChatAvatar || "👤";
-            avEl.innerHTML = avSrc.startsWith("data:") ? `<img src="${avSrc}" alt="Avatar">` : avSrc;
+            const avSrc = targetUser.avatar || fallbackAvatar || "👤";
+            avEl.innerHTML = avSrc.startsWith("data:") ? `<img src="${escapeHtml(avSrc)}" alt="Avatar">` : escapeHtml(avSrc);
 
             document.getElementById("socialModalName").innerText = displayName;
             document.getElementById("socialModalHandle").innerText = handle;
 
-            updateSocialRequestButton(currentChatId);
+            const requestBtn = document.getElementById("socialModalRequestBtn");
+            if (targetUid === auth.currentUser?.uid) {
+                requestBtn.innerText = "⚙️ Edit Profile";
+                requestBtn.disabled = false;
+                requestBtn.className = "request-action-btn";
+                requestBtn.onclick = () => {
+                    closeUserSocialProfileModal();
+                    openAccountSettings();
+                };
+            } else {
+                requestBtn.onclick = handleSocialModalRequest;
+                updateSocialRequestButton(targetUid);
+            }
             activeSocialTab = "followers";
             switchSocialListTab("followers");
             document.getElementById("userSocialProfileModal").style.display = "flex";
-        };
+        }
 
         window.closeUserSocialProfileModal = () => {
             document.getElementById("userSocialProfileModal").style.display = "none";
@@ -1384,12 +1499,12 @@
                 if (req.to === targetUid && req.from && req.from !== targetUid && !seenFollowers.has(req.from)) {
                     seenFollowers.add(req.from);
                     const u = usersByIdMap.get(req.from) || {};
-                    followers.push({ uid: req.from, name: u.name || req.fromName || "NEXORA User", username: u.username || "" });
+                    followers.push({ uid: req.from, name: u.name || req.fromName || "NEXORA User", username: u.username || req.fromUsername || "" });
                 }
                 if (req.from === targetUid && req.to && req.to !== targetUid && !seenFollowing.has(req.to)) {
                     seenFollowing.add(req.to);
                     const u = usersByIdMap.get(req.to) || {};
-                    following.push({ uid: req.to, name: u.name || "NEXORA User", username: u.username || "" });
+                    following.push({ uid: req.to, name: u.name || req.toName || "NEXORA User", username: u.username || req.toUsername || "" });
                 }
             });
 
@@ -1422,9 +1537,9 @@
         }
 
         window.handleSocialModalRequest = async () => {
-            if (!auth.currentUser || !currentChatId || isCurrentChatGroup) return;
-            await sendChatRequest(currentChatId);
-            updateSocialRequestButton(currentChatId);
+            if (!auth.currentUser || !socialProfileTargetUid || socialProfileTargetUid === auth.currentUser.uid || isCurrentChatGroup) return;
+            await sendChatRequest(socialProfileTargetUid);
+            updateSocialRequestButton(socialProfileTargetUid);
         };
 
         window.switchSocialListTab = (tab) => {
@@ -1432,7 +1547,7 @@
             document.getElementById("socialTabFollowersBtn").classList.toggle("active", tab === "followers");
             document.getElementById("socialTabFollowingBtn").classList.toggle("active", tab === "following");
 
-            const { followers, following } = getFollowersAndFollowingForUser(currentChatId);
+            const { followers, following } = getFollowersAndFollowingForUser(socialProfileTargetUid);
             document.getElementById("socialFollowersCount").innerText = String(followers.length);
             document.getElementById("socialFollowingCount").innerText = String(following.length);
 
@@ -1446,7 +1561,7 @@
                 const uname = person.username
                     ? (person.username.startsWith("@") ? person.username : `@${person.username}`)
                     : `@${person.name.toLowerCase().replace(/[^a-z0-9]/g, "") || "user"}`;
-                return `<div class="social-user-row"><strong>${person.name}</strong><span style="color:#7dd3fc; font-weight:700;">${uname}</span></div>`;
+                return `<div class="social-user-row"><strong>${escapeHtml(person.name)}</strong><span style="color:#7dd3fc; font-weight:700;">${escapeHtml(uname)}</span></div>`;
             }).join("");
         };
 
@@ -1538,7 +1653,7 @@
         window.openMsgLongPressMenu = (msgObj) => {
             if (!msgObj) return;
             longPressedMsgObj = msgObj;
-            const isMine = auth.currentUser && msgObj.senderId === auth.currentUser.uid;
+            const isMine = auth.currentUser && msgObj.senderId === auth.currentUser.uid && msgObj.mediaType !== "ai_reply";
             document.getElementById("lpMsgPreview").innerText = `${msgObj.senderName || "User"}: ${msgObj.text || "[Media]"}`;
 
             let html = `
@@ -1732,8 +1847,6 @@
 
         window.closeViewersListModal = () => { document.getElementById("viewersListModal").style.display = "none"; };
         window.openCurrentStoryViewers = () => { if (currentViewingStoryId && storyCacheMap.has(currentViewingStoryId)) { const s = storyCacheMap.get(currentViewingStoryId); openViewersModal("📖 Story Viewers", s.viewers || [], s.viewerNames || {}); } };
-        window.openReelViewersModal = (reelId) => { const r = reelCacheMap.get(reelId); if (r) openViewersModal("🎬 Reel Viewers", Array.from(new Set([...(r.viewedBy || []), ...(r.likes || [])])), r.viewerNames || {}); };
-
         // ================= LEAVE GROUP =================
         window.leaveCurrentGroup = async () => {
             if (!auth.currentUser || !currentChatId || !isCurrentChatGroup) return;
@@ -1949,56 +2062,521 @@
         };
 
         // ================= VOICE CALL =================
-        let callTimerInterval = null, callDurationSeconds = 0, isCallMuted = false, isSpeakerOn = true, activeCallStream = null;
+        const CALL_ICE_SERVERS = [{ urls: "stun:stun.l.google.com:19302" }];
+        let callTimerInterval = null, callRingingTimeout = null, callDurationSeconds = 0, isCallMuted = false, isSpeakerOn = true, isStartingCall = false, activeCallStream = null;
+        let activeCallId = "", activeCallData = null, callSessionUnsubscribe = null, incomingCallsUnsubscribe = null, callAttemptToken = 0;
+        const callPeerConnections = new Map();
+
+        function callTimestampMs(value) {
+            if (value && typeof value.toMillis === "function") return value.toMillis();
+            return typeof value === "number" ? value : 0;
+        }
+
+        function formatCallDuration(seconds) {
+            const hours = Math.floor(seconds / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60).toString().padStart(2, "0");
+            const remainingSeconds = (seconds % 60).toString().padStart(2, "0");
+            return hours ? `${hours.toString().padStart(2, "0")}:${minutes}:${remainingSeconds}` : `${minutes}:${remainingSeconds}`;
+        }
+
+        function updateCallTimer() {
+            const startedAtMs = callTimestampMs(activeCallData?.startedAt);
+            if (!startedAtMs) return;
+            callDurationSeconds = Math.max(0, Math.floor((Date.now() - startedAtMs) / 1000));
+            document.getElementById("callScreenTimer").innerText = formatCallDuration(callDurationSeconds);
+        }
+
+        function renderCallSession(data) {
+            activeCallData = data;
+            const uid = auth.currentUser.uid;
+            const answeredBy = Array.isArray(data.answeredBy) ? data.answeredBy : [];
+            const declinedBy = Array.isArray(data.declinedBy) ? data.declinedBy : [];
+            const leftBy = Array.isArray(data.leftBy) ? data.leftBy : [];
+            const isJoined = answeredBy.includes(uid) && !leftBy.includes(uid) && Boolean(activeCallStream);
+            const isCallerWaiting = data.callerId === uid && data.status === "ringing";
+            const isIncoming = data.callerId !== uid && !isJoined && !declinedBy.includes(uid) && !leftBy.includes(uid)
+                && ["ringing", "active"].includes(data.status);
+            const isActive = data.status === "active" && isJoined;
+            const callName = data.groupCall ? (data.chatName || "Group voice call")
+                : (data.callerId === uid ? (data.targetName || "NEXORA User") : (data.callerName || "NEXORA User"));
+
+            document.getElementById("voiceCallOverlay").style.display = "flex";
+            document.getElementById("callTopBadgeLabel").innerText = data.groupCall ? "NEXORA Group Voice Call" : "NEXORA Voice Call";
+            document.getElementById("callScreenUserName").innerText = callName;
+            const avatar = data.groupCall ? "👥" : (data.callerId === uid ? (data.targetAvatar || "👤") : (data.callerAvatar || "👤"));
+            const avatarEl = document.getElementById("callScreenAvatar");
+            if (avatar.startsWith("data:")) avatarEl.innerHTML = `<img src="${avatar}" alt="Avatar">`;
+            else avatarEl.innerText = avatar;
+
+            document.getElementById("attendCallControl").style.display = isIncoming ? "flex" : "none";
+            document.getElementById("callMuteControl").style.display = isActive ? "flex" : "none";
+            document.getElementById("callSpeakerControl").style.display = isActive ? "flex" : "none";
+            document.getElementById("callEndLabel").innerText = isIncoming ? "Decline" : (isCallerWaiting ? "Cancel" : "End Call");
+            document.getElementById("callEndBtn").title = isIncoming ? "Decline call" : (isCallerWaiting ? "Cancel call" : "End call");
+
+            const activeCount = answeredBy.filter(id => !leftBy.includes(id)).length;
+            document.getElementById("callAudioDeviceStatus").innerText = isActive
+                ? `Mic: ${isCallMuted ? "Muted" : "Connected"} • Speaker: ${isSpeakerOn ? "Enabled" : "Off"} • ${activeCount} participant${activeCount === 1 ? "" : "s"}`
+                : (data.groupCall ? `Group call from ${data.callerName || "a group member"}` : "Voice call invitation");
+
+            if (isActive && data.startedAt) {
+                if (callRingingTimeout) clearTimeout(callRingingTimeout);
+                if (!callTimerInterval) callTimerInterval = setInterval(updateCallTimer, 1000);
+                updateCallTimer();
+            } else {
+                if (callTimerInterval) clearInterval(callTimerInterval);
+                callTimerInterval = null;
+                document.getElementById("callScreenTimer").innerText = isIncoming
+                    ? (data.status === "active" ? "Call in progress" : "Incoming call")
+                    : (isCallerWaiting ? "Calling..." : "Connecting...");
+            }
+        }
+
+        function closeLocalCall() {
+            callAttemptToken++;
+            if (callSessionUnsubscribe) callSessionUnsubscribe();
+            callSessionUnsubscribe = null;
+            if (callTimerInterval) clearInterval(callTimerInterval);
+            if (callRingingTimeout) clearTimeout(callRingingTimeout);
+            callTimerInterval = null;
+            callRingingTimeout = null;
+            callPeerConnections.forEach((state) => {
+                if (state.unsubscribe) state.unsubscribe();
+                if (state.candidateUnsubscribe) state.candidateUnsubscribe();
+                if (state.pc) state.pc.close();
+                if (state.audio) state.audio.remove();
+            });
+            callPeerConnections.clear();
+            if (activeCallStream) activeCallStream.getTracks().forEach(track => track.stop());
+            activeCallStream = null;
+            isCallMuted = false;
+            isSpeakerOn = true;
+            isStartingCall = false;
+            document.getElementById("remoteCallAudioContainer").replaceChildren();
+            document.getElementById("voiceCallOverlay").style.display = "none";
+            activeCallId = "";
+            activeCallData = null;
+        }
+
+        function openCallSession(callId) {
+            if (activeCallId && activeCallId !== callId) return;
+            activeCallId = callId;
+            if (callSessionUnsubscribe) callSessionUnsubscribe();
+            callSessionUnsubscribe = onSnapshot(doc(db, "calls", callId), (snapshot) => {
+                if (!snapshot.exists()) return closeLocalCall();
+                const data = snapshot.data();
+                if (data.kind !== "session") return;
+                if (["ended", "declined", "missed", "failed"].includes(data.status)) return closeLocalCall();
+                renderCallSession(data);
+                if (data.status === "active") reconcileCallPeerConnections(data);
+            }, (error) => {
+                console.error("Voice call session listener failed:", error);
+                alert(`Voice call connection lost: ${error.message}`);
+                closeLocalCall();
+            });
+        }
+
+        function listenForIncomingVoiceCalls() {
+            if (incomingCallsUnsubscribe) incomingCallsUnsubscribe();
+            if (!auth.currentUser) return;
+            const uid = auth.currentUser.uid;
+            incomingCallsUnsubscribe = onSnapshot(
+                query(collection(db, "calls"), where("participantIds", "array-contains", uid)),
+                (snapshot) => {
+                    if (activeCallId || isStartingCall) return;
+                    const invitation = snapshot.docs.find(callDoc => {
+                        const data = callDoc.data();
+                        if (data.kind !== "session" || data.callerId === uid) return false;
+                        if (!["ringing", "active"].includes(data.status)) return false;
+                        if ((data.declinedBy || []).includes(uid) || (data.leftBy || []).includes(uid)) return false;
+                        return !(Array.isArray(data.answeredBy) && data.answeredBy.includes(uid) && activeCallStream);
+                    });
+                    if (invitation) openCallSession(invitation.id);
+                },
+                (error) => logSnapshotError("calls", error)
+            );
+        }
+
+        function addRemoteCallAudio(state, stream) {
+            if (!state.audio) {
+                const audio = document.createElement("audio");
+                audio.autoplay = true;
+                audio.playsInline = true;
+                audio.volume = isSpeakerOn ? 1 : 0.35;
+                document.getElementById("remoteCallAudioContainer").appendChild(audio);
+                state.audio = audio;
+            }
+            state.audio.srcObject = stream;
+            state.audio.play().catch(error => console.warn("Remote call audio requires playback permission:", error));
+        }
+
+        async function prepareCallPeerConnection(state) {
+            if (state.pc) return;
+            if (!activeCallStream) throw new Error("Microphone is not available.");
+            const pc = new RTCPeerConnection({ iceServers: CALL_ICE_SERVERS });
+            state.pc = pc;
+            activeCallStream.getAudioTracks().forEach(track => pc.addTrack(track, activeCallStream));
+            pc.ontrack = event => addRemoteCallAudio(state, event.streams[0] || new MediaStream([event.track]));
+            pc.onicecandidate = event => {
+                if (!event.candidate) return;
+                const candidateCollection = state.offerer ? "offerCandidates" : "answerCandidates";
+                addDoc(collection(db, "calls", state.pairId, candidateCollection), {
+                    candidate: event.candidate.toJSON(),
+                    fromUid: auth.currentUser.uid,
+                    createdAt: serverTimestamp()
+                }).catch(error => console.error("Could not save voice-call ICE candidate:", error));
+            };
+            pc.onconnectionstatechange = () => {
+                if (pc.connectionState === "failed") {
+                    document.getElementById("callAudioDeviceStatus").innerText = "Connection failed • Check network or TURN configuration";
+                }
+            };
+            const remoteCandidates = state.offerer ? "answerCandidates" : "offerCandidates";
+            state.candidateUnsubscribe = onSnapshot(collection(db, "calls", state.pairId, remoteCandidates), (snapshot) => {
+                snapshot.docChanges().forEach(change => {
+                    if (change.type !== "added" || state.seenCandidates.has(change.doc.id)) return;
+                    state.seenCandidates.add(change.doc.id);
+                    const candidate = new RTCIceCandidate(change.doc.data().candidate);
+                    if (!pc.remoteDescription) state.pendingCandidates.push(candidate);
+                    else pc.addIceCandidate(candidate).catch(error => console.error("Could not apply remote voice-call candidate:", error));
+                });
+            }, error => console.error("Voice-call ICE listener failed:", error));
+        }
+
+        async function flushCallCandidates(state) {
+            while (state.pendingCandidates.length && state.pc?.remoteDescription) {
+                const candidate = state.pendingCandidates.shift();
+                await state.pc.addIceCandidate(candidate);
+            }
+        }
+
+        async function createCallOffer(state, pairRef) {
+            if (state.creating || state.offerCreated) return;
+            state.creating = true;
+            try {
+                await prepareCallPeerConnection(state);
+                const offer = await state.pc.createOffer();
+                await state.pc.setLocalDescription(offer);
+                await updateDoc(pairRef, { offer: { type: offer.type, sdp: offer.sdp } });
+                state.offerCreated = true;
+            } finally {
+                state.creating = false;
+            }
+        }
+
+        function ensureCallPeerConnection(peerUid, callId) {
+            if (callPeerConnections.has(peerUid)) return;
+            const localUid = auth.currentUser.uid;
+            const participantIds = [localUid, peerUid].sort();
+            const pairKey = participantIds.map(id => `${id.length}_${encodeURIComponent(id)}`).join("_");
+            const pairId = `peer_${callId}_${pairKey}`;
+            const state = {
+                pairId,
+                offerer: localUid === participantIds[0],
+                pc: null,
+                audio: null,
+                creating: false,
+                offerCreated: false,
+                pendingCandidates: [],
+                seenCandidates: new Set(),
+                unsubscribe: null,
+                candidateUnsubscribe: null
+            };
+            callPeerConnections.set(peerUid, state);
+            const pairRef = doc(db, "calls", pairId);
+            state.unsubscribe = onSnapshot(pairRef, async (snapshot) => {
+                try {
+                    if (!snapshot.exists()) {
+                        if (state.offerer && !state.creating) {
+                            state.creating = true;
+                            try {
+                                await setDoc(pairRef, {
+                                    kind: "peer",
+                                    callId,
+                                    participantIds,
+                                    offererId: participantIds[0],
+                                    answererId: participantIds[1],
+                                    createdAt: serverTimestamp()
+                                });
+                            } finally {
+                                state.creating = false;
+                            }
+                            await createCallOffer(state, pairRef);
+                        }
+                        return;
+                    }
+                    const data = snapshot.data();
+                    if (data.kind !== "peer" || data.callId !== callId) return;
+                    await prepareCallPeerConnection(state);
+                    if (state.offerer) {
+                        if (data.answer && state.pc.remoteDescription?.type !== "answer") {
+                            await state.pc.setRemoteDescription(new RTCSessionDescription(data.answer));
+                            await flushCallCandidates(state);
+                        } else if (!data.offer) await createCallOffer(state, pairRef);
+                    } else if (data.offer && !data.answer && !state.creating) {
+                        state.creating = true;
+                        await state.pc.setRemoteDescription(new RTCSessionDescription(data.offer));
+                        await flushCallCandidates(state);
+                        const answer = await state.pc.createAnswer();
+                        await state.pc.setLocalDescription(answer);
+                        await updateDoc(pairRef, { answer: { type: answer.type, sdp: answer.sdp } });
+                        state.creating = false;
+                    }
+                } catch (error) {
+                    state.creating = false;
+                    console.error("Voice call peer negotiation failed:", error);
+                    document.getElementById("callAudioDeviceStatus").innerText = `Connection setup failed: ${error.message}`;
+                }
+            }, error => console.error("Voice call peer listener failed:", error));
+        }
+
+        function removeCallPeerConnection(peerUid) {
+            const state = callPeerConnections.get(peerUid);
+            if (!state) return;
+            if (state.unsubscribe) state.unsubscribe();
+            if (state.candidateUnsubscribe) state.candidateUnsubscribe();
+            if (state.pc) state.pc.close();
+            if (state.audio) state.audio.remove();
+            callPeerConnections.delete(peerUid);
+        }
+
+        function reconcileCallPeerConnections(data) {
+            if (!auth.currentUser || data.status !== "active") return;
+            const uid = auth.currentUser.uid;
+            const answeredBy = Array.isArray(data.answeredBy) ? data.answeredBy : [];
+            const leftBy = Array.isArray(data.leftBy) ? data.leftBy : [];
+            if (!answeredBy.includes(uid) || leftBy.includes(uid) || !activeCallStream) return;
+            const peers = answeredBy.filter(id => id !== uid && !leftBy.includes(id));
+            const peerSet = new Set(peers);
+            callPeerConnections.forEach((_, peerUid) => { if (!peerSet.has(peerUid)) removeCallPeerConnection(peerUid); });
+            peers.forEach(peerUid => ensureCallPeerConnection(peerUid, activeCallId));
+        }
 
         window.startVoiceCall = async () => {
-            if (!currentChatId) return alert("Please select a user or group first!");
-            if (!isCurrentChatGroup && isUserBlockedEitherWay(currentChatId)) return alert("🚫 Cannot call a blocked user.");
-            document.getElementById("callScreenUserName").innerText = currentChatName || "NEXORA User";
-            const avEl = document.getElementById("callScreenAvatar");
-            if (currentChatAvatar && currentChatAvatar.startsWith("data:")) avEl.innerHTML = `<img src="${currentChatAvatar}" alt="Avatar">`;
-            else avEl.innerText = isCurrentChatGroup ? "👥" : (currentChatAvatar || "👤");
-            isCallMuted = false; isSpeakerOn = true;
-            document.getElementById("callMuteBtn").classList.remove("muted"); document.getElementById("callMuteBtn").innerText = "🎙️"; document.getElementById("callMuteLabel").innerText = "Mute";
-            document.getElementById("callSpeakerBtn").classList.remove("off"); document.getElementById("callSpeakerBtn").innerText = "🔊"; document.getElementById("callSpeakerLabel").innerText = "Speaker";
-            callDurationSeconds = 0;
-            document.getElementById("callScreenTimer").innerText = "Requesting Mic Access...";
+            if (!auth.currentUser || !currentChatId) return alert("Please select a user or group first!");
+            if (activeCallId || isStartingCall) return alert("You are already in a voice call.");
+            const callerId = auth.currentUser.uid;
+            const attemptToken = ++callAttemptToken;
+            const chatId = currentChatId;
+            const chatName = currentChatName;
+            const chatAvatar = currentChatAvatar;
+            const groupCall = isCurrentChatGroup;
+            if (!groupCall && isUserBlockedEitherWay(chatId)) return alert("🚫 Cannot call a blocked user.");
+            isStartingCall = true;
+
+            let participantIds = [callerId, chatId];
+            let participantNames = {};
+            let callName = chatName || "NEXORA User";
+            if (groupCall) {
+                try {
+                    const groupSnapshot = await getDoc(doc(db, "groups", chatId));
+                    if (!groupSnapshot.exists()) {
+                        isStartingCall = false;
+                        return alert("This group is no longer available.");
+                    }
+                    const groupData = groupSnapshot.data();
+                    if (!(groupData.members || []).includes(callerId)) {
+                        isStartingCall = false;
+                        return alert("You are no longer a member of this group.");
+                    }
+                    participantIds = [...new Set(groupData.members || [])];
+                    callName = groupData.name || chatName || "Group voice call";
+                    participantIds.forEach((id, index) => {
+                        participantNames[id] = usersByIdMap.get(id)?.name || groupData.memberNames?.[index] || "Group member";
+                    });
+                } catch (error) {
+                    isStartingCall = false;
+                    console.error("Could not load group members for voice call:", error);
+                    return alert(`Could not start group call: ${error.message}`);
+                }
+            } else {
+                participantNames[auth.currentUser.uid] = document.getElementById("displayName").innerText;
+                participantNames[chatId] = chatName || "NEXORA User";
+            }
+            if (participantIds.length < 2) {
+                isStartingCall = false;
+                return alert("A voice call needs at least one other group member.");
+            }
+            if (attemptToken !== callAttemptToken || auth.currentUser?.uid !== callerId) {
+                isStartingCall = false;
+                return;
+            }
+            const callerName = document.getElementById("displayName").innerText;
+            const rawCallerAvatar = usersByIdMap.get(callerId)?.avatar || selectedAvatarEmoji || "👤";
+            const rawTargetAvatar = groupCall ? "👥" : (usersByIdMap.get(chatId)?.avatar || chatAvatar || "👤");
+            const callerAvatar = typeof rawCallerAvatar === "string" && !rawCallerAvatar.startsWith("data:") ? rawCallerAvatar : "👤";
+            const targetAvatar = typeof rawTargetAvatar === "string" && !rawTargetAvatar.startsWith("data:") ? rawTargetAvatar : (groupCall ? "👥" : "👤");
+
+            document.getElementById("callScreenTimer").innerText = "Requesting microphone...";
             document.getElementById("voiceCallOverlay").style.display = "flex";
             try {
-                activeCallStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false });
-                const remoteAudio = document.getElementById("remoteCallAudio"); remoteAudio.muted = false; remoteAudio.volume = 1.0;
-                document.getElementById("callAudioDeviceStatus").innerText = "🎙️ Mic: Connected • 🔊 Speaker: Ready";
-                document.getElementById("callScreenTimer").innerText = "00:00";
-                if (callTimerInterval) clearInterval(callTimerInterval);
-                callTimerInterval = setInterval(() => {
-                    callDurationSeconds++;
-                    document.getElementById("callScreenTimer").innerText = `${Math.floor(callDurationSeconds / 60).toString().padStart(2, "0")}:${(callDurationSeconds % 60).toString().padStart(2, "0")}`;
-                }, 1000);
-            } catch (_) { document.getElementById("callScreenTimer").innerText = "Mic Permission Denied"; }
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false });
+                if (attemptToken !== callAttemptToken || auth.currentUser?.uid !== callerId) {
+                    stream.getTracks().forEach(track => track.stop());
+                    return;
+                }
+                activeCallStream = stream;
+            } catch (error) {
+                closeLocalCall();
+                return alert(`Could not access the microphone: ${error.message}`);
+            }
+
+            isCallMuted = false;
+            isSpeakerOn = true;
+            document.getElementById("callMuteBtn").classList.remove("muted");
+            document.getElementById("callMuteBtn").innerText = "🎙️";
+            document.getElementById("callMuteLabel").innerText = "Mute";
+            document.getElementById("callSpeakerBtn").classList.remove("off");
+            document.getElementById("callSpeakerBtn").innerText = "🔊";
+            document.getElementById("callSpeakerLabel").innerText = "Speaker";
+            try {
+                const callRef = await addDoc(collection(db, "calls"), {
+                    kind: "session",
+                    participantIds,
+                    participantNames,
+                    chatId: groupCall ? chatId : [callerId, chatId].sort().join("_"),
+                    groupCall,
+                    chatName: callName,
+                    callerId,
+                    callerName,
+                    callerAvatar,
+                    targetName: groupCall ? callName : (chatName || "NEXORA User"),
+                    targetAvatar,
+                    answeredBy: [callerId],
+                    declinedBy: [],
+                    leftBy: [],
+                    status: "ringing",
+                    startedAt: null,
+                    createdAt: serverTimestamp()
+                });
+                if (attemptToken !== callAttemptToken || auth.currentUser?.uid !== callerId) {
+                    await updateDoc(doc(db, "calls", callRef.id), { status: "ended", endedAt: serverTimestamp() });
+                    closeLocalCall();
+                    return;
+                }
+                openCallSession(callRef.id);
+                isStartingCall = false;
+                callRingingTimeout = setTimeout(() => {
+                    if (activeCallId === callRef.id && activeCallData?.status === "ringing" && activeCallData.callerId === auth.currentUser?.uid) {
+                        updateDoc(doc(db, "calls", callRef.id), { status: "missed", endedAt: serverTimestamp() })
+                            .catch(error => console.error("Could not mark unanswered call:", error));
+                    }
+                }, 60000);
+            } catch (error) {
+                isStartingCall = false;
+                console.error("Could not create voice call:", error);
+                closeLocalCall();
+                alert(`Could not start the call: ${error.message}`);
+            }
+        };
+
+        window.acceptVoiceCall = async () => {
+            if (!activeCallId || !activeCallData || !auth.currentUser) return;
+            const callId = activeCallId;
+            const uid = auth.currentUser.uid;
+            const answerButton = document.getElementById("callAttendBtn");
+            answerButton.disabled = true;
+            document.getElementById("callScreenTimer").innerText = "Requesting microphone...";
+            try {
+                if (!activeCallStream) {
+                    activeCallStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false });
+                }
+                if (activeCallId !== callId || auth.currentUser?.uid !== uid) {
+                    activeCallStream.getTracks().forEach(track => track.stop());
+                    activeCallStream = null;
+                    return;
+                }
+                isCallMuted = false;
+                isSpeakerOn = true;
+                document.getElementById("callMuteBtn").classList.remove("muted");
+                document.getElementById("callMuteBtn").innerText = "🎙️";
+                document.getElementById("callMuteLabel").innerText = "Mute";
+                document.getElementById("callSpeakerBtn").classList.remove("off");
+                document.getElementById("callSpeakerBtn").innerText = "🔊";
+                document.getElementById("callSpeakerLabel").innerText = "Speaker";
+                await runTransaction(db, async transaction => {
+                    const callRef = doc(db, "calls", callId);
+                    const callSnapshot = await transaction.get(callRef);
+                    if (!callSnapshot.exists()) throw new Error("This call is no longer available.");
+                    const latest = callSnapshot.data();
+                    if (!["ringing", "active"].includes(latest.status)) throw new Error("This call has already ended.");
+                    if (!(latest.participantIds || []).includes(auth.currentUser.uid)) throw new Error("You are not invited to this call.");
+                    const joinedIds = new Set([...(latest.answeredBy || []), auth.currentUser.uid]);
+                    const updates = {
+                        answeredBy: arrayUnion(auth.currentUser.uid),
+                        declinedBy: arrayRemove(auth.currentUser.uid),
+                        leftBy: arrayRemove(auth.currentUser.uid)
+                    };
+                    if (joinedIds.size > 1) {
+                        updates.status = "active";
+                        if (!latest.startedAt) updates.startedAt = serverTimestamp();
+                    }
+                    transaction.update(callRef, updates);
+                });
+            } catch (error) {
+                if (activeCallStream) activeCallStream.getTracks().forEach(track => track.stop());
+                activeCallStream = null;
+                console.error("Could not answer voice call:", error);
+                alert(`Could not attend the call: ${error.message}`);
+                if (activeCallData) renderCallSession(activeCallData);
+            } finally {
+                answerButton.disabled = false;
+            }
         };
 
         window.toggleCallMute = () => {
+            if (!activeCallStream) return;
             isCallMuted = !isCallMuted;
-            if (activeCallStream) activeCallStream.getAudioTracks().forEach(t => { t.enabled = !isCallMuted; });
+            activeCallStream.getAudioTracks().forEach(track => { track.enabled = !isCallMuted; });
             document.getElementById("callMuteBtn").classList.toggle("muted", isCallMuted);
             document.getElementById("callMuteBtn").innerText = isCallMuted ? "🔇" : "🎙️";
             document.getElementById("callMuteLabel").innerText = isCallMuted ? "Unmute" : "Mute";
+            if (activeCallData) renderCallSession(activeCallData);
         };
 
-        window.toggleCallSpeaker = async () => {
+        window.toggleCallSpeaker = () => {
             isSpeakerOn = !isSpeakerOn;
-            const remoteAudio = document.getElementById("remoteCallAudio");
             document.getElementById("callSpeakerBtn").classList.toggle("off", !isSpeakerOn);
             document.getElementById("callSpeakerBtn").innerText = isSpeakerOn ? "🔊" : "🔈";
             document.getElementById("callSpeakerLabel").innerText = isSpeakerOn ? "Speaker" : "Earpiece";
-            remoteAudio.volume = isSpeakerOn ? 1.0 : 0.35;
+            document.querySelectorAll("#remoteCallAudioContainer audio").forEach(audio => { audio.volume = isSpeakerOn ? 1 : 0.35; });
+            if (activeCallData) renderCallSession(activeCallData);
         };
 
-        window.endVoiceCall = () => {
-            if (callTimerInterval) clearInterval(callTimerInterval);
-            if (activeCallStream) { activeCallStream.getTracks().forEach(t => t.stop()); activeCallStream = null; }
-            document.getElementById("remoteCallAudio").srcObject = null;
-            document.getElementById("voiceCallOverlay").style.display = "none";
+        window.endVoiceCall = async () => {
+            if (!activeCallId || !activeCallData || !auth.currentUser) return closeLocalCall();
+            const uid = auth.currentUser.uid;
+            const data = activeCallData;
+            const ref = doc(db, "calls", activeCallId);
+            const answeredBy = Array.isArray(data.answeredBy) ? data.answeredBy : [];
+            const leftBy = Array.isArray(data.leftBy) ? data.leftBy : [];
+            const isJoined = answeredBy.includes(uid) && !leftBy.includes(uid);
+            try {
+                if (data.status === "active" && isJoined) {
+                    const remaining = answeredBy.filter(id => id !== uid && !leftBy.includes(id));
+                    const updates = { leftBy: arrayUnion(uid) };
+                    if (remaining.length <= 1) {
+                        updates.status = "ended";
+                        updates.endedAt = serverTimestamp();
+                        const startedAtMs = callTimestampMs(data.startedAt);
+                        updates.durationSeconds = startedAtMs ? Math.max(0, Math.floor((Date.now() - startedAtMs) / 1000)) : 0;
+                    }
+                    await updateDoc(ref, updates);
+                } else if (data.callerId === uid) {
+                    await updateDoc(ref, { status: "ended", endedAt: serverTimestamp() });
+                } else {
+                    const updates = { declinedBy: arrayUnion(uid) };
+                    if (!data.groupCall) {
+                        updates.status = "declined";
+                        updates.endedAt = serverTimestamp();
+                    }
+                    await updateDoc(ref, updates);
+                }
+            } catch (error) {
+                console.error("Could not update voice call state:", error);
+                alert(`Could not update the call: ${error.message}`);
+            }
+            closeLocalCall();
         };
 
         function refreshMyBadgeUI() {
@@ -2135,7 +2713,7 @@
                     await addDoc(collection(db, "reels"), {
                         userId: auth.currentUser.uid, userName: document.getElementById("displayName").innerText || "NEXORA User",
                         mediaUrl, mediaType, caption: caption || "Nexora Reel ✨",
-                        likes: [], views: 0, viewedBy: [], viewerNames: {}, comments: [], createdAt: serverTimestamp()
+                        likes: [], views: 0, viewedBy: [], comments: [], createdAt: serverTimestamp()
                     });
                     closeAddReelModal();
                     if (activeSidebarTab !== "reels") switchSidebarTab("reels"); else renderReelsFeed();
@@ -2159,7 +2737,7 @@
             if (unsubscribeReels) unsubscribeReels();
             unsubscribeReels = onSnapshot(collection(db, "reels"), (snapshot) => {
                 if (activeSidebarTab === "reels") renderReelsFeed(snapshot);
-            });
+            }, (error) => logSnapshotError("reels", error));
         }
 
         async function renderReelsFeed(existingSnap = null) {
@@ -2184,7 +2762,8 @@
                 const isLiked = auth.currentUser && likes.includes(auth.currentUser.uid);
                 const likerNames = likes.map(uid => auth.currentUser && uid === auth.currentUser.uid ? (document.getElementById("displayName")?.innerText || "You") : (usersByIdMap.get(uid)?.name || "User"));
                 const viewedBy = Array.isArray(r.viewedBy) ? r.viewedBy : [];
-                const viewerCount = Math.max(viewedBy.length, typeof r.views === "number" ? r.views : 0);
+                const uniqueViewerCount = new Set(viewedBy).size;
+                const viewerCount = Array.isArray(r.viewedBy) ? uniqueViewerCount : (typeof r.views === "number" ? r.views : 0);
                 const comments = r.comments || [];
                 const isOwner = auth.currentUser && r.userId === auth.currentUser.uid;
                 const mediaEl = r.mediaType === "video"
@@ -2207,7 +2786,7 @@
                         ${mediaEl}
                         <div class="reel-caption">${r.caption}</div>
                         <div class="reel-meta-line">
-                            <span>👁️ <strong>${viewerCount}</strong> ${viewerCount === 1 ? "viewer" : "viewers"} <button class="reel-viewers-btn" onclick="openReelViewersModal('${r.id}')">Who viewed</button></span>
+                            <span>👁️ <strong>${viewerCount}</strong> ${viewerCount === 1 ? "viewer" : "viewers"}</span>
                             <span>${likerNames.length ? `❤️ Liked by ${likerNames.join(", ")}` : 'No likes yet'}</span>
                         </div>
                         <div class="reel-actions">
@@ -2227,13 +2806,20 @@
         window.incrementReelView = async (reelId) => {
             if (viewedReelsSession.has(reelId) || !auth.currentUser) return;
             viewedReelsSession.add(reelId);
-            const uid = auth.currentUser.uid, myName = document.getElementById("displayName")?.innerText || "User";
-            const ref = doc(db, "reels", reelId), snap = await getDoc(ref);
-            if (snap.exists()) {
-                const data = snap.data(), viewedBy = Array.isArray(data.viewedBy) ? [...data.viewedBy] : [], viewerNames = { ...(data.viewerNames || {}) };
-                viewerNames[uid] = myName;
-                if (!viewedBy.includes(uid)) viewedBy.push(uid);
-                await updateDoc(ref, { views: Math.max(viewedBy.length, (typeof data.views === "number" ? data.views : 0) + 1), viewedBy, viewerNames }).catch(() => {});
+            try {
+                const uid = auth.currentUser.uid;
+                const ref = doc(db, "reels", reelId);
+                await runTransaction(db, async (transaction) => {
+                    const snap = await transaction.get(ref);
+                    if (!snap.exists()) return;
+                    const data = snap.data();
+                    const viewedBy = Array.from(new Set(Array.isArray(data.viewedBy) ? data.viewedBy : []));
+                    if (!viewedBy.includes(uid)) viewedBy.push(uid);
+                    transaction.update(ref, { views: viewedBy.length, viewedBy });
+                });
+            } catch (error) {
+                viewedReelsSession.delete(reelId);
+                console.error("Could not record Reel view:", error);
             }
         };
 
@@ -2348,16 +2934,24 @@
             const existing = isEditingExisting ? noteCacheMap.get(docId) : null;
             const createdAtMs = existing ? extractCreatedAtMs(existing) : nowMs;
             const normalizedPrivacy = normalizePrivacyValue(privacy);
+            const currentUser = usersByIdMap.get(auth.currentUser.uid) || {};
+            const expiresAtMs = existing?.expiresAtMs && typeof existing.expiresAtMs === "number"
+                ? existing.expiresAtMs
+                : (createdAtMs + TWENTY_FOUR_HOURS_MS);
 
             const notePayload = {
                 userId: existing?.userId || auth.currentUser.uid,
-                userName: existing?.userName || document.getElementById("displayName")?.innerText || "NEXORA User",
+                userName: document.getElementById("displayName")?.innerText || existing?.userName || "NEXORA User",
+                username: currentUser.username || "",
                 comment: String(comment), privacy: normalizedPrivacy,
                 songUrl: songMeta.songUrl || "", songTitle: songMeta.songTitle || "",
                 songTrimStart: songMeta.songTrimStart || 0, songTrimEnd: songMeta.songTrimEnd || 0,
-                unlimitedViews: true, viewCount: typeof existing?.viewCount === "number" ? existing.viewCount : 0,
+                unlimitedViews: true, repeatableViews: true,
+                viewCount: typeof existing?.viewCount === "number" ? existing.viewCount : 0,
+                reopenCount: typeof existing?.reopenCount === "number" ? existing.reopenCount : 0,
+                viewers: Array.isArray(existing?.viewers) ? existing.viewers : [],
                 likes: existing?.likes || [], comments: existing?.comments || [],
-                createdAtMs, expiresAtMs: existing?.expiresAtMs || (createdAtMs + TWENTY_FOUR_HOURS_MS),
+                createdAtMs, expiresAtMs,
                 createdAt: existing?.createdAt || serverTimestamp()
             };
             noteCacheMap.set(docId, { ...notePayload, id: docId });
@@ -2374,9 +2968,12 @@
                 const privacyMode = normalizePrivacyValue(n.privacy);
                 if (await checkCanView(n.userId, privacyMode)) {
                     const lockIcon = privacyMode === "private" ? "🔒 " : "🌐 ", songIcon = n.songUrl ? "🎵 " : "", remTag = getRemainingHoursLabel(n, nowMs);
-                    const label = (n.userId === auth.currentUser.uid) ? `Your Note (${remTag})` : `${n.userName || "User"} • ${remTag}`;
+                    const noteUser = usersByIdMap.get(n.userId) || {};
+                    const displayName = noteUser.name || n.userName || (n.userId === auth.currentUser.uid ? "You" : "User");
+                    const username = noteUser.username || n.username || "";
+                    const handle = username ? `@${String(username).replace(/^@+/, "")}` : "";
                     const safeText = String(n.comment).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-                    notesHtml += `<div class="note-bubble-card" onclick="openNoteViewer('${nId}')"><div class="note-bubble-text">${lockIcon}${songIcon}${safeText}</div><div class="note-bubble-user">${label} • ∞</div></div>`;
+                    notesHtml += `<div class="note-bubble-card" onclick="openNoteViewer('${escapeHtml(nId)}')"><div class="note-bubble-text">${lockIcon}${songIcon}${safeText}</div><div class="note-bubble-user">${escapeHtml(displayName)}${handle ? ` • ${escapeHtml(handle)}` : ""}</div><div class="note-bubble-user">${escapeHtml(remTag)} • ∞ Open</div></div>`;
                 }
             }
             list.innerHTML = notesHtml;
@@ -2390,11 +2987,11 @@
                     const n = docSnap.data();
                     if (n && n.comment) {
                         const createdAtMs = extractCreatedAtMs(n);
-                        noteCacheMap.set(docSnap.id, { ...n, createdAtMs, expiresAtMs: typeof n.expiresAtMs === "number" ? n.expiresAtMs : (createdAtMs + TWENTY_FOUR_HOURS_MS) });
+                        noteCacheMap.set(docSnap.id, { ...n, createdAtMs, expiresAtMs: typeof n.expiresAtMs === "number" ? n.expiresAtMs : (createdAtMs + TWENTY_FOUR_HOURS_MS), unlimitedViews: true, repeatableViews: true });
                     }
                 });
                 await renderNotesTray();
-            });
+            }, (error) => logSnapshotError("notes", error));
         }
 
         window.openNoteViewer = async (noteId) => {
@@ -2404,7 +3001,7 @@
                 const snap = await getDoc(doc(db, "notes", noteId));
                 if (snap.exists()) {
                     const raw = snap.data(), createdAtMs = extractCreatedAtMs(raw);
-                    n = { ...raw, createdAtMs, expiresAtMs: typeof raw.expiresAtMs === "number" ? raw.expiresAtMs : (createdAtMs + TWENTY_FOUR_HOURS_MS) };
+                    n = { ...raw, createdAtMs, expiresAtMs: typeof raw.expiresAtMs === "number" ? raw.expiresAtMs : (createdAtMs + TWENTY_FOUR_HOURS_MS), unlimitedViews: true, repeatableViews: true };
                     noteCacheMap.set(noteId, n);
                 }
             }
@@ -2413,26 +3010,52 @@
             if (!(await checkCanView(n.userId, n.privacy || "public"))) return alert("🔒 Private note.");
 
             currentViewingNoteId = noteId; currentNoteOwnerId = n.userId || "";
-            const nextViews = (typeof n.viewCount === "number" ? n.viewCount : 0) + 1;
-            n = { ...n, viewCount: nextViews, unlimitedViews: true }; noteCacheMap.set(noteId, n);
+            const viewers = Array.isArray(n.viewers) ? [...n.viewers] : [];
+            const currentUserId = auth.currentUser?.uid || "";
+            let nextViews = typeof n.viewCount === "number" ? n.viewCount : 0;
+            let nextReopens = typeof n.reopenCount === "number" ? n.reopenCount : 0;
+            if (currentUserId) {
+                if (!viewers.includes(currentUserId)) {
+                    viewers.push(currentUserId);
+                    nextViews += 1;
+                } else {
+                    nextReopens += 1;
+                }
+            }
+            n = { ...n, viewers, viewCount: nextViews, reopenCount: nextReopens, unlimitedViews: true, repeatableViews: true };
+            noteCacheMap.set(noteId, n);
 
             const likes = Array.isArray(n.likes) ? n.likes : [];
             const modeLabel = normalizePrivacyValue(n.privacy) === "private" ? "🔒 Private" : "🌐 Public";
-            document.getElementById("noteViewerUser").innerText = `${n.userName || "NEXORA User"}'s Note (${modeLabel} • ${getRemainingHoursLabel(n)})`;
-            document.getElementById("noteViewerViewsInfo").innerText = `👁️ ${nextViews} ${nextViews === 1 ? "open" : "opens"} • ∞ Unlimited open`;
-            document.getElementById("noteViewerText").innerText = n.comment || "";
-            document.getElementById("noteLikesCount").innerText = String(likes.length);
+            const noteUserEl = document.getElementById("noteViewerUser");
+            const noteViewsEl = document.getElementById("noteViewerViewsInfo");
+            const noteTextEl = document.getElementById("noteViewerText");
+            const noteLikesEl = document.getElementById("noteLikesCount");
+            if (noteUserEl) noteUserEl.textContent = `${n.userName || "NEXORA User"}'s Note (${modeLabel} • ${getRemainingHoursLabel(n)})`;
+            if (noteViewsEl) noteViewsEl.textContent = `👁️ Views: ${nextViews} • 🔁 Reopens: ${nextReopens} • ∞ Unlimited`;
+            if (noteTextEl) noteTextEl.textContent = n.comment || "";
+            if (noteLikesEl) noteLikesEl.textContent = String(likes.length);
             const isLiked = Boolean(auth.currentUser && likes.includes(auth.currentUser.uid));
             const likeBtn = document.getElementById("noteLikeBtn");
-            likeBtn.innerText = isLiked ? `❤️ Liked (${likes.length})` : `🤍 Like (${likes.length})`;
-            likeBtn.style.background = isLiked ? "#ef4444" : "rgba(255,255,255,0.15)";
+            if (likeBtn) {
+                likeBtn.textContent = isLiked ? `❤️ Liked (${likes.length})` : `🤍 Like (${likes.length})`;
+                likeBtn.style.background = isLiked ? "#ef4444" : "rgba(255,255,255,0.15)";
+            }
             const isMine = Boolean(auth.currentUser && n.userId === auth.currentUser.uid);
-            document.getElementById("editNoteBtn").style.display = isMine ? "inline-block" : "none";
-            document.getElementById("deleteNoteBtn").style.display = isMine ? "inline-block" : "none";
+            const editNoteBtn = document.getElementById("editNoteBtn");
+            const deleteNoteBtn = document.getElementById("deleteNoteBtn");
+            if (editNoteBtn) editNoteBtn.style.display = isMine ? "inline-block" : "none";
+            if (deleteNoteBtn) deleteNoteBtn.style.display = isMine ? "inline-block" : "none";
 
             startAutoSongForViewer("note", n.songUrl || "", n.songTitle || "Auto Song", n.songTrimStart || 0, n.songTrimEnd || 0);
             document.getElementById("noteViewerModal").style.display = "flex";
-            if (auth.currentUser) updateDoc(doc(db, "notes", noteId), { viewCount: nextViews, unlimitedViews: true }).catch(() => {});
+            if (auth.currentUser) updateDoc(doc(db, "notes", noteId), {
+                viewers,
+                viewCount: nextViews,
+                reopenCount: nextReopens,
+                unlimitedViews: true,
+                repeatableViews: true
+            }).catch(() => {});
         };
 
         window.closeNoteViewer = () => { document.getElementById("noteViewerModal").style.display = "none"; stopViewerAudio("note"); currentViewingNoteId = null; currentNoteOwnerId = null; };
@@ -2550,7 +3173,7 @@
             }
             const nowMs = Date.now(), expiresAtMs = nowMs + TWENTY_FOUR_HOURS_MS;
             const newStoryPayload = {
-                userId: auth.currentUser.uid, userName: myName, userAvatar: safeAvatar, mediaUrl, privacy: normalizedPrivacy,
+                userId: auth.currentUser.uid, userName: myName, username: usersByIdMap.get(auth.currentUser.uid)?.username || "", userAvatar: safeAvatar, mediaUrl, privacy: normalizedPrivacy,
                 songUrl: songMeta.songUrl || "", songTitle: songMeta.songTitle || "", songTrimStart: songMeta.songTrimStart || 0, songTrimEnd: songMeta.songTrimEnd || 0,
                 mentionedUserId: mentionedUserId || "", mentionedUserName: mentionedUserName || "",
                 unlimitedViews: true, totalViews: 0, viewers: [], viewerNames: {}, likes: [],
@@ -2593,7 +3216,12 @@
                     const hasSeen = Array.isArray(s.viewers) && s.viewers.includes(auth.currentUser.uid);
                     const av = s.userAvatar || "👤";
                     const viewsTotal = Math.max(Array.isArray(s.viewers) ? s.viewers.length : 0, typeof s.totalViews === "number" ? s.totalViews : 0);
-                    storiesHtml += `<div class="story-ring ${hasSeen ? 'seen' : ''}" onclick="openStoryViewer('${sId}')" title="${s.userName || 'Story'} (${privacyMode} • ${getRemainingHoursLabel(s, nowMs)}) • ${viewsTotal} opens"><div class="story-thumb">${av.startsWith('data:') ? `<img src="${av}" alt="Avatar">` : av}</div></div>`;
+                    const storyUser = usersByIdMap.get(s.userId) || {};
+                    const storyName = storyUser.name || s.userName || "User";
+                    const storyUsername = storyUser.username || s.username || "";
+                    const handle = storyUsername ? `@${String(storyUsername).replace(/^@+/, "")}` : "";
+                    const avatarHtml = av.startsWith("data:") ? `<img src="${escapeHtml(av)}" alt="Avatar">` : escapeHtml(av);
+                    storiesHtml += `<div class="story-item-wrap"><div class="story-ring ${hasSeen ? 'seen' : ''}" onclick="openStoryViewer('${escapeHtml(sId)}')" title="${escapeHtml(storyName)} (${privacyMode} • ${getRemainingHoursLabel(s, nowMs)}) • ${viewsTotal} opens"><div class="story-thumb">${avatarHtml}</div></div><span class="story-user-label">${escapeHtml(storyName)}</span>${handle ? `<span class="story-user-label story-user-handle">${escapeHtml(handle)}</span>` : ""}</div>`;
                 }
             }
             if (!hasActiveMyStory && myThumb) myThumb.innerHTML = "➕";
@@ -2612,7 +3240,7 @@
                     }
                 });
                 await renderStoriesTray();
-            });
+            }, (error) => logSnapshotError("stories", error));
         }
 
         window.openStoryViewer = async (storyId) => {
@@ -2773,8 +3401,25 @@
         };
 
         async function handleAIResponse(queryText, roomId) {
-            let replyContent = queryText.toLowerCase().includes("joke") ? "🤖 Nexora AI: Why do programmers wear glasses? Because they can't C#! 👓" : `🤖 Nexora AI: Received query: "${queryText}".`;
-            await addDoc(collection(db, "messages"), { text: replyContent, mediaUrl: "", mediaType: "text", senderId: "nexora_ai_bot", senderName: "🤖 Nexora AI", chatRoom: roomId, status: 'read', createdAt: serverTimestamp(), reactions: {} });
+            const prompt = queryText.replace(/@AI\b/ig, "").trim();
+            if (!prompt) throw new Error("Add a question after @AI.");
+            const currentUser = auth.currentUser;
+            if (!currentUser) throw new Error("Sign in to use Nexora AI.");
+            const result = await callNexoraAI({ prompt });
+            const reply = typeof result.data?.reply === "string" ? result.data.reply.trim() : "";
+            if (!reply) throw new Error("Nexora AI returned an empty response.");
+            await addDoc(collection(db, "messages"), {
+                text: reply,
+                mediaUrl: "",
+                mediaType: "ai_reply",
+                senderId: currentUser.uid,
+                senderName: "🤖 Nexora AI",
+                chatRoom: roomId,
+                status: "read",
+                disappearingMode: "off",
+                createdAt: serverTimestamp(),
+                reactions: {}
+            });
         }
 
         // ================= CAMERA =================
@@ -2903,7 +3548,18 @@
         window.sendChatRequest = async function(targetUid) {
             if (isUserBlockedEitherWay(targetUid)) return alert("🚫 Cannot send chat request to this user.");
             let roomId = [auth.currentUser.uid, targetUid].sort().join('_');
-            const payload = { from: auth.currentUser.uid, fromName: document.getElementById("displayName").innerText, to: targetUid, status: "pending", createdAt: serverTimestamp() };
+            const targetUser = usersByIdMap.get(targetUid) || {};
+            const currentUser = usersByIdMap.get(auth.currentUser.uid) || {};
+            const payload = {
+                from: auth.currentUser.uid,
+                fromName: currentUser.name || document.getElementById("displayName").innerText,
+                fromUsername: currentUser.username || "",
+                to: targetUid,
+                toName: targetUser.name || "",
+                toUsername: targetUser.username || "",
+                status: "pending",
+                createdAt: serverTimestamp()
+            };
             allChatRequestsMap.set(roomId, payload);
             await setDoc(doc(db, "chat_requests", roomId), payload);
             alert("✅ Chat request sent!");
@@ -2944,16 +3600,16 @@
                     updateSocialRequestButton(currentChatId);
                     switchSocialListTab(activeSocialTab);
                 }
-            });
+            }, (error) => logSnapshotError("chat_requests", error));
 
             if (unsubscribeStoryMentions) unsubscribeStoryMentions();
-            unsubscribeStoryMentions = onSnapshot(collection(db, "story_mentions"), (snapshot) => {
+            unsubscribeStoryMentions = onSnapshot(query(collection(db, "story_mentions"), where("toUserId", "==", auth.currentUser.uid)), (snapshot) => {
                 if (!auth.currentUser) return;
                 const mentions = [];
                 snapshot.forEach(docSnap => { const data = docSnap.data(); if (data.toUserId === auth.currentUser.uid && !data.read) mentions.push({ id: docSnap.id, ...data }); });
                 cachedStoryMentions = mentions; updateNotifBadge();
                 if (activeSidebarTab === 'notifs') renderNotificationsList();
-            });
+            }, (error) => logSnapshotError("story_mentions", error));
         }
 
         function renderNotificationsList() {
@@ -3006,6 +3662,7 @@
         window.logout = async () => {
             if (presenceHeartbeatInterval) clearInterval(presenceHeartbeatInterval);
             if (expiryTickerInterval) clearInterval(expiryTickerInterval);
+            if (activeCallId) await window.endVoiceCall();
             if(auth.currentUser) await updateDoc(doc(db, "users", auth.currentUser.uid), { online: false, lastSeen: Date.now() }).catch(()=>{});
             signOut(auth);
         };
@@ -3024,12 +3681,21 @@
                     await setDoc(userRef, { email: user.email, name: userName, username: userName.toLowerCase(), avatar: "👨‍💻", online: true, lastSeen: Date.now(), statusMsg: "Available", privacy: "private", appTheme: "theme-slate", nexoraPoints: 20, hasBadge: false, blocked: [] });
                 } else {
                     const data = userSnap.data(); userName = data.name || userName; selectedAvatarEmoji = data.avatar || "👨‍💻";
+                    usersByIdMap.set(user.uid, data);
                     currentNexoraPoints = data.nexoraPoints || 0; hasNexoraVipBadge = Boolean(data.hasBadge);
                     myBlockedUsers = Array.isArray(data.blocked) ? [...data.blocked] : [];
                     if (data.appTheme) { document.body.className = data.appTheme; document.getElementById("themeSelector").value = data.appTheme; }
                     if (data.statusMsg) document.getElementById("customStatusSelect").value = data.statusMsg;
                     if (data.privacy) document.getElementById("accountPrivacySelect").value = data.privacy;
                     await updateDoc(userRef, { online: true, lastSeen: Date.now() });
+                }
+                if (!usersByIdMap.has(user.uid)) {
+                    usersByIdMap.set(user.uid, {
+                        email: user.email,
+                        name: userName,
+                        username: userName.toLowerCase(),
+                        avatar: "👨‍💻"
+                    });
                 }
                 startPresenceHeartbeat(user.uid); refreshMyBadgeUI(); renderBlockedUsersList();
                 document.getElementById("displayName").innerText = userName;
@@ -3039,13 +3705,16 @@
 
                 setTimeout(() => {
                     document.getElementById("splashScreen").style.display = "none"; document.getElementById("app").style.display = "flex";
-                    listenToUsers(); listenToIncomingRequests(); listenToStories(); listenToNotes(); listenToReels();
+                    listenToUsers(); listenToIncomingRequests(); listenForIncomingVoiceCalls(); listenToStories(); listenToNotes(); listenToReels();
                     if (expiryTickerInterval) clearInterval(expiryTickerInterval);
                     expiryTickerInterval = setInterval(() => { renderStoriesTray(); renderNotesTray(); }, 60000);
                 }, 950);
             } else {
                 if (presenceHeartbeatInterval) clearInterval(presenceHeartbeatInterval);
                 if (expiryTickerInterval) clearInterval(expiryTickerInterval);
+                if (incomingCallsUnsubscribe) incomingCallsUnsubscribe();
+                incomingCallsUnsubscribe = null;
+                closeLocalCall();
                 document.getElementById("app").style.display = "none"; document.getElementById("splashScreen").style.display = "none"; document.getElementById("loginPage").style.display = "flex";
             }
         });
@@ -3061,13 +3730,14 @@
         window.saveCustomName = async () => {
             const n = document.getElementById("customNameInput").value.trim();
             const rawUname = document.getElementById("customUsernameInput").value.trim().replace(/^@+/, "");
-            if(n) {
-                const payload = { name: n };
-                if (rawUname) payload.username = rawUname;
-                await updateDoc(doc(db, "users", auth.currentUser.uid), payload);
+            if(!n) return alert("Please enter a display name.");
+            try {
+                await updateDoc(doc(db, "users", auth.currentUser.uid), { name: n, username: rawUname });
+                usersByIdMap.set(auth.currentUser.uid, { ...(usersByIdMap.get(auth.currentUser.uid) || {}), name: n, username: rawUname });
                 document.getElementById("displayName").innerText = n;
+                await Promise.all([renderStoriesTray(), renderNotesTray()]);
                 closeAccountSettings();
-            }
+            } catch (err) { alert(`❌ Could not save profile: ${err.message}`); }
         };
         window.updateCustomStatus = async (s) => { await updateDoc(doc(db, "users", auth.currentUser.uid), { statusMsg: s }); };
         window.updateAccountPrivacy = async (p) => { await updateDoc(doc(db, "users", auth.currentUser.uid), { privacy: p }); };
@@ -3125,6 +3795,8 @@
                 if (activeSidebarTab === 'chats') renderChatListAndGroups();
                 if (activeSidebarTab === 'notifs') renderNotificationsList();
                 renderStoriesTray(); renderNotesTray();
+            }, (error) => {
+                console.error("User directory listener failed; own profile and post usernames remain available.", error);
             });
         }
 
@@ -3182,7 +3854,7 @@
                                 <div class="chat-card-left">
                                     <div class="chat-card-avatar">👥</div>
                                     <div class="chat-card-details">
-                                        <div class="chat-card-name">${g.name}</div>
+                                        <div class="chat-card-name">${escapeHtml(g.name || "Private Group")}</div>
                                         <span class="chat-card-sub">${membersText}</span>
                                     </div>
                                 </div>
@@ -3214,6 +3886,8 @@
             if (!isGroup && isUserBlockedEitherWay(id)) return alert("🚫 You cannot chat with a blocked user.");
             currentChatId = id; currentChatName = name; currentChatAvatar = avatar; currentChatEmail = email; isCurrentChatGroup = isGroup;
             currentGroupMemberNames = memberNames; currentChatHasBadge = Boolean(hasBadge);
+            document.getElementById("chatCallLabel").innerText = isGroup ? "Group Call" : "Call";
+            document.querySelector(".aesthetic-call-btn").title = isGroup ? "Start Group Voice Call" : "Start Voice Call";
 
             const titleEl = document.getElementById("chatTitle");
             titleEl.innerHTML = hasBadge ? `${name} <span class="nexora-vip-badge">👑 NEXORA VIP</span>` : name;
@@ -3304,22 +3978,39 @@
         window.openSelectedUserProfile = () => {
             if(!currentChatId) return;
             const nameEl = document.getElementById("modalProfileName");
-            nameEl.innerHTML = currentChatHasBadge ? `${currentChatName} <span class="nexora-vip-badge">👑 NEXORA VIP</span>` : currentChatName;
+            nameEl.textContent = currentChatName;
             document.getElementById("modalProfileEmail").innerText = currentChatEmail;
             const av = document.getElementById("modalTargetAvatar");
             if(isCurrentChatGroup) av.innerText = "👥"; else if (currentChatAvatar && currentChatAvatar.startsWith("data:")) av.innerHTML = `<img src="${currentChatAvatar}">`; else av.innerText = currentChatAvatar || "👤";
             const membersBox = document.getElementById("groupMembersInfoBox"), leaveBtn = document.getElementById("modalLeaveGroupBtn");
+            const renameBox = document.getElementById("renameGroupBox");
             const removeBtn = document.getElementById("modalRemoveBtn"), blockBtn = document.getElementById("modalBlockBtn");
             if(isCurrentChatGroup) {
                 membersBox.style.display = "block"; leaveBtn.style.display = "block"; removeBtn.style.display = "none"; blockBtn.style.display = "none";
+                renameBox.style.display = "block";
+                document.getElementById("renameGroupNameInput").value = currentChatName;
                 document.getElementById("groupMembersListText").innerText = currentGroupMemberNames.length ? currentGroupMemberNames.join(" • ") : "Group members";
             } else {
-                membersBox.style.display = "none"; leaveBtn.style.display = "none"; removeBtn.style.display = "block"; blockBtn.style.display = "block";
+                membersBox.style.display = "none"; leaveBtn.style.display = "none"; renameBox.style.display = "none"; removeBtn.style.display = "block"; blockBtn.style.display = "block";
                 blockBtn.innerText = myBlockedUsers.includes(currentChatId) ? "✅ Unblock User" : "🚫 Block User";
             }
             document.getElementById("selectedUserProfileModal").style.display = "flex";
         };
         window.closeSelectedUserProfile = () => document.getElementById("selectedUserProfileModal").style.display = "none";
+        window.renameCurrentGroup = async () => {
+            if (!auth.currentUser || !currentChatId || !isCurrentChatGroup) return;
+            const newName = document.getElementById("renameGroupNameInput").value.trim();
+            if (!newName) return alert("Please enter a group name.");
+            try {
+                await updateDoc(doc(db, "groups", currentChatId), { name: newName });
+                currentChatName = newName;
+                document.getElementById("chatTitle").textContent = newName;
+                document.getElementById("modalProfileName").textContent = newName;
+                closeSelectedUserProfile();
+            } catch (err) {
+                alert(`❌ Could not rename group: ${err.message}`);
+            }
+        };
         window.updateChatTheme = async (t) => { let roomId = isCurrentChatGroup ? currentChatId : [auth.currentUser.uid, currentChatId].sort().join('_'); await setDoc(doc(db, "chat_meta", roomId), { theme: t }, { merge: true }); };
         window.removeOrDisconnectUser = async () => { if(confirm(`Disconnect from ${currentChatName}?`)) { let roomId = [auth.currentUser.uid, currentChatId].sort().join('_'); await deleteDoc(doc(db, "chat_requests", roomId)); closeSelectedUserProfile(); backToSidebar(); } };
 
@@ -3352,10 +4043,15 @@
             };
             if (!mediaUrl) input.value = ""; cancelReply();
             await addDoc(collection(db, "messages"), messageData);
-            if(text.includes("@AI")) {
+            if (/@AI\b/i.test(text)) {
                 currentNexoraPoints += 5; await updateDoc(doc(db, "users", auth.currentUser.uid), { nexoraPoints: currentNexoraPoints });
                 document.getElementById("displayNexoraPoints").innerText = `⭐ Points: ${currentNexoraPoints} (Open Store)`;
-                handleAIResponse(text, roomId);
+                try {
+                    await handleAIResponse(text, roomId);
+                } catch (error) {
+                    console.error("Nexora AI request failed:", error);
+                    alert(`Nexora AI couldn't respond: ${error.message}`);
+                }
             }
         };
 
@@ -3434,7 +4130,8 @@
                 msgs.sort((a,b) => (a.createdAt?.seconds||0) - (b.createdAt?.seconds||0));
 
                 msgs.forEach(msg => {
-                    const isMine = msg.senderId === auth.currentUser.uid;
+                    const isAIReply = msg.mediaType === "ai_reply";
+                    const isMine = msg.senderId === auth.currentUser.uid && !isAIReply;
                     if (!isMine && msg.status !== 'read') {
                         const mode = msg.disappearingMode || currentDisappearingMode || "off";
                         if (mode === "after_view") {
@@ -3452,7 +4149,7 @@
                     wrapper.className = `message-wrapper ${isMine ? "sent-wrap" : "received-wrap"}`;
                     wrapper.innerHTML = `<span class="swipe-reply-hint">↩️ Reply</span>`;
 
-                    const div = document.createElement("div"); div.className = "message " + (isMine ? "sent" : "");
+                    const div = document.createElement("div"); div.className = `message ${isMine ? "sent" : ""} ${isAIReply ? "ai-message" : ""}`;
                     let replyHtml = msg.replyTo ? `<div style="background:rgba(0,0,0,0.3); padding:4px 8px; border-left:3px solid #38bdf8; border-radius:4px; margin-bottom:5px; font-size:11px;"><strong>${msg.replyTo.sender}:</strong> ${msg.replyTo.text}</div>` : "";
                     let mediaHtml = "";
                     if(msg.mediaType === "image") mediaHtml = `<img src="${msg.mediaUrl}" class="media-preview"><br><button class="download-btn" onclick="downloadMedia('${msg.mediaUrl}', 'image.jpg')">⬇️ Download</button>`;
@@ -3476,22 +4173,25 @@
                     }
 
                     const timerTag = (msg.disappearingMode === "24h_after_view") ? ` <span style="font-size:9px; color:#7dd3fc;">⏳24h</span>` : ((msg.disappearingMode === "after_view") ? ` <span style="font-size:9px; color:#fbbf24;">👁️1x</span>` : "");
+                    const safeMsgId = inlineJsArg(msg.id);
+                    const safeMsgText = inlineJsArg(msg.text);
+                    const safeSenderName = inlineJsArg(msg.senderName);
 
                     div.innerHTML = `
                         <div class="sender-row">
-                            <span class="sender">${isMine ? "You" : msg.senderName}</span>
+                            <span class="sender">${isAIReply ? "🤖 Nexora AI" : (isMine ? "You" : escapeHtml(msg.senderName))}</span>
                             <div class="action-btns-row">
                                 <button class="action-icon-btn" onclick="event.stopPropagation(); openReactionsModal('${msg.id}')" title="React">😊</button>
-                                <button class="action-icon-btn" onclick="event.stopPropagation(); setReplyMessage('${msg.id}', '${msg.text.replace(/'/g, "\\'")}', '${msg.senderName}')" title="Reply">↩️</button>
-                                <button class="action-icon-btn" onclick="event.stopPropagation(); openForwardModal('${msg.text.replace(/'/g, "\\'")}')" title="Forward">📤</button>
-                                <button class="action-icon-btn" onclick="event.stopPropagation(); translateMessage('${msg.id}', '${msg.text.replace(/'/g, "\\'")}')" title="Translate">🌐</button>
-                                <button class="action-icon-btn" onclick="event.stopPropagation(); pinMessage('${msg.id}', '${msg.text.replace(/'/g, "\\'")}')" title="Pin">📌</button>
-                                ${isMine && msg.mediaType==='text' ? `<button class="action-icon-btn edit-msg-btn" onclick="event.stopPropagation(); editMessage('${msg.id}', '${msg.text.replace(/'/g, "\\'")}')">Edit</button>` : ''}
+                                <button class="action-icon-btn" onclick="event.stopPropagation(); setReplyMessage(${safeMsgId}, ${safeMsgText}, ${safeSenderName})" title="Reply">↩️</button>
+                                <button class="action-icon-btn" onclick="event.stopPropagation(); openForwardModal(${safeMsgText})" title="Forward">📤</button>
+                                <button class="action-icon-btn" onclick="event.stopPropagation(); translateMessage(${safeMsgId}, ${safeMsgText})" title="Translate">🌐</button>
+                                <button class="action-icon-btn" onclick="event.stopPropagation(); pinMessage(${safeMsgId}, ${safeMsgText})" title="Pin">📌</button>
+                                ${isMine && msg.mediaType==='text' ? `<button class="action-icon-btn edit-msg-btn" onclick="event.stopPropagation(); editMessage(${safeMsgId}, ${safeMsgText})">Edit</button>` : ''}
                                 ${isMine ? `<button class="action-icon-btn delete-btn" onclick="event.stopPropagation(); deleteMessage('${msg.id}')">Del</button>` : ''}
                             </div>
                         </div>
                         ${replyHtml}
-                        <div>${msg.mediaType==='sticker'?'':msg.text} ${msg.edited ? '<small>(edited)</small>' : ''}</div>
+                        <div>${msg.mediaType==='sticker'?'':escapeHtml(msg.text)} ${msg.edited ? '<small>(edited)</small>' : ''}</div>
                         ${mediaHtml}
                         <div id="trans_${msg.id}" style="font-size:10px; color:#7dd3fc; display:none; margin-top:4px;"></div>
                         ${reactionsBadgesHtml}
@@ -3504,6 +4204,45 @@
                 container.scrollTop = container.scrollHeight;
             });
         }
+    </script>
+    <script>
+        (() => {
+            const installButton = document.getElementById("installAppButton");
+            let installPromptEvent;
+            const isInstalled = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+
+            if (isInstalled) installButton.hidden = true;
+
+            window.addEventListener("beforeinstallprompt", (event) => {
+                event.preventDefault();
+                installPromptEvent = event;
+            });
+
+            installButton.addEventListener("click", async () => {
+                if (!installPromptEvent) {
+                    alert("To install Nexora, open Chrome's menu (⋮) and choose Install Nexora, or use Save and share > Create shortcut.");
+                    return;
+                }
+
+                const promptEvent = installPromptEvent;
+                installPromptEvent = null;
+                await promptEvent.prompt();
+                if ((await promptEvent.userChoice).outcome === "accepted") installButton.hidden = true;
+            });
+
+            window.addEventListener("appinstalled", () => {
+                installButton.hidden = true;
+                installPromptEvent = null;
+            });
+
+            if ("serviceWorker" in navigator) {
+                window.addEventListener("load", () => {
+                    navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+                        console.error("Nexora service worker registration failed:", error);
+                    });
+                });
+            }
+        })();
     </script>
 </body>
 </html>
