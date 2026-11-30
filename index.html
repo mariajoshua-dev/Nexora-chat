@@ -121,7 +121,7 @@
         #splashScreen { 
             position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
             background: radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.18), transparent 45%), radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.14), transparent 45%), var(--bg-main);
-            display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; padding: 24px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; padding: 24px;
         }
         .splash-card { width: min(340px, 90%); padding: 32px 24px; border-radius: 26px; background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.18); backdrop-filter: blur(20px); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); display: flex; flex-direction: column; align-items: center; text-align: center; }
         .splash-orb-wrap { position: relative; width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
@@ -176,6 +176,9 @@
         .users-list-container { flex: 1; overflow-y: auto; background: rgba(2, 6, 23, 0.4); border-radius: 12px; padding: 10px; border: 1px solid var(--border-color); } 
         .users-list-container h4 { font-size: 11.5px; font-weight: 700; color: #e2e8f0; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; text-transform: uppercase; letter-spacing: 0.7px; } 
         .create-group-btn { background: var(--accent-color); border: none; color: white; padding: 4px 10px; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 700; }
+        #incomingMessageToast { position: absolute; z-index: 10000; top: max(12px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: min(420px, calc(100% - 24px)); padding: 12px 14px; border: 1px solid rgba(125, 211, 252, 0.4); border-radius: 14px; background: rgba(15, 23, 42, 0.96); color: #f8fafc; box-shadow: 0 12px 32px rgba(0,0,0,0.45); backdrop-filter: blur(16px); font-size: 12px; }
+        #incomingMessageToast[hidden] { display: none; }
+        #incomingMessageToast button { background: none; border: 0; color: #cbd5e1; cursor: pointer; font-size: 16px; }
         
         .user-item { 
             padding: 10px 12px; border-radius: 14px; cursor: pointer; margin-bottom: 8px; 
@@ -361,12 +364,9 @@
         .sent .sender { color: rgba(255,255,255,0.92); }
         .msg-footer { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 4px; font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.75); } 
         .tick { font-size: 11px; opacity: 0.85; } 
-        .tick.blue { color: #38bdf8; font-weight: 800; }
+        .tick.blue { color: #1e40af; font-weight: 800; }
         
-        .action-btns-row { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
-        .action-icon-btn { background: none; border: none; cursor: pointer; font-size: 12px; opacity: 0.9; }
-        .delete-btn { color: #fecaca; font-size: 10px; font-weight: 700; } 
-        .edit-msg-btn { color: #e0f2fe; font-size: 10px; font-weight: 700; }
+        .message-react-btn { background: rgba(15, 23, 42, 0.28); border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 3px 8px; color: inherit; cursor: pointer; font-size: 13px; line-height: 1.2; }
         .download-btn { color: #38bdf8; font-size: 11px; font-weight: 700; text-decoration: underline; background:none; border:none; cursor:pointer; }
 
         .story-mention-card { background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 8px; margin-top: 6px; }
@@ -384,7 +384,7 @@
         .quick-react-btn { width: 36px; height: 36px; border-radius: 50%; border: none; background: transparent; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.15s ease, background 0.15s ease; }
         .quick-react-btn:hover { transform: scale(1.25); background: rgba(255,255,255,0.12); }
         .quick-react-btn.selected { background: rgba(99, 102, 241, 0.35); box-shadow: 0 0 0 2px #818cf8; }
-        .reactions-20-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 10px 0; max-height: 170px; overflow-y: auto; }
+        .reactions-emoji-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 10px 0; max-height: 240px; overflow-y: auto; }
         .reaction-emoji-item { font-size: 21px; cursor: pointer; padding: 6px; background: rgba(30, 41, 59, 0.7); border-radius: 12px; border: 1px solid transparent; }
         .reaction-emoji-item.selected { border-color: #818cf8; background: rgba(99, 102, 241, 0.28); }
         .remove-reaction-btn { width: 100%; padding: 8px; background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; border-radius: 12px; cursor: pointer; font-size: 11.5px; font-weight: 800; margin-top: 6px; }
@@ -398,7 +398,9 @@
         .lp-action-btn.danger { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
 
         .active-reply-container { position: relative; z-index: 4; display: none; background: rgba(15, 23, 42, 0.96); padding: 7px 12px; border-top: 1px solid var(--border-color); justify-content: space-between; align-items: center; font-size: 11px; }
+        .active-edit-container { position: relative; z-index: 4; display: none; background: rgba(30, 41, 59, 0.96); padding: 7px 12px; border-top: 1px solid var(--border-color); justify-content: space-between; align-items: center; font-size: 11px; color: #c4b5fd; }
         .message-input { position: relative; display: flex; gap: 6px; padding: 10px 12px; border-top: 1px solid var(--border-color); background: rgba(11, 15, 25, 0.92); backdrop-filter: blur(12px); align-items: center; flex-shrink: 0; z-index: 5; } 
+        .message-input.is-editing > .snap-btn-icon, .message-input.is-editing > .sticker-btn-icon, .message-input.is-editing > .attach-btn, .message-input.is-editing > .mic-btn { display: none; }
         .message-input input { flex: 1; min-width: 0; padding: 11px 13px; font-size: 13.5px; border-radius: 20px; } 
         .attach-btn, .snap-btn-icon, .sticker-btn-icon, .mic-btn { background: transparent; border: none; color: #cbd5e1; font-size: 18px; cursor: pointer; padding: 4px; }
         .mic-btn.recording { color: #ef4444; animation: pulseGlow 1s infinite; }
@@ -412,7 +414,11 @@
         
         .stickers-popup { position: absolute; bottom: 65px; left: 10px; width: min(320px, 94%); background: rgba(15, 23, 42, 0.97); backdrop-filter: blur(15px); border: 1px solid var(--border-color); border-radius: 16px; padding: 12px; display: none; flex-direction: column; z-index: 100; }
         .stickers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-height: 180px; overflow-y: auto; margin-top: 8px; }
-        .sticker-item { width: 100%; aspect-ratio: 1; background: rgba(30, 41, 59, 0.6); border: 1px solid var(--border-color); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; }
+        .sticker-item { width: 100%; aspect-ratio: 1; background: rgba(30, 41, 59, 0.6); border: 1px solid var(--border-color); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: inherit; cursor: pointer; }
+        .sticker-pack-promo { grid-column: 1 / -1; padding: 8px; background: rgba(99, 102, 241, 0.16); border: 1px solid rgba(129, 140, 248, 0.35); border-radius: 10px; color: #c7d2fe; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .sticker-glyph.is-animated, .animated-sticker { display: inline-block; transform-origin: center; animation: nexoraStickerFloat 1.5s ease-in-out infinite; }
+        @keyframes nexoraStickerFloat { 0%, 100% { transform: translateY(0) rotate(-8deg) scale(1); } 50% { transform: translateY(-7px) rotate(8deg) scale(1.12); } }
+        @media (prefers-reduced-motion: reduce) { .sticker-glyph.is-animated, .animated-sticker { animation: none; } }
 
         .story-viewer-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); display: none; flex-direction: column; justify-content: space-between; align-items: center; z-index: 4000; padding: 20px; }
         .story-container { width: min(350px, 94%); height: 80vh; background: #0f172a; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; position: relative; border: 1px solid var(--border-color); }
@@ -450,6 +456,19 @@
         .avatar-preview-box img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
         .outfit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
         .outfit-card { padding: 8px 4px; background: rgba(30, 41, 59, 0.65); border: 1px solid var(--border-color); border-radius: 8px; cursor: pointer; font-size: 10px; font-weight: 700; text-align: center; color: #f8fafc; }
+        .avatar-studio-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; max-height: 190px; overflow-y: auto; margin: 8px 0; }
+        .avatar-studio-choice, .avatar-outfit-choice { background: rgba(30, 41, 59, 0.72); border: 1px solid var(--border-color); border-radius: 9px; color: #f8fafc; cursor: pointer; font-weight: 700; }
+        .avatar-studio-choice { min-height: 62px; padding: 5px 3px; font-size: 9px; }
+        .avatar-studio-choice span { display: block; font-size: 24px; line-height: 1.15; }
+        .avatar-outfit-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 6px 0; }
+        .avatar-outfit-choice { padding: 7px 3px; font-size: 9px; }
+        .avatar-studio-choice.is-selected, .avatar-outfit-choice.is-selected { border-color: #818cf8; background: rgba(99, 102, 241, 0.28); box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.35); }
+        .avatar-gender-toggle { display: flex; gap: 6px; margin: 10px 0 6px; }
+        .avatar-gender-toggle button { flex: 1; padding: 8px; border: 1px solid var(--border-color); border-radius: 9px; color: #cbd5e1; background: rgba(30, 41, 59, 0.72); font-size: 11px; font-weight: 700; cursor: pointer; }
+        .avatar-gender-toggle button.is-selected { border-color: #818cf8; background: rgba(99, 102, 241, 0.28); color: #fff; }
+        .avatar-color-options { display: flex; flex-wrap: wrap; gap: 8px; margin: 7px 0 2px; }
+        .avatar-color-swatch { width: 28px; height: 28px; border: 2px solid rgba(255,255,255,0.3); border-radius: 50%; cursor: pointer; }
+        .avatar-color-swatch.is-selected { outline: 2px solid #fff; outline-offset: 2px; }
         .group-member-checkbox-item { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; background: rgba(30, 41, 59, 0.5); border-radius: 6px; margin-bottom: 4px; font-size: 11px; font-weight: 600; }
         .group-members-pill-box { background: rgba(2, 6, 23, 0.5); border: 1px solid var(--border-color); border-radius: 8px; padding: 8px; margin-bottom: 8px; text-align: left; font-size: 11px; color: #cbd5e1; }
 
@@ -544,7 +563,7 @@
         </div>
     </div>
 
-    <div class="auth-page" id="loginPage">
+    <div class="auth-page" id="loginPage" style="display:none;">
         <div class="login-box">
             <div class="brand-icon"><img class="app-logo" src="nexora-logo.jpeg" alt="NEXORA"></div>
             <div class="logo">NEXORA</div>
@@ -567,6 +586,12 @@
     </div>
 
     <div id="app">
+        <div id="incomingMessageToast" role="status" aria-live="polite" hidden>
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
+                <div><strong id="incomingMessageSender"></strong><div id="incomingMessagePreview" style="margin-top:3px; color:#cbd5e1; overflow-wrap:anywhere;"></div></div>
+                <button type="button" onclick="dismissIncomingMessageToast()" aria-label="Dismiss message notification">×</button>
+            </div>
+        </div>
         <div class="app-container">
             <div class="mobile-view-container">
                 <div class="sidebar" id="sidebarView">
@@ -616,6 +641,8 @@
                             <h4 id="sidebarListHeader">
                                 <span id="sidebarTitleText">💬 Accepted Chats</span>
                                 <div style="display:flex; gap:5px;">
+                                    <button class="create-group-btn" type="button" onclick="refreshCurrentView()" title="Refresh chats and messages" aria-label="Refresh chats and messages">↻ Refresh</button>
+                                    <button class="create-group-btn" id="enableNotificationsBtn" type="button" onclick="enableMessageNotifications()" title="Enable device message alerts">🔔 Alerts</button>
                                     <button class="create-group-btn" id="addGroupHeaderBtn" onclick="openCreateGroupModal()" style="display:none;">+ Group</button>
                                     <button class="create-group-btn" id="addReelHeaderBtn" onclick="openAddReelModal()" style="display:none;">+ Reel</button>
                                 </div>
@@ -634,7 +661,7 @@
                         <button onclick="unpinMessage()" style="background:none; border:none; color:#fca5a5; cursor:pointer; font-size:11px; font-weight:700;">Unpin</button>
                     </div>
 
-                    <div class="typing-floating-banner" id="typingIndicator">✍️ Typing...</div>
+                    <div class="typing-floating-banner" id="typingIndicator" role="status" aria-live="polite">✍️ Typing...</div>
 
                     <div class="chat-header">
                         <div class="chat-header-profile">
@@ -652,6 +679,7 @@
                             </div>
                         </div>
                         <div class="header-actions">
+                            <button type="button" class="create-group-btn" onclick="refreshCurrentView()" title="Refresh conversation" aria-label="Refresh conversation">↻</button>
                             <button type="button" class="chat-settings-pill-btn" onclick="openChatSettingsModal()" title="Disappearing Messages, Delete Chat & Wallpapers">⚙️ Chat Settings</button>
                             <button type="button" class="aesthetic-call-btn" onclick="startVoiceCall()" title="Start Voice Call">
                                 <span>📞</span>
@@ -668,6 +696,10 @@
                             <div id="replyTargetText" style="font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:260px;">Message content...</div>
                         </div>
                         <button onclick="cancelReply()" style="background:none; border:none; color:#fca5a5; font-size:14px; font-weight:700; cursor:pointer;">✕</button>
+                    </div>
+                    <div class="active-edit-container" id="activeEditContainer">
+                        <span>✏️ Editing message · Save with ✓ or Enter</span>
+                        <button type="button" onclick="cancelMessageEdit()" style="background:none; border:none; color:#fca5a5; font-size:14px; font-weight:700; cursor:pointer;" aria-label="Cancel editing">✕</button>
                     </div>
 
                     <div class="stickers-popup" id="stickersPopup">
@@ -694,7 +726,7 @@
                         </div>
 
                         <button class="mic-btn" id="micToggleBtn" onclick="toggleVoiceRecording()" title="Record Voice Note">🎤</button>
-                        <button class="send-btn" onclick="sendMessage()">➤</button>
+                        <button class="send-btn" id="sendMessageButton" onclick="sendMessage()" aria-label="Send message">➤</button>
                     </div>
                 </div>
             </div>
@@ -822,7 +854,7 @@
                 <div class="call-avatar-inner" id="callScreenAvatar">👤</div>
             </div>
             <div class="call-user-name" id="callScreenUserName">User Name</div>
-            <div class="call-status-text" id="callScreenTimer">Connecting Mic & Speaker...</div>
+            <div class="call-status-text" id="callScreenTimer" role="timer" aria-label="Call duration">Connecting Mic & Speaker...</div>
             <div class="call-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
             <div class="call-device-note" id="callAudioDeviceStatus">Mic: Active • Speaker: Enabled</div>
         </div>
@@ -833,15 +865,15 @@
                 <span class="call-control-label">Attend</span>
             </div>
             <div class="call-control-item" id="callMuteControl" style="display:none;">
-                <button class="call-circle-btn btn-mute" id="callMuteBtn" onclick="toggleCallMute()" title="Mute / Unmute Mic">🎙️</button>
+                <button class="call-circle-btn btn-mute" id="callMuteBtn" onclick="toggleCallMute()" title="Mute microphone" aria-label="Mute microphone" aria-pressed="false">🎙️</button>
                 <span class="call-control-label" id="callMuteLabel">Mute</span>
             </div>
             <div class="call-control-item" id="callSpeakerControl" style="display:none;">
-                <button class="call-circle-btn btn-speaker" id="callSpeakerBtn" onclick="toggleCallSpeaker()" title="Speaker On / Off">🔊</button>
+                <button class="call-circle-btn btn-speaker" id="callSpeakerBtn" onclick="toggleCallSpeaker()" title="Speaker on" aria-label="Speaker on" aria-pressed="true">🔊</button>
                 <span class="call-control-label" id="callSpeakerLabel">Speaker</span>
             </div>
             <div class="call-control-item">
-                <button class="call-circle-btn btn-cut" id="callEndBtn" onclick="endVoiceCall()" title="End or decline call">📵</button>
+                <button class="call-circle-btn btn-cut" id="callEndBtn" onclick="endVoiceCall()" title="End or decline call" aria-label="End or decline call">📵</button>
                 <span class="call-control-label" id="callEndLabel">End Call</span>
             </div>
         </div>
@@ -853,7 +885,7 @@
             <h3 style="font-size:15px; font-weight:800; color:#f8fafc; margin-bottom:2px;">React to Message</h3>
             <p style="font-size:11px; font-weight:600; color:var(--muted-text);">Tap a quick reaction or pick from all emojis</p>
             <div class="quick-react-pill-bar" id="quickReactPillBar"></div>
-            <div class="reactions-20-grid" id="reactions20Grid"></div>
+            <div class="reactions-emoji-grid" id="reactionsEmojiGrid"></div>
             <button type="button" class="remove-reaction-btn" onclick="removeMyReaction()">✕ Remove My Reaction</button>
             <button type="button" onclick="closeReactionsModal()" style="width:100%; padding:6px; background:transparent; border:none; color:#94a3b8; font-weight:700; cursor:pointer; font-size:11px; margin-top:4px;">Cancel</button>
         </div>
@@ -1051,7 +1083,7 @@
                 </div>
                 <div style="background:rgba(30, 41, 59, 0.6); padding:10px; border-radius:10px; border:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center;">
                     <div><strong>🎁 Special Sticker Pack</strong><br><small style="color:var(--muted-text); font-weight:600;">Exclusive animated emojis</small></div>
-                    <button onclick="buyStoreItem('stickers', 100)" style="padding:6px 10px; background:var(--accent-color); border:none; border-radius:7px; color:white; font-weight:700; cursor:pointer;">100 ⭐</button>
+                    <button id="buyStickerPackBtn" onclick="buyStoreItem('stickers')" style="padding:6px 10px; background:var(--accent-color); border:none; border-radius:7px; color:white; font-weight:700; cursor:pointer;">100 ⭐</button>
                 </div>
             </div>
             <button onclick="closeStoreModal()" style="width:100%; padding:6px; background:transparent; color:#94a3b8; font-weight:700; border:none; cursor:pointer; margin-top:14px; font-size:11px;">Close</button>
@@ -1135,6 +1167,12 @@
             </div>
 
             <div style="background: rgba(30, 41, 59, 0.55); padding: 9px; border-radius: 10px; border:1px solid var(--border-color); margin-bottom: 7px; text-align: left;">
+                <label style="color:#e2e8f0; font-size:11px; display:block; margin-bottom:4px; font-weight:700;">🔔 Device Notifications</label>
+                <p style="font-size:10px; color:var(--muted-text); margin-bottom:6px;">Get message and follow-request alerts when Nexora is in the background.</p>
+                <button type="button" id="accountNotificationsBtn" onclick="enableMessageNotifications()" style="width:100%; padding:6px; background:var(--accent-color); border:none; border-radius:7px; color:white; cursor:pointer; font-size:11px; font-weight:700;">Enable notifications</button>
+            </div>
+
+            <div style="background: rgba(30, 41, 59, 0.55); padding: 9px; border-radius: 10px; border:1px solid var(--border-color); margin-bottom: 7px; text-align: left;">
                 <label style="color:#e2e8f0; font-size:11px; display:block; margin-bottom:4px; font-weight:700;">🔒 Privacy Mode</label>
                 <select id="accountPrivacySelect" style="width:100%; padding:6px; font-size:11px; font-weight:600; background:#020617; color:#fff; border-radius:7px;" onchange="updateAccountPrivacy(this.value)">
                     <option value="private">Private (Requires Approval)</option>
@@ -1173,11 +1211,7 @@
                     </div>
                 </div>
 
-                <select id="avatarGenderSelect" style="width:100%; padding:6px; font-size:11px; font-weight:600; background:#020617; color:#fff; border-radius:7px; margin-top:8px;" onchange="renderAvatarOptions(this.value)">
-                    <option value="male">Male Avatars</option>
-                    <option value="female">Female Avatars</option>
-                </select>
-                <div class="outfit-grid" id="outfitChoicesContainer"></div>
+                <button type="button" onclick="openAvatarStudio()" style="width:100%; padding:8px; background:rgba(99,102,241,0.2); color:#c7d2fe; border:1px solid rgba(129,140,248,0.4); border-radius:8px; font-weight:800; cursor:pointer; font-size:11px; margin-top:8px;">🎨 Open Avatar Studio · 32 designs</button>
                 <button onclick="saveAvatarSettings()" style="width:100%; padding:6px; background:var(--primary-gradient); color:white; border:none; border-radius:7px; font-weight:800; cursor:pointer; font-size: 11px; margin-top:7px;">Save Avatar</button>
             </div>
 
@@ -1197,6 +1231,25 @@
 
             <button onclick="logout()" style="width:100%; padding:8px; background:#ef4444; color:white; border:none; border-radius:9px; font-weight:800; cursor:pointer; margin-top:4px; font-size:11px;">Logout</button>
             <button onclick="closeAccountSettings()" style="width:100%; padding:5px; background:transparent; color:#94a3b8; font-weight:700; border:none; cursor:pointer; margin-top:4px; font-size:11px;">Close</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="avatarStudioModal">
+        <div class="modal-content">
+            <h3 style="margin-bottom:4px; color:#f8fafc; font-size:16px; font-weight:800;">🎨 Avatar Studio</h3>
+            <p style="font-size:10px; color:var(--muted-text); margin-bottom:8px;">Choose a character, outfit and color.</p>
+            <div class="avatar-preview-box" id="avatarStudioPreview" role="img" aria-label="Avatar preview"></div>
+            <div class="avatar-gender-toggle" role="group" aria-label="Avatar collection">
+                <button type="button" id="avatarGenderMale" onclick="setAvatarStudioGender('male')">Male</button>
+                <button type="button" id="avatarGenderFemale" onclick="setAvatarStudioGender('female')">Female</button>
+            </div>
+            <div class="avatar-studio-grid" id="avatarStudioChoices" aria-label="Choose an avatar"></div>
+            <label style="display:block; text-align:left; color:#cbd5e1; font-size:10px; font-weight:700;">Outfit style</label>
+            <div class="avatar-outfit-options" id="avatarOutfitOptions"></div>
+            <label style="display:block; text-align:left; color:#cbd5e1; font-size:10px; font-weight:700;">Outfit color</label>
+            <div class="avatar-color-options" id="avatarColorOptions" aria-label="Choose outfit color"></div>
+            <button type="button" onclick="saveAvatarStudio()" style="width:100%; padding:8px; background:var(--primary-gradient); color:white; border:none; border-radius:8px; font-weight:800; cursor:pointer; font-size:11px; margin-top:8px;">Save Avatar</button>
+            <button type="button" onclick="closeAvatarStudio()" style="width:100%; padding:6px; background:transparent; color:#94a3b8; font-weight:700; border:none; cursor:pointer; font-size:11px; margin-top:4px;">Cancel</button>
         </div>
     </div>
 
@@ -1331,6 +1384,7 @@
         }
 
         let currentChatId = "";
+        let currentPinnedMessageId = "";
         let currentChatName = "";
         let currentChatAvatar = "";
         let currentChatEmail = "";
@@ -1343,7 +1397,12 @@
         let presenceHeartbeatInterval = null;
         let expiryTickerInterval = null;
         let selectedAvatarEmoji = "👨‍💻";
+        let selectedAvatarGender = "male";
+        let selectedAvatarCharacterId = "male-classic";
+        let selectedAvatarOutfitId = "tee";
+        let selectedAvatarColor = "#6366f1";
         let hasNexoraVipBadge = false;
+        let hasAnimatedStickerPack = false;
         let myBlockedUsers = [];
         let currentNexoraPoints = 0;
         let mediaStream = null;
@@ -1357,7 +1416,11 @@
         let usersByIdMap = new Map();
         let allChatRequestsMap = new Map();
         let currentRoomMessagesCache = [];
+        let incomingMessageToastTimeout = null;
         let replyingToMessage = null;
+        let editingMessageId = "";
+        let editingMessageRoomId = "";
+        let messageDraftBeforeEdit = null;
         let mediaRecorder = null, audioChunks = [], isRecordingAudio = false, audioRecordTimer = null, audioSeconds = 0;
         let messageToForward = null;
 
@@ -1647,7 +1710,7 @@
             }
         };
 
-        // ================= LONG PRESS MESSAGE MENU (EDIT / DELETE / FORWARD) =================
+        // ================= LONG PRESS MESSAGE MENU =================
         let longPressedMsgObj = null;
 
         window.openMsgLongPressMenu = (msgObj) => {
@@ -1659,8 +1722,9 @@
             let html = `
                 <button type="button" class="lp-action-btn" onclick="lpTriggerReply()">↩️ Reply</button>
                 <button type="button" class="lp-action-btn" onclick="lpTriggerForward()">📤 Forward</button>
-                <button type="button" class="lp-action-btn" onclick="lpTriggerReact()">😊 React / Remove</button>
-                <button type="button" class="lp-action-btn" onclick="lpTriggerPin()">📌 Pin</button>
+                <button type="button" class="lp-action-btn" onclick="lpTriggerReact()">😊 React</button>
+                <button type="button" class="lp-action-btn" onclick="lpTriggerTranslate()">🌐 Translate</button>
+                <button type="button" class="lp-action-btn" onclick="lpTriggerPin()">${currentPinnedMessageId === msgObj.id ? "📌 Unpin" : "📌 Pin"}</button>
             `;
             if (isMine && msgObj.mediaType === "text") {
                 html += `<button type="button" class="lp-action-btn" onclick="lpTriggerEdit()">✏️ Edit Message</button>`;
@@ -1692,10 +1756,18 @@
             const id = longPressedMsgObj.id; closeMsgLongPressMenu();
             openReactionsModal(id);
         };
-        window.lpTriggerPin = () => {
+        window.lpTriggerTranslate = () => {
             if (!longPressedMsgObj) return;
             const m = longPressedMsgObj; closeMsgLongPressMenu();
-            pinMessage(m.id, m.text || "[Media]");
+            translateMessage(m.id, m.text || "");
+        };
+        window.lpTriggerPin = () => {
+            if (!longPressedMsgObj) return;
+            const m = longPressedMsgObj;
+            const shouldUnpin = currentPinnedMessageId === m.id;
+            closeMsgLongPressMenu();
+            if (shouldUnpin) unpinMessage();
+            else pinMessage(m.id, m.text || "[Media]");
         };
         window.lpTriggerEdit = () => {
             if (!longPressedMsgObj) return;
@@ -2113,6 +2185,7 @@
             document.getElementById("callSpeakerControl").style.display = isActive ? "flex" : "none";
             document.getElementById("callEndLabel").innerText = isIncoming ? "Decline" : (isCallerWaiting ? "Cancel" : "End Call");
             document.getElementById("callEndBtn").title = isIncoming ? "Decline call" : (isCallerWaiting ? "Cancel call" : "End call");
+            document.getElementById("callEndBtn").setAttribute("aria-label", isIncoming ? "Decline call" : (isCallerWaiting ? "Cancel call" : "End call"));
 
             const activeCount = answeredBy.filter(id => !leftBy.includes(id)).length;
             document.getElementById("callAudioDeviceStatus").innerText = isActive
@@ -2425,9 +2498,13 @@
             isSpeakerOn = true;
             document.getElementById("callMuteBtn").classList.remove("muted");
             document.getElementById("callMuteBtn").innerText = "🎙️";
+            document.getElementById("callMuteBtn").setAttribute("aria-label", "Mute microphone");
+            document.getElementById("callMuteBtn").setAttribute("aria-pressed", "false");
             document.getElementById("callMuteLabel").innerText = "Mute";
             document.getElementById("callSpeakerBtn").classList.remove("off");
             document.getElementById("callSpeakerBtn").innerText = "🔊";
+            document.getElementById("callSpeakerBtn").setAttribute("aria-label", "Speaker on");
+            document.getElementById("callSpeakerBtn").setAttribute("aria-pressed", "true");
             document.getElementById("callSpeakerLabel").innerText = "Speaker";
             try {
                 const callRef = await addDoc(collection(db, "calls"), {
@@ -2490,9 +2567,13 @@
                 isSpeakerOn = true;
                 document.getElementById("callMuteBtn").classList.remove("muted");
                 document.getElementById("callMuteBtn").innerText = "🎙️";
+                document.getElementById("callMuteBtn").setAttribute("aria-label", "Mute microphone");
+                document.getElementById("callMuteBtn").setAttribute("aria-pressed", "false");
                 document.getElementById("callMuteLabel").innerText = "Mute";
                 document.getElementById("callSpeakerBtn").classList.remove("off");
                 document.getElementById("callSpeakerBtn").innerText = "🔊";
+                document.getElementById("callSpeakerBtn").setAttribute("aria-label", "Speaker on");
+                document.getElementById("callSpeakerBtn").setAttribute("aria-pressed", "true");
                 document.getElementById("callSpeakerLabel").innerText = "Speaker";
                 await runTransaction(db, async transaction => {
                     const callRef = doc(db, "calls", callId);
@@ -2530,6 +2611,8 @@
             activeCallStream.getAudioTracks().forEach(track => { track.enabled = !isCallMuted; });
             document.getElementById("callMuteBtn").classList.toggle("muted", isCallMuted);
             document.getElementById("callMuteBtn").innerText = isCallMuted ? "🔇" : "🎙️";
+            document.getElementById("callMuteBtn").setAttribute("aria-label", isCallMuted ? "Unmute microphone" : "Mute microphone");
+            document.getElementById("callMuteBtn").setAttribute("aria-pressed", String(isCallMuted));
             document.getElementById("callMuteLabel").innerText = isCallMuted ? "Unmute" : "Mute";
             if (activeCallData) renderCallSession(activeCallData);
         };
@@ -2538,6 +2621,8 @@
             isSpeakerOn = !isSpeakerOn;
             document.getElementById("callSpeakerBtn").classList.toggle("off", !isSpeakerOn);
             document.getElementById("callSpeakerBtn").innerText = isSpeakerOn ? "🔊" : "🔈";
+            document.getElementById("callSpeakerBtn").setAttribute("aria-label", isSpeakerOn ? "Speaker on" : "Speaker off");
+            document.getElementById("callSpeakerBtn").setAttribute("aria-pressed", String(isSpeakerOn));
             document.getElementById("callSpeakerLabel").innerText = isSpeakerOn ? "Speaker" : "Earpiece";
             document.querySelectorAll("#remoteCallAudioContainer audio").forEach(audio => { audio.volume = isSpeakerOn ? 1 : 0.35; });
             if (activeCallData) renderCallSession(activeCallData);
@@ -2587,7 +2672,14 @@
         // ================= MODERN REACTIONS =================
         let activeReactingMessageId = null;
         const quickSixEmojis = ["❤️", "😂", "🔥", "😍", "😢", "👍"];
-        const twentyEmojisList = ["❤️", "👍", "🔥", "😂", "😮", "😢", "👏", "🎉", "💩", "🚀", "⭐", "💯", "💀", "😍", "🙏", "💪", "🍀", "💎", "🦄", "⚡"];
+        const reactionEmojis = [
+            "❤️", "🧡", "💛", "💚", "💙", "💜", "🖤", "🤍", "🤎", "💔",
+            "👍", "👎", "👏", "🙌", "🙏", "💪", "🤝", "🤞", "✌️", "👀",
+            "😂", "🤣", "😊", "😍", "🥰", "😘", "😎", "🤔", "😮", "😢",
+            "😭", "😡", "🤯", "🥳", "🤩", "😴", "🤗", "😇", "🤦", "🤷",
+            "🔥", "🎉", "✨", "💯", "⭐", "🚀", "💎", "🌈", "🍀", "⚡",
+            "☕", "🍕", "🐱", "🐶", "🌻", "🎈", "🏆", "🎯", "💐", "💀"
+        ];
 
         function renderReactionsGrids(currentMyEmoji = "") {
             const quickBar = document.getElementById("quickReactPillBar");
@@ -2596,9 +2688,9 @@
                     <button type="button" class="quick-react-btn ${currentMyEmoji === em ? 'selected' : ''}" onclick="selectReactionEmoji('${em}')">${em}</button>
                 `).join("");
             }
-            const grid = document.getElementById("reactions20Grid");
+            const grid = document.getElementById("reactionsEmojiGrid");
             if (grid) {
-                grid.innerHTML = twentyEmojisList.map(em => `
+                grid.innerHTML = reactionEmojis.map(em => `
                     <div class="reaction-emoji-item ${currentMyEmoji === em ? 'selected' : ''}" onclick="selectReactionEmoji('${em}')">${em}</div>
                 `).join("");
             }
@@ -2650,8 +2742,61 @@
         };
 
         const nexoraStickers = ["🔥", "🚀", "💎", "⭐", "🎉", "😎", "🦄", "⚡", "🍀", "💖", "👑", "🐱", "🐶", "🐼", "🍕", "🍔", "🍿", "🍩", "☕", "🍺", "🏆", "🎯", "💻", "📱", "⌚", "💡"];
-        const maleAvatars = [{ name: "Dev", emoji: "👨‍💻" }, { name: "Suit", emoji: "👨‍💼" }, { name: "Cool", emoji: "😎" }, { name: "Ninja", emoji: "🥷" }];
-        const femaleAvatars = [{ name: "Pro", emoji: "👩‍💼" }, { name: "Star", emoji: "👩‍🎤" }, { name: "Royal", emoji: "👸" }, { name: "Sci", emoji: "👩‍🔬" }];
+        const animatedNexoraStickers = ["💫", "🌈", "🪄", "🫧", "🦋", "✨"];
+        const avatarCharacters = {
+            male: [
+                { id: "male-classic", name: "Classic", emoji: "👨" },
+                { id: "male-light", name: "Light", emoji: "👨🏻" },
+                { id: "male-medium-light", name: "Medium Light", emoji: "👨🏼" },
+                { id: "male-medium", name: "Medium", emoji: "👨🏽" },
+                { id: "male-medium-dark", name: "Medium Dark", emoji: "👨🏾" },
+                { id: "male-dark", name: "Dark", emoji: "👨🏿" },
+                { id: "male-red-hair", name: "Red Hair", emoji: "👨‍🦰" },
+                { id: "male-curly-hair", name: "Curly Hair", emoji: "👨‍🦱" },
+                { id: "male-white-hair", name: "White Hair", emoji: "👨‍🦳" },
+                { id: "male-bald", name: "Bald", emoji: "👨‍🦲" },
+                { id: "male-beard", name: "Beard", emoji: "🧔" },
+                { id: "male-healthcare", name: "Healthcare", emoji: "👨‍⚕️" },
+                { id: "male-graduate", name: "Graduate", emoji: "👨‍🎓" },
+                { id: "male-chef", name: "Chef", emoji: "👨‍🍳" },
+                { id: "male-astronaut", name: "Astronaut", emoji: "👨‍🚀" },
+                { id: "male-coder", name: "Coder", emoji: "👨‍💻" }
+            ],
+            female: [
+                { id: "female-classic", name: "Classic", emoji: "👩" },
+                { id: "female-light", name: "Light", emoji: "👩🏻" },
+                { id: "female-medium-light", name: "Medium Light", emoji: "👩🏼" },
+                { id: "female-medium", name: "Medium", emoji: "👩🏽" },
+                { id: "female-medium-dark", name: "Medium Dark", emoji: "👩🏾" },
+                { id: "female-dark", name: "Dark", emoji: "👩🏿" },
+                { id: "female-red-hair", name: "Red Hair", emoji: "👩‍🦰" },
+                { id: "female-curly-hair", name: "Curly Hair", emoji: "👩‍🦱" },
+                { id: "female-white-hair", name: "White Hair", emoji: "👩‍🦳" },
+                { id: "female-bald", name: "Bald", emoji: "👩‍🦲" },
+                { id: "female-headscarf", name: "Headscarf", emoji: "🧕" },
+                { id: "female-healthcare", name: "Healthcare", emoji: "👩‍⚕️" },
+                { id: "female-graduate", name: "Graduate", emoji: "👩‍🎓" },
+                { id: "female-chef", name: "Chef", emoji: "👩‍🍳" },
+                { id: "female-astronaut", name: "Astronaut", emoji: "👩‍🚀" },
+                { id: "female-coder", name: "Coder", emoji: "👩‍💻" }
+            ]
+        };
+        const avatarOutfits = [
+            { id: "tee", name: "T-shirt", icon: "👕", path: "M43 78 30 84 21 101 34 108 40 99 40 130 88 130 88 99 94 108 107 101 98 84 85 78Q64 88 43 78Z", detail: "" },
+            { id: "hoodie", name: "Hoodie", icon: "🧥", path: "M43 78 31 84 23 99 35 108 41 98 41 130 87 130 87 98 93 108 105 99 97 84 85 78Q64 90 43 78Z", detail: '<path d="M47 80Q64 102 81 80M64 98V128" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/>' },
+            { id: "jacket", name: "Jacket", icon: "🧥", path: "M43 78 30 84 21 101 34 108 40 99 40 130 88 130 88 99 94 108 107 101 98 84 85 78Q64 88 43 78Z", detail: '<path d="m52 82 12 13 12-13M64 95v34" fill="none" stroke="#e2e8f0" stroke-opacity=".75" stroke-width="2"/>' },
+            { id: "suit", name: "Suit", icon: "👔", path: "M43 78 30 84 21 101 34 108 40 99 40 130 88 130 88 99 94 108 107 101 98 84 85 78Q64 88 43 78Z", detail: '<path d="m51 81 13 14 13-14-6 34h-14z" fill="#f8fafc"/><path d="m64 93 4 7-4 19-4-19z" fill="#1e293b"/>' },
+            { id: "sweater", name: "Sweater", icon: "🧶", path: "M43 78 30 84 21 101 34 108 40 99 40 130 88 130 88 99 94 108 107 101 98 84 85 78Q64 88 43 78Z", detail: '<path d="M43 105h42M43 112h42M43 119h42" stroke="#ffffff" stroke-opacity=".2" stroke-width="2"/>' },
+            { id: "sports", name: "Sports", icon: "🏅", path: "M43 78 30 84 21 101 34 108 40 99 40 130 88 130 88 99 94 108 107 101 98 84 85 78Q64 88 43 78Z", detail: '<path d="M47 82v46M81 82v46" stroke="#ffffff" stroke-opacity=".7" stroke-width="4"/>' },
+            { id: "scrubs", name: "Scrubs", icon: "🩺", path: "M43 78 30 84 21 101 34 108 40 99 40 130 88 130 88 99 94 108 107 101 98 84 85 78Q64 88 43 78Z", detail: '<path d="m52 80 12 14 12-14M72 105h10v12H72z" fill="none" stroke="#e0f2fe" stroke-width="2"/>' },
+            { id: "royal", name: "Royal", icon: "👑", path: "M43 78 30 84 21 101 34 108 40 99 40 130 88 130 88 99 94 108 107 101 98 84 85 78Q64 88 43 78Z", detail: '<path d="m50 82 14 13 14-13-5 12 5 5H50l5-5z" fill="#fbbf24" stroke="#fef3c7" stroke-width="1"/>' }
+        ];
+        const avatarStudioColors = [
+            { name: "Indigo", value: "#6366f1" }, { name: "Ocean", value: "#0ea5e9" },
+            { name: "Teal", value: "#14b8a6" }, { name: "Rose", value: "#ec4899" },
+            { name: "Orange", value: "#f97316" }, { name: "Gold", value: "#eab308" },
+            { name: "Green", value: "#22c55e" }, { name: "Slate", value: "#64748b" }
+        ];
         const snapFiltersList = [
             { id: "f-normal", name: "Normal" }, { id: "f-cyberpunk", name: "Cyberpunk" }, { id: "f-neon", name: "Neon Glow" },
             { id: "f-grayscale", name: "Grayscale" }, { id: "f-sepia", name: "Sepia" }
@@ -2665,12 +2810,27 @@
 
         function renderStickersGrid() {
             const grid = document.getElementById("stickersGrid");
-            if(grid) grid.innerHTML = nexoraStickers.map(st => `<div class="sticker-item" onclick="sendSticker('${st}')">${st}</div>`).join("");
+            if (!grid) return;
+            const standardStickers = nexoraStickers.map(st => `<button type="button" class="sticker-item" data-sticker="${escapeHtml(st)}" aria-label="Send ${escapeHtml(st)}">${escapeHtml(st)}</button>`).join("");
+            const animatedStickers = hasAnimatedStickerPack
+                ? animatedNexoraStickers.map(st => `<button type="button" class="sticker-item" data-sticker="${escapeHtml(st)}" data-animated="true" aria-label="Send animated ${escapeHtml(st)}"><span class="sticker-glyph is-animated">${escapeHtml(st)}</span></button>`).join("")
+                : `<button type="button" class="sticker-pack-promo" onclick="openStoreModal()">🔒 Unlock animated stickers in the store · 100 ⭐</button>`;
+            grid.innerHTML = standardStickers + animatedStickers;
+            grid.querySelectorAll("[data-sticker]").forEach((button) => {
+                button.addEventListener("click", () => window.sendSticker(button.dataset.sticker, button.dataset.animated === "true"));
+            });
         }
         renderStickersGrid();
 
         window.toggleStickersPanel = () => { const p = document.getElementById("stickersPopup"); p.style.display = p.style.display === "flex" ? "none" : "flex"; };
-        window.sendSticker = async (st) => { toggleStickersPanel(); await sendMessage(st, "sticker", "🌟 [STICKER]"); };
+        window.sendSticker = async (st, animated = false) => {
+            if (animated && !hasAnimatedStickerPack) {
+                openStoreModal();
+                return alert("Unlock the animated sticker pack in the store first.");
+            }
+            toggleStickersPanel();
+            await sendMessage(st, "sticker", "🌟 [STICKER]", animated);
+        };
 
         // ================= REELS =================
         window.openAddReelModal = (editId = null) => {
@@ -3384,20 +3544,53 @@
             document.getElementById("storePointsDisplay").innerText = `⭐ Available Points: ${currentNexoraPoints}`;
             const badgeBtn = document.getElementById("buyBadgeBtn");
             if (badgeBtn) { badgeBtn.innerText = hasNexoraVipBadge ? "Owned ✓" : "50 ⭐"; badgeBtn.disabled = hasNexoraVipBadge; }
+            const stickerPackBtn = document.getElementById("buyStickerPackBtn");
+            if (stickerPackBtn) { stickerPackBtn.innerText = hasAnimatedStickerPack ? "Owned ✓" : "100 ⭐"; stickerPackBtn.disabled = hasAnimatedStickerPack; }
             document.getElementById("nexoraStoreModal").style.display = "flex";
         };
         window.closeStoreModal = () => document.getElementById("nexoraStoreModal").style.display = "none";
 
-        window.buyStoreItem = async (item, cost) => {
-            if (item === "badge" && hasNexoraVipBadge) return alert("You already own the NEXORA VIP Badge!");
-            if(currentNexoraPoints < cost) return alert("Not enough Points!");
-            currentNexoraPoints -= cost;
-            const updatePayload = { nexoraPoints: currentNexoraPoints };
-            if (item === "badge") { hasNexoraVipBadge = true; updatePayload.hasBadge = true; refreshMyBadgeUI(); }
-            await updateDoc(doc(db, "users", auth.currentUser.uid), updatePayload);
-            document.getElementById("displayNexoraPoints").innerText = `⭐ Points: ${currentNexoraPoints} (Open Store)`;
-            alert(item === "badge" ? "🎉 Unlocked NEXORA VIP Badge!" : `🎉 Success! Unlocked ${item}!`);
-            closeStoreModal();
+        window.buyStoreItem = async (item) => {
+            const purchase = item === "badge"
+                ? { cost: 50, field: "hasBadge" }
+                : item === "stickers"
+                    ? { cost: 100, field: "hasStickerPack" }
+                    : null;
+            if (!purchase) return alert("This store item is unavailable.");
+            if (!auth.currentUser) return alert("Sign in to make a purchase.");
+
+            try {
+                const userRef = doc(db, "users", auth.currentUser.uid);
+                const result = await runTransaction(db, async (transaction) => {
+                    const userSnap = await transaction.get(userRef);
+                    if (!userSnap.exists()) throw new Error("User profile not found.");
+                    const userData = userSnap.data();
+                    const alreadyOwned = Boolean(userData[purchase.field]);
+                    const points = Number(userData.nexoraPoints) || 0;
+                    if (alreadyOwned) return { alreadyOwned: true, points };
+                    if (points < purchase.cost) throw new Error("Not enough Points!");
+
+                    const remainingPoints = points - purchase.cost;
+                    transaction.update(userRef, { nexoraPoints: remainingPoints, [purchase.field]: true });
+                    return { alreadyOwned: false, points: remainingPoints };
+                });
+
+                currentNexoraPoints = result.points;
+                if (item === "badge") {
+                    hasNexoraVipBadge = true;
+                    refreshMyBadgeUI();
+                } else {
+                    hasAnimatedStickerPack = true;
+                    renderStickersGrid();
+                }
+                document.getElementById("displayNexoraPoints").innerText = `⭐ Points: ${currentNexoraPoints} (Open Store)`;
+                openStoreModal();
+                if (result.alreadyOwned) return alert("You already own this item!");
+                alert(item === "badge" ? "🎉 Unlocked NEXORA VIP Badge!" : "🎉 Animated sticker pack unlocked!");
+            } catch (error) {
+                console.error("Nexora store purchase failed:", error);
+                alert(error.message === "Not enough Points!" ? error.message : "Purchase failed. Please try again.");
+            }
         };
 
         async function handleAIResponse(queryText, roomId) {
@@ -3575,10 +3768,20 @@
 
         function listenToIncomingRequests() {
             if (unsubscribeRequests) unsubscribeRequests();
+            let isInitialRequestSnapshot = true;
             unsubscribeRequests = onSnapshot(collection(db, "chat_requests"), (snapshot) => {
                 if (!auth.currentUser) return;
                 const uid = auth.currentUser.uid;
                 const reqs = [];
+                if (!isInitialRequestSnapshot) {
+                    snapshot.docChanges().forEach((change) => {
+                        const request = change.doc.data();
+                        if (change.type === "added" && request.to === uid && request.status === "pending") {
+                            showIncomingFollowRequestNotification({ id: change.doc.id, ...request });
+                        }
+                    });
+                }
+                isInitialRequestSnapshot = false;
                 allChatRequestsMap.clear();
                 acceptedFriendIds.clear();
 
@@ -3632,13 +3835,46 @@
 
             visibleReqs.forEach(req => {
                 const item = document.createElement("div"); item.className = "user-item";
-                item.innerHTML = `<span style="font-size:11.5px; color:#f8fafc;">🔔 Chat request from <strong>${req.fromName || "User"}</strong></span>`;
-                const btnsDiv = document.createElement("div"); btnsDiv.style.display = "flex"; btnsDiv.style.gap = "4px";
-                const acceptBtn = document.createElement("button"); acceptBtn.innerText = "✓"; acceptBtn.style.cssText = "padding:4px 8px; background:#22c55e; border:none; border-radius:5px; color:#052e16; font-weight:800; cursor:pointer; font-size:11px;";
-                acceptBtn.onclick = async () => { await updateDoc(doc(db, "chat_requests", req.id), { status: "accepted" }); alert("Chat accepted!"); };
-                const rejectBtn = document.createElement("button"); rejectBtn.innerText = "✕"; rejectBtn.style.cssText = "padding:4px 8px; background:#ef4444; border:none; border-radius:5px; color:white; font-weight:800; cursor:pointer; font-size:11px;";
-                rejectBtn.onclick = async () => { await deleteDoc(doc(db, "chat_requests", req.id)); alert("Declined."); };
-                btnsDiv.appendChild(acceptBtn); btnsDiv.appendChild(rejectBtn); item.appendChild(btnsDiv); chatList.appendChild(item);
+                item.style.flexDirection = "column";
+                item.style.alignItems = "stretch";
+                const requester = document.createElement("span");
+                requester.style.cssText = "font-size:11.5px; color:#f8fafc; margin-bottom:6px;";
+                requester.textContent = `👤 ${req.fromName || "A Nexora user"} sent you a follow request`;
+                const btnsDiv = document.createElement("div");
+                btnsDiv.style.cssText = "display:flex; gap:6px;";
+                const acceptBtn = document.createElement("button");
+                acceptBtn.innerText = "Accept";
+                acceptBtn.style.cssText = "flex:1; padding:6px 8px; background:#22c55e; border:none; border-radius:6px; color:#052e16; font-weight:800; cursor:pointer; font-size:10.5px;";
+                acceptBtn.onclick = async () => {
+                    acceptBtn.disabled = true;
+                    acceptBtn.innerText = "Accepting…";
+                    try {
+                        await updateDoc(doc(db, "chat_requests", req.id), { status: "accepted" });
+                    } catch (error) {
+                        console.error("Could not accept follow request:", error);
+                        acceptBtn.disabled = false;
+                        acceptBtn.innerText = "Accept";
+                        alert(`Could not accept this request: ${error.message}`);
+                    }
+                };
+                const rejectBtn = document.createElement("button");
+                rejectBtn.innerText = "Decline";
+                rejectBtn.style.cssText = "padding:6px 8px; background:#ef4444; border:none; border-radius:6px; color:white; font-weight:800; cursor:pointer; font-size:10.5px;";
+                rejectBtn.onclick = async () => {
+                    rejectBtn.disabled = true;
+                    try {
+                        await deleteDoc(doc(db, "chat_requests", req.id));
+                    } catch (error) {
+                        console.error("Could not decline follow request:", error);
+                        rejectBtn.disabled = false;
+                        alert(`Could not decline this request: ${error.message}`);
+                    }
+                };
+                btnsDiv.appendChild(acceptBtn);
+                btnsDiv.appendChild(rejectBtn);
+                item.appendChild(requester);
+                item.appendChild(btnsDiv);
+                chatList.appendChild(item);
             });
         }
 
@@ -3678,11 +3914,14 @@
                 const userRef = doc(db, "users", user.uid), userSnap = await getDoc(userRef);
                 let userName = user.email.split("@")[0].toUpperCase();
                 if (!userSnap.exists()) {
-                    await setDoc(userRef, { email: user.email, name: userName, username: userName.toLowerCase(), avatar: "👨‍💻", online: true, lastSeen: Date.now(), statusMsg: "Available", privacy: "private", appTheme: "theme-slate", nexoraPoints: 20, hasBadge: false, blocked: [] });
+                    await setDoc(userRef, { email: user.email, name: userName, username: userName.toLowerCase(), avatar: "👨‍💻", online: true, lastSeen: Date.now(), statusMsg: "Available", privacy: "private", appTheme: "theme-slate", nexoraPoints: 20, hasBadge: false, hasStickerPack: false, blocked: [] });
+                    currentNexoraPoints = 20;
+                    hasNexoraVipBadge = false;
+                    hasAnimatedStickerPack = false;
                 } else {
                     const data = userSnap.data(); userName = data.name || userName; selectedAvatarEmoji = data.avatar || "👨‍💻";
                     usersByIdMap.set(user.uid, data);
-                    currentNexoraPoints = data.nexoraPoints || 0; hasNexoraVipBadge = Boolean(data.hasBadge);
+                    currentNexoraPoints = data.nexoraPoints || 0; hasNexoraVipBadge = Boolean(data.hasBadge); hasAnimatedStickerPack = Boolean(data.hasStickerPack);
                     myBlockedUsers = Array.isArray(data.blocked) ? [...data.blocked] : [];
                     if (data.appTheme) { document.body.className = data.appTheme; document.getElementById("themeSelector").value = data.appTheme; }
                     if (data.statusMsg) document.getElementById("customStatusSelect").value = data.statusMsg;
@@ -3701,11 +3940,15 @@
                 document.getElementById("displayName").innerText = userName;
                 document.getElementById("displayEmailId").innerText = user.email;
                 document.getElementById("displayNexoraPoints").innerText = `⭐ Points: ${currentNexoraPoints} (Open Store)`;
-                updateAvatarDisplay(selectedAvatarEmoji); renderAvatarOptions("male");
+                updateAvatarDisplay(selectedAvatarEmoji);
 
                 setTimeout(() => {
                     document.getElementById("splashScreen").style.display = "none"; document.getElementById("app").style.display = "flex";
                     listenToUsers(); listenToIncomingRequests(); listenForIncomingVoiceCalls(); listenToStories(); listenToNotes(); listenToReels();
+                    if (new URLSearchParams(window.location.search).get("view") === "notifications") {
+                        switchSidebarTab("notifs");
+                        window.history.replaceState(null, "", window.location.pathname);
+                    }
                     if (expiryTickerInterval) clearInterval(expiryTickerInterval);
                     expiryTickerInterval = setInterval(() => { renderStoriesTray(); renderNotesTray(); }, 60000);
                 }, 950);
@@ -3742,14 +3985,102 @@
         window.updateCustomStatus = async (s) => { await updateDoc(doc(db, "users", auth.currentUser.uid), { statusMsg: s }); };
         window.updateAccountPrivacy = async (p) => { await updateDoc(doc(db, "users", auth.currentUser.uid), { privacy: p }); };
 
-        window.renderAvatarOptions = (g) => {
-            const list = g === "female" ? femaleAvatars : maleAvatars;
-            document.getElementById("outfitChoicesContainer").innerHTML = list.map(a => `<div class="outfit-card" onclick="selectAvatarOutfit('${a.emoji}')"><span style="font-size:18px;">${a.emoji}</span><br>${a.name}</div>`).join("");
+        function getSelectedAvatarCharacter() {
+            const characters = avatarCharacters[selectedAvatarGender];
+            return characters.find((character) => character.id === selectedAvatarCharacterId) || characters[0];
+        }
+
+        function buildAvatarStudioDataUrl() {
+            const character = getSelectedAvatarCharacter();
+            const outfit = avatarOutfits.find((item) => item.id === selectedAvatarOutfitId) || avatarOutfits[0];
+            const color = avatarStudioColors.find((item) => item.value === selectedAvatarColor)?.value || avatarStudioColors[0].value;
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><defs><clipPath id="avatarClip"><circle cx="64" cy="64" r="62"/></clipPath><linearGradient id="avatarBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1e293b"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs><g clip-path="url(#avatarClip)"><rect width="128" height="128" fill="url(#avatarBg)"/><path d="${outfit.path}" fill="${color}"/>${outfit.detail}<text x="64" y="81" text-anchor="middle" font-size="54" font-family="Apple Color Emoji, Segoe UI Emoji, sans-serif">${character.emoji}</text></g><circle cx="64" cy="64" r="61" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="3"/></svg>`;
+            return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+        }
+
+        function renderAvatarStudio() {
+            const preview = document.getElementById("avatarStudioPreview");
+            const character = getSelectedAvatarCharacter();
+            const outfit = avatarOutfits.find((item) => item.id === selectedAvatarOutfitId) || avatarOutfits[0];
+            const previewImage = document.createElement("img");
+            previewImage.src = buildAvatarStudioDataUrl();
+            previewImage.alt = `${character.name} wearing ${outfit.name}`;
+            preview.replaceChildren(previewImage);
+
+            document.getElementById("avatarGenderMale").classList.toggle("is-selected", selectedAvatarGender === "male");
+            document.getElementById("avatarGenderFemale").classList.toggle("is-selected", selectedAvatarGender === "female");
+            document.getElementById("avatarGenderMale").setAttribute("aria-pressed", String(selectedAvatarGender === "male"));
+            document.getElementById("avatarGenderFemale").setAttribute("aria-pressed", String(selectedAvatarGender === "female"));
+
+            document.getElementById("avatarStudioChoices").innerHTML = avatarCharacters[selectedAvatarGender].map((item) =>
+                `<button type="button" class="avatar-studio-choice ${item.id === selectedAvatarCharacterId ? "is-selected" : ""}" aria-pressed="${item.id === selectedAvatarCharacterId}" onclick="selectAvatarCharacter('${item.id}')"><span>${item.emoji}</span>${item.name}</button>`
+            ).join("");
+            document.getElementById("avatarOutfitOptions").innerHTML = avatarOutfits.map((item) =>
+                `<button type="button" class="avatar-outfit-choice ${item.id === selectedAvatarOutfitId ? "is-selected" : ""}" aria-pressed="${item.id === selectedAvatarOutfitId}" onclick="selectAvatarStudioOutfit('${item.id}')">${item.icon}<br>${item.name}</button>`
+            ).join("");
+            document.getElementById("avatarColorOptions").innerHTML = avatarStudioColors.map((item) =>
+                `<button type="button" class="avatar-color-swatch ${item.value === selectedAvatarColor ? "is-selected" : ""}" style="background:${item.value}" title="${item.name}" aria-label="${item.name} outfit color" aria-pressed="${item.value === selectedAvatarColor}" onclick="selectAvatarStudioColor('${item.value}')"></button>`
+            ).join("");
+        }
+
+        window.openAvatarStudio = () => {
+            const profile = usersByIdMap.get(auth.currentUser?.uid) || {};
+            const savedStudio = profile.avatarStudio && typeof profile.avatarStudio === "object" ? profile.avatarStudio : {};
+            selectedAvatarGender = savedStudio.gender === "female" ? "female" : "male";
+            const characters = avatarCharacters[selectedAvatarGender];
+            selectedAvatarCharacterId = characters.some((item) => item.id === savedStudio.characterId) ? savedStudio.characterId : characters[0].id;
+            selectedAvatarOutfitId = avatarOutfits.some((item) => item.id === savedStudio.outfit) ? savedStudio.outfit : avatarOutfits[0].id;
+            selectedAvatarColor = avatarStudioColors.some((item) => item.value === savedStudio.color) ? savedStudio.color : avatarStudioColors[0].value;
+            document.getElementById("accountSettingsModal").style.display = "none";
+            renderAvatarStudio();
+            document.getElementById("avatarStudioModal").style.display = "flex";
         };
-        window.selectAvatarOutfit = (em) => {
-            selectedAvatarEmoji = em; document.getElementById("modalAvatarPreview").innerText = em;
-            document.getElementById("faceCropperBox").style.display = "none";
-            const badge = document.getElementById("autoFaceFitBadge"); if (badge) badge.innerText = "";
+        window.closeAvatarStudio = () => {
+            document.getElementById("avatarStudioModal").style.display = "none";
+            document.getElementById("accountSettingsModal").style.display = "flex";
+        };
+        window.setAvatarStudioGender = (gender) => {
+            if (gender !== "male" && gender !== "female") return alert("Choose a valid avatar collection.");
+            selectedAvatarGender = gender;
+            selectedAvatarCharacterId = avatarCharacters[gender][0].id;
+            renderAvatarStudio();
+        };
+        window.selectAvatarCharacter = (characterId) => {
+            const character = avatarCharacters[selectedAvatarGender].find((item) => item.id === characterId);
+            if (!character) return alert("Choose an available avatar.");
+            selectedAvatarCharacterId = character.id;
+            renderAvatarStudio();
+        };
+        window.selectAvatarStudioOutfit = (outfitId) => {
+            if (!avatarOutfits.some((item) => item.id === outfitId)) return alert("Choose an available outfit.");
+            selectedAvatarOutfitId = outfitId;
+            renderAvatarStudio();
+        };
+        window.selectAvatarStudioColor = (color) => {
+            if (!avatarStudioColors.some((item) => item.value === color)) return alert("Choose an available outfit color.");
+            selectedAvatarColor = color;
+            renderAvatarStudio();
+        };
+        window.saveAvatarStudio = async () => {
+            if (!auth.currentUser) return alert("Sign in to save your avatar.");
+            const avatar = buildAvatarStudioDataUrl();
+            const avatarStudio = {
+                gender: selectedAvatarGender,
+                characterId: selectedAvatarCharacterId,
+                outfit: selectedAvatarOutfitId,
+                color: selectedAvatarColor
+            };
+            try {
+                await updateDoc(doc(db, "users", auth.currentUser.uid), { avatar, avatarStudio });
+                selectedAvatarEmoji = avatar;
+                usersByIdMap.set(auth.currentUser.uid, { ...(usersByIdMap.get(auth.currentUser.uid) || {}), avatar, avatarStudio });
+                updateAvatarDisplay(avatar);
+                document.getElementById("avatarStudioModal").style.display = "none";
+                closeAccountSettings();
+            } catch (error) {
+                console.error("Could not save Avatar Studio design:", error);
+                alert(`Could not save your avatar: ${error.message}`);
+            }
         };
         window.saveAvatarSettings = async () => { await updateDoc(doc(db, "users", auth.currentUser.uid), { avatar: selectedAvatarEmoji }); updateAvatarDisplay(selectedAvatarEmoji); closeAccountSettings(); };
         function updateAvatarDisplay(av) {
@@ -3776,6 +4107,139 @@
             else if(tab === 'notifs') { document.getElementById("sidebarTitleText").innerText = "🔔 Notifications"; renderNotificationsList(); }
         };
 
+        function updateMessageNotificationsButton() {
+            const buttons = [
+                document.getElementById("enableNotificationsBtn"),
+                document.getElementById("accountNotificationsBtn")
+            ].filter(Boolean);
+            if (!buttons.length) return;
+            let label = "🔔 Enable notifications";
+            let title = "Allow device notifications for messages and follow requests";
+            let disabled = false;
+            if (!("Notification" in window)) {
+                label = "🔔 Unsupported";
+                title = "This browser does not support device notifications";
+                disabled = true;
+            } else if (Notification.permission === "granted") {
+                label = "🔔 Alerts on";
+                title = "Device message and follow-request alerts are enabled";
+            } else if (Notification.permission === "denied") {
+                label = "🔕 Blocked";
+                title = "Allow notifications in browser settings to enable device alerts";
+            }
+            buttons.forEach((button) => {
+                button.textContent = label;
+                button.title = title;
+                button.disabled = disabled;
+            });
+        }
+
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.addEventListener("message", (event) => {
+                if (event.data?.type === "NEXORA_OPEN_NOTIFICATIONS") switchSidebarTab("notifs");
+            });
+        }
+
+        window.enableMessageNotifications = async () => {
+            if (!("Notification" in window)) {
+                alert("This browser does not support device notifications.");
+                return;
+            }
+            if (Notification.permission === "denied") {
+                alert("Notifications are blocked by your browser. Allow them in browser settings to enable device alerts.");
+                updateMessageNotificationsButton();
+                return;
+            }
+            try {
+                const permission = Notification.permission === "granted"
+                    ? "granted"
+                    : await Notification.requestPermission();
+                updateMessageNotificationsButton();
+                if (permission !== "granted") return;
+            } catch (error) {
+                console.error("Could not enable device notifications:", error);
+                alert("Could not enable device notifications. Please try again.");
+            }
+        };
+
+        window.dismissIncomingMessageToast = () => {
+            const toast = document.getElementById("incomingMessageToast");
+            toast.hidden = true;
+            if (incomingMessageToastTimeout) clearTimeout(incomingMessageToastTimeout);
+            incomingMessageToastTimeout = null;
+        };
+
+        function showIncomingFollowRequestNotification(request) {
+            if (document.visibilityState === "visible" && document.hasFocus()) return;
+            if (!("Notification" in window) || Notification.permission !== "granted") return;
+            if (!("serviceWorker" in navigator)) return;
+            const requesterName = request.fromName || "A Nexora user";
+            navigator.serviceWorker.getRegistration()
+                .then((registration) => {
+                    if (!registration) throw new Error("Nexora service worker is not registered.");
+                    return registration.showNotification("New follow request", {
+                        body: `${requesterName} sent you a follow request. Open Notifications to respond.`,
+                        icon: "./nexora-icon-192.png",
+                        badge: "./nexora-icon-192.png",
+                        tag: `nexora-follow-request-${request.id}`,
+                        data: { url: "./index.html", view: "notifications" }
+                    });
+                })
+                .catch((error) => console.error("Could not display follow-request notification:", error));
+        }
+
+        function showIncomingMessageNotification(message, roomId) {
+            const senderName = message.senderName || "Someone";
+            const preview = (message.text || "").trim() || (
+                message.mediaType === "image" ? "Sent you a photo" :
+                message.mediaType === "video" ? "Sent you a video" :
+                message.mediaType === "audio" ? "Sent you a voice message" : "Sent you a message"
+            );
+            const activeRoomId = !currentChatId ? "" : (isCurrentChatGroup
+                ? currentChatId
+                : [auth.currentUser.uid, currentChatId].sort().join("_"));
+            if (roomId !== activeRoomId || document.visibilityState !== "visible") {
+                document.getElementById("incomingMessageSender").textContent = `${senderName} sent a message`;
+                document.getElementById("incomingMessagePreview").textContent = preview;
+                const toast = document.getElementById("incomingMessageToast");
+                toast.hidden = false;
+                if (incomingMessageToastTimeout) clearTimeout(incomingMessageToastTimeout);
+                incomingMessageToastTimeout = setTimeout(window.dismissIncomingMessageToast, 6000);
+            }
+
+            if (document.visibilityState !== "visible" || !document.hasFocus()) {
+                if ("Notification" in window && Notification.permission === "granted") {
+                    navigator.serviceWorker.getRegistration()
+                        .then((registration) => {
+                            if (!registration) throw new Error("Nexora service worker is not registered.");
+                            return registration.showNotification(senderName, {
+                                body: preview,
+                                icon: "./nexora-icon-192.png",
+                                badge: "./nexora-icon-192.png",
+                                tag: `nexora-message-${roomId}`,
+                                data: { url: "./index.html" }
+                            });
+                        })
+                        .catch((error) => console.error("Could not display device message notification:", error));
+                }
+            }
+        }
+
+        window.refreshCurrentView = () => {
+            if (!auth.currentUser) return;
+            if (activeSidebarTab === "chats" || activeSidebarTab === "groups") renderChatListAndGroups();
+            else if (activeSidebarTab === "reels") renderReelsFeed();
+            else if (activeSidebarTab === "notifs") renderNotificationsList();
+            if (currentChatId) {
+                const roomId = isCurrentChatGroup
+                    ? currentChatId
+                    : [auth.currentUser.uid, currentChatId].sort().join("_");
+                loadMessages(roomId);
+            }
+        };
+
+        updateMessageNotificationsButton();
+
         function listenToUsers() {
             if (unsubscribeUsers) unsubscribeUsers();
             unsubscribeUsers = onSnapshot(collection(db, "users"), (snapshot) => {
@@ -3784,7 +4248,12 @@
                 snapshot.forEach((docSnap) => {
                     const u = docSnap.data(); usersByIdMap.set(docSnap.id, u);
                     if (docSnap.id === auth.currentUser.uid) {
+                        const hadAnimatedStickerPack = hasAnimatedStickerPack;
                         hasNexoraVipBadge = Boolean(u.hasBadge);
+                        hasAnimatedStickerPack = Boolean(u.hasStickerPack);
+                        currentNexoraPoints = Number(u.nexoraPoints) || 0;
+                        document.getElementById("displayNexoraPoints").innerText = `⭐ Points: ${currentNexoraPoints} (Open Store)`;
+                        if (hadAnimatedStickerPack !== hasAnimatedStickerPack) renderStickersGrid();
                         myBlockedUsers = Array.isArray(u.blocked) ? [...u.blocked] : [];
                         refreshMyBadgeUI(); renderBlockedUsersList();
                     } else {
@@ -3884,6 +4353,7 @@
 
         window.selectChat = async function(id, name, avatar, email, isGroup, isOnline, statusMsg, memberNames = [], hasBadge = false, lastSeen = 0) {
             if (!isGroup && isUserBlockedEitherWay(id)) return alert("🚫 You cannot chat with a blocked user.");
+            if (editingMessageId) cancelMessageEdit();
             currentChatId = id; currentChatName = name; currentChatAvatar = avatar; currentChatEmail = email; isCurrentChatGroup = isGroup;
             currentGroupMemberNames = memberNames; currentChatHasBadge = Boolean(hasBadge);
             document.getElementById("chatCallLabel").innerText = isGroup ? "Group Call" : "Call";
@@ -3929,6 +4399,7 @@
                 ["chat-theme-purple","chat-theme-cyan","chat-theme-crimson","chat-theme-gold","chat-theme-emerald"].forEach(cls => area.classList.remove(cls));
                 if(snap.exists()) {
                     const data = snap.data();
+                    currentPinnedMessageId = data.pinnedId || "";
                     if(data.pinnedText) { document.getElementById("pinnedMsgText").innerText = data.pinnedText; banner.style.display = "flex"; }
                     else banner.style.display = "none";
                     if(data.theme) { area.classList.add(data.theme); document.getElementById("chatThemeSelect").value = data.theme; }
@@ -3943,6 +4414,7 @@
                     }
                     applyWallpaperVisuals();
                 } else {
+                    currentPinnedMessageId = "";
                     banner.style.display = "none";
                     currentDisappearingMode = "off"; currentWallpaperKey = "wp-aurora"; currentWpBlur = 0; currentWpDim = 25; currentWpTint = "transparent";
                     applyWallpaperVisuals();
@@ -4026,7 +4498,12 @@
         window.setReplyMessage = (id, text, sender) => { replyingToMessage = { id, text, sender }; document.getElementById("replyTargetName").innerText = sender; document.getElementById("replyTargetText").innerText = text; document.getElementById("activeReplyContainer").style.display = "flex"; };
         window.cancelReply = () => { replyingToMessage = null; document.getElementById("activeReplyContainer").style.display = "none"; };
 
-        window.sendMessage = async function(mediaUrl = "", mediaType = "text", textLabel = "") {
+        window.sendMessage = async function(mediaUrl = "", mediaType = "text", textLabel = "", animatedSticker = false) {
+            if (editingMessageId) {
+                if (mediaUrl) return alert("Finish editing the message before sending media.");
+                await saveMessageEdit();
+                return;
+            }
             const input = document.getElementById("messageText");
             const text = mediaUrl ? textLabel : input.value.trim();
             if (!text || !currentChatId) return;
@@ -4041,6 +4518,7 @@
                 reactions: {}, replyTo: replyingToMessage,
                 disappearingMode: currentDisappearingMode || "off"
             };
+            if (mediaType === "sticker" && animatedSticker) messageData.animatedSticker = true;
             if (!mediaUrl) input.value = ""; cancelReply();
             await addDoc(collection(db, "messages"), messageData);
             if (/@AI\b/i.test(text)) {
@@ -4056,7 +4534,71 @@
         };
 
         window.deleteMessage = async (id) => { if(confirm("Delete message?")) await deleteDoc(doc(db, "messages", id)); };
-        window.editMessage = async (id, old) => { const n = prompt("Edit message:", old); if(n && n.trim()) await updateDoc(doc(db, "messages", id), { text: n.trim(), edited: true }); };
+        window.editMessage = (id) => {
+            const message = currentRoomMessagesCache.find(item => item.id === id);
+            if (!auth.currentUser || !message || message.senderId !== auth.currentUser.uid || message.mediaType !== "text") {
+                return alert("Only your text messages in the current chat can be edited.");
+            }
+
+            const roomId = isCurrentChatGroup ? currentChatId : [auth.currentUser.uid, currentChatId].sort().join("_");
+            if (!currentChatId || message.chatRoom !== roomId) return alert("This message is no longer in the open chat.");
+
+            if (editingMessageId) cancelMessageEdit();
+            if (replyingToMessage) cancelReply();
+            const input = document.getElementById("messageText");
+            messageDraftBeforeEdit = input.value;
+            editingMessageId = id;
+            editingMessageRoomId = roomId;
+            input.value = message.text || "";
+            input.placeholder = "Edit your message...";
+            document.getElementById("messageInputArea").classList.add("is-editing");
+            document.getElementById("activeEditContainer").style.display = "flex";
+            const sendButton = document.getElementById("sendMessageButton");
+            sendButton.innerText = "✓";
+            sendButton.setAttribute("aria-label", "Save edited message");
+            input.focus();
+            input.setSelectionRange(input.value.length, input.value.length);
+        };
+
+        window.cancelMessageEdit = () => {
+            editingMessageId = "";
+            editingMessageRoomId = "";
+            const input = document.getElementById("messageText");
+            input.value = messageDraftBeforeEdit || "";
+            messageDraftBeforeEdit = null;
+            input.placeholder = "Message or @AI to ask Nexora AI ...";
+            document.getElementById("messageInputArea").classList.remove("is-editing");
+            document.getElementById("activeEditContainer").style.display = "none";
+            const sendButton = document.getElementById("sendMessageButton");
+            sendButton.innerText = "➤";
+            sendButton.setAttribute("aria-label", "Send message");
+        };
+
+        async function saveMessageEdit() {
+            if (!auth.currentUser) {
+                alert("Sign in again before editing this message.");
+                cancelMessageEdit();
+                return;
+            }
+            const message = currentRoomMessagesCache.find(item => item.id === editingMessageId);
+            const roomId = isCurrentChatGroup ? currentChatId : [auth.currentUser.uid, currentChatId].sort().join("_");
+            if (!message || message.senderId !== auth.currentUser.uid || message.mediaType !== "text" || editingMessageRoomId !== roomId || message.chatRoom !== roomId) {
+                alert("This message can no longer be edited in the open chat.");
+                cancelMessageEdit();
+                return;
+            }
+
+            const text = document.getElementById("messageText").value.trim();
+            if (!text) return alert("Message cannot be empty.");
+            if (text === message.text) return cancelMessageEdit();
+
+            try {
+                await updateDoc(doc(db, "messages", editingMessageId), { text, edited: true, editedAt: serverTimestamp() });
+                cancelMessageEdit();
+            } catch (error) {
+                alert(`❌ Failed to edit message: ${error.message}`);
+            }
+        }
 
         // Attach swipe-right to reply + long-press to edit/delete/forward
         function bindMessageGestures(wrapperEl, bubbleEl, msgObj) {
@@ -4110,10 +4652,23 @@
 
         function loadMessages(roomId) {
             if (unsubscribeMessages) unsubscribeMessages();
+            const listenerStartedAtMs = Date.now();
+            let isInitialSnapshot = true;
             unsubscribeMessages = onSnapshot(query(collection(db, "messages")), (snapshot) => {
                 const container = document.getElementById("messages"); container.innerHTML = "";
                 let msgs = [];
                 const nowMs = Date.now();
+
+                if (!isInitialSnapshot) {
+                    snapshot.docChanges().forEach((change) => {
+                        if (change.type !== "added") return;
+                        const message = change.doc.data();
+                        if (message.chatRoom !== roomId || message.senderId === auth.currentUser.uid) return;
+                        if (extractCreatedAtMs(message) < listenerStartedAtMs) return;
+                        showIncomingMessageNotification(message, roomId);
+                    });
+                }
+                isInitialSnapshot = false;
 
                 snapshot.forEach(d => {
                     const data = d.data();
@@ -4155,7 +4710,7 @@
                     if(msg.mediaType === "image") mediaHtml = `<img src="${msg.mediaUrl}" class="media-preview"><br><button class="download-btn" onclick="downloadMedia('${msg.mediaUrl}', 'image.jpg')">⬇️ Download</button>`;
                     else if(msg.mediaType === "video") mediaHtml = `<video src="${msg.mediaUrl}" controls class="media-preview"></video><br><button class="download-btn" onclick="downloadMedia('${msg.mediaUrl}', 'video.mp4')">⬇️ Download</button>`;
                     else if(msg.mediaType === "audio") mediaHtml = `<div class="voice-msg-player"><button class="voice-play-btn" onclick="playVoiceNote('aud_${msg.id}', '${msg.mediaUrl}')">▶</button><div style="font-size:11px;">🎙️ Voice Note</div></div>`;
-                    else if(msg.mediaType === "sticker") mediaHtml = `<div style="font-size:38px;">${msg.mediaUrl}</div>`;
+                    else if(msg.mediaType === "sticker") mediaHtml = `<div class="${msg.animatedSticker ? "animated-sticker" : ""}" style="font-size:38px;">${escapeHtml(msg.mediaUrl)}</div>`;
                     else if(msg.mediaType === "story_mention") {
                         mediaHtml = `<div class="story-mention-card"><div style="font-size:11px; font-weight:700; color:#a5b4fc;">📖 Story Mention from ${msg.storyFromName || msg.senderName}</div><img src="${msg.mediaUrl}" alt="Mentioned Story"><button class="add-to-story-btn" onclick="addMentionedStoryToMyStory('${msg.mediaUrl}', '${(msg.storyFromName || msg.senderName || "").replace(/'/g, "\\'")}')">➕ Add This to My Story</button></div>`;
                     }
@@ -4180,22 +4735,14 @@
                     div.innerHTML = `
                         <div class="sender-row">
                             <span class="sender">${isAIReply ? "🤖 Nexora AI" : (isMine ? "You" : escapeHtml(msg.senderName))}</span>
-                            <div class="action-btns-row">
-                                <button class="action-icon-btn" onclick="event.stopPropagation(); openReactionsModal('${msg.id}')" title="React">😊</button>
-                                <button class="action-icon-btn" onclick="event.stopPropagation(); setReplyMessage(${safeMsgId}, ${safeMsgText}, ${safeSenderName})" title="Reply">↩️</button>
-                                <button class="action-icon-btn" onclick="event.stopPropagation(); openForwardModal(${safeMsgText})" title="Forward">📤</button>
-                                <button class="action-icon-btn" onclick="event.stopPropagation(); translateMessage(${safeMsgId}, ${safeMsgText})" title="Translate">🌐</button>
-                                <button class="action-icon-btn" onclick="event.stopPropagation(); pinMessage(${safeMsgId}, ${safeMsgText})" title="Pin">📌</button>
-                                ${isMine && msg.mediaType==='text' ? `<button class="action-icon-btn edit-msg-btn" onclick="event.stopPropagation(); editMessage(${safeMsgId}, ${safeMsgText})">Edit</button>` : ''}
-                                ${isMine ? `<button class="action-icon-btn delete-btn" onclick="event.stopPropagation(); deleteMessage('${msg.id}')">Del</button>` : ''}
-                            </div>
+                            <button type="button" class="message-react-btn" onclick="event.stopPropagation(); openReactionsModal(${safeMsgId})" title="React to message" aria-label="React to message">😊</button>
                         </div>
                         ${replyHtml}
                         <div>${msg.mediaType==='sticker'?'':escapeHtml(msg.text)} ${msg.edited ? '<small>(edited)</small>' : ''}</div>
                         ${mediaHtml}
                         <div id="trans_${msg.id}" style="font-size:10px; color:#7dd3fc; display:none; margin-top:4px;"></div>
                         ${reactionsBadgesHtml}
-                        <div class="msg-footer">${timerTag}${isMine ? `<span class="tick ${msg.status==='read'?'blue':''}">✔✔</span>` : ''}</div>
+                        <div class="msg-footer">${timerTag}${isMine ? `<span class="tick ${msg.status === "read" ? "blue" : ""}" role="img" aria-label="${msg.status === "read" ? "Seen" : "Sent"}" title="${msg.status === "read" ? "Seen" : "Sent"}">${msg.status === "read" ? "✓✓" : "✓"}</span>` : ''}</div>
                     `;
                     bindMessageGestures(wrapper, div, msg);
                     wrapper.appendChild(div);
