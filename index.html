@@ -641,8 +641,6 @@
                             <h4 id="sidebarListHeader">
                                 <span id="sidebarTitleText">💬 Accepted Chats</span>
                                 <div style="display:flex; gap:5px;">
-                                    <button class="create-group-btn" type="button" onclick="refreshCurrentView()" title="Refresh chats and messages" aria-label="Refresh chats and messages">↻ Refresh</button>
-                                    <button class="create-group-btn" id="enableNotificationsBtn" type="button" onclick="enableMessageNotifications()" title="Enable device message alerts">🔔 Alerts</button>
                                     <button class="create-group-btn" id="addGroupHeaderBtn" onclick="openCreateGroupModal()" style="display:none;">+ Group</button>
                                     <button class="create-group-btn" id="addReelHeaderBtn" onclick="openAddReelModal()" style="display:none;">+ Reel</button>
                                 </div>
@@ -679,7 +677,6 @@
                             </div>
                         </div>
                         <div class="header-actions">
-                            <button type="button" class="create-group-btn" onclick="refreshCurrentView()" title="Refresh conversation" aria-label="Refresh conversation">↻</button>
                             <button type="button" class="chat-settings-pill-btn" onclick="openChatSettingsModal()" title="Disappearing Messages, Delete Chat & Wallpapers">⚙️ Chat Settings</button>
                             <button type="button" class="aesthetic-call-btn" onclick="startVoiceCall()" title="Start Voice Call">
                                 <span>📞</span>
@@ -1164,12 +1161,6 @@
                     <option value="At Work">💼 At Work</option>
                     <option value="Gaming">🎮 Gaming</option>
                 </select>
-            </div>
-
-            <div style="background: rgba(30, 41, 59, 0.55); padding: 9px; border-radius: 10px; border:1px solid var(--border-color); margin-bottom: 7px; text-align: left;">
-                <label style="color:#e2e8f0; font-size:11px; display:block; margin-bottom:4px; font-weight:700;">🔔 Device Notifications</label>
-                <p style="font-size:10px; color:var(--muted-text); margin-bottom:6px;">Get message and follow-request alerts when Nexora is in the background.</p>
-                <button type="button" id="accountNotificationsBtn" onclick="enableMessageNotifications()" style="width:100%; padding:6px; background:var(--accent-color); border:none; border-radius:7px; color:white; cursor:pointer; font-size:11px; font-weight:700;">Enable notifications</button>
             </div>
 
             <div style="background: rgba(30, 41, 59, 0.55); padding: 9px; border-radius: 10px; border:1px solid var(--border-color); margin-bottom: 7px; text-align: left;">
@@ -3776,9 +3767,6 @@
                 if (!isInitialRequestSnapshot) {
                     snapshot.docChanges().forEach((change) => {
                         const request = change.doc.data();
-                        if (change.type === "added" && request.to === uid && request.status === "pending") {
-                            showIncomingFollowRequestNotification({ id: change.doc.id, ...request });
-                        }
                     });
                 }
                 isInitialRequestSnapshot = false;
@@ -4107,61 +4095,6 @@
             else if(tab === 'notifs') { document.getElementById("sidebarTitleText").innerText = "🔔 Notifications"; renderNotificationsList(); }
         };
 
-        function updateMessageNotificationsButton() {
-            const buttons = [
-                document.getElementById("enableNotificationsBtn"),
-                document.getElementById("accountNotificationsBtn")
-            ].filter(Boolean);
-            if (!buttons.length) return;
-            let label = "🔔 Enable notifications";
-            let title = "Allow device notifications for messages and follow requests";
-            let disabled = false;
-            if (!("Notification" in window)) {
-                label = "🔔 Unsupported";
-                title = "This browser does not support device notifications";
-                disabled = true;
-            } else if (Notification.permission === "granted") {
-                label = "🔔 Alerts on";
-                title = "Device message and follow-request alerts are enabled";
-            } else if (Notification.permission === "denied") {
-                label = "🔕 Blocked";
-                title = "Allow notifications in browser settings to enable device alerts";
-            }
-            buttons.forEach((button) => {
-                button.textContent = label;
-                button.title = title;
-                button.disabled = disabled;
-            });
-        }
-
-        if ("serviceWorker" in navigator) {
-            navigator.serviceWorker.addEventListener("message", (event) => {
-                if (event.data?.type === "NEXORA_OPEN_NOTIFICATIONS") switchSidebarTab("notifs");
-            });
-        }
-
-        window.enableMessageNotifications = async () => {
-            if (!("Notification" in window)) {
-                alert("This browser does not support device notifications.");
-                return;
-            }
-            if (Notification.permission === "denied") {
-                alert("Notifications are blocked by your browser. Allow them in browser settings to enable device alerts.");
-                updateMessageNotificationsButton();
-                return;
-            }
-            try {
-                const permission = Notification.permission === "granted"
-                    ? "granted"
-                    : await Notification.requestPermission();
-                updateMessageNotificationsButton();
-                if (permission !== "granted") return;
-            } catch (error) {
-                console.error("Could not enable device notifications:", error);
-                alert("Could not enable device notifications. Please try again.");
-            }
-        };
-
         window.dismissIncomingMessageToast = () => {
             const toast = document.getElementById("incomingMessageToast");
             toast.hidden = true;
@@ -4169,26 +4102,7 @@
             incomingMessageToastTimeout = null;
         };
 
-        function showIncomingFollowRequestNotification(request) {
-            if (document.visibilityState === "visible" && document.hasFocus()) return;
-            if (!("Notification" in window) || Notification.permission !== "granted") return;
-            if (!("serviceWorker" in navigator)) return;
-            const requesterName = request.fromName || "A Nexora user";
-            navigator.serviceWorker.getRegistration()
-                .then((registration) => {
-                    if (!registration) throw new Error("Nexora service worker is not registered.");
-                    return registration.showNotification("New follow request", {
-                        body: `${requesterName} sent you a follow request. Open Notifications to respond.`,
-                        icon: "./nexora-icon-192.png",
-                        badge: "./nexora-icon-192.png",
-                        tag: `nexora-follow-request-${request.id}`,
-                        data: { url: "./index.html", view: "notifications" }
-                    });
-                })
-                .catch((error) => console.error("Could not display follow-request notification:", error));
-        }
-
-        function showIncomingMessageNotification(message, roomId) {
+        function showIncomingMessageToast(message, roomId) {
             const senderName = message.senderName || "Someone";
             const preview = (message.text || "").trim() || (
                 message.mediaType === "image" ? "Sent you a photo" :
@@ -4207,38 +4121,7 @@
                 incomingMessageToastTimeout = setTimeout(window.dismissIncomingMessageToast, 6000);
             }
 
-            if (document.visibilityState !== "visible" || !document.hasFocus()) {
-                if ("Notification" in window && Notification.permission === "granted") {
-                    navigator.serviceWorker.getRegistration()
-                        .then((registration) => {
-                            if (!registration) throw new Error("Nexora service worker is not registered.");
-                            return registration.showNotification(senderName, {
-                                body: preview,
-                                icon: "./nexora-icon-192.png",
-                                badge: "./nexora-icon-192.png",
-                                tag: `nexora-message-${roomId}`,
-                                data: { url: "./index.html" }
-                            });
-                        })
-                        .catch((error) => console.error("Could not display device message notification:", error));
-                }
-            }
         }
-
-        window.refreshCurrentView = () => {
-            if (!auth.currentUser) return;
-            if (activeSidebarTab === "chats" || activeSidebarTab === "groups") renderChatListAndGroups();
-            else if (activeSidebarTab === "reels") renderReelsFeed();
-            else if (activeSidebarTab === "notifs") renderNotificationsList();
-            if (currentChatId) {
-                const roomId = isCurrentChatGroup
-                    ? currentChatId
-                    : [auth.currentUser.uid, currentChatId].sort().join("_");
-                loadMessages(roomId);
-            }
-        };
-
-        updateMessageNotificationsButton();
 
         function listenToUsers() {
             if (unsubscribeUsers) unsubscribeUsers();
@@ -4665,7 +4548,7 @@
                         const message = change.doc.data();
                         if (message.chatRoom !== roomId || message.senderId === auth.currentUser.uid) return;
                         if (extractCreatedAtMs(message) < listenerStartedAtMs) return;
-                        showIncomingMessageNotification(message, roomId);
+                        showIncomingMessageToast(message, roomId);
                     });
                 }
                 isInitialSnapshot = false;
